@@ -11,6 +11,7 @@ import * as cliSignIn from "./cli-sign-in.ts";
 import * as connectAccount from "./connect-account.ts";
 import * as connectAssistant from "./connect-assistant.ts";
 import * as connectFromLink from "./connect-from-link.ts";
+import * as connectObo from "./connect-obo.ts";
 import * as copyApp from "./copy-app.ts";
 import * as createApp from "./create-app.ts";
 import * as deleteApp from "./delete-app.ts";
@@ -191,6 +192,9 @@ export const journeys: ReadonlyArray<Journey> = [
   connectAssistant.steps,
   connectFromLink.connect,
   connectFromLink.cancel,
+  connectObo.accountChain,
+  connectObo.selfToken,
+  connectObo.rejected,
   findAndCall.searchMcp,
   findAndCall.searchCli,
   findAndCall.describeMcp,

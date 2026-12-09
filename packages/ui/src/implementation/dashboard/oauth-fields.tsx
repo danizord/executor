@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowDown01Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Cause, Exit, Option, Redacted, Schema } from "effect";
@@ -6,6 +6,7 @@ import {
   OAuthOwnClientUnavailable,
   OAuthSetupFailed,
   type Account,
+  type AccountId,
   type OAuthClientId,
   type OAuthConnectOptions,
 } from "@executor-js/sdk";
@@ -44,6 +45,12 @@ export function OAuthSetup<E extends UserFacingError>({
   }) => ReactNode;
 }) {
   const { result, data, refresh } = useQuery(query);
+  const refreshedOnMount = useRef(false);
+  useEffect(() => {
+    if (refreshedOnMount.current) return;
+    refreshedOnMount.current = true;
+    if (Option.isSome(data) && !result.waiting) refresh();
+  }, [data, refresh, result.waiting]);
   const failed = AsyncResult.isFailure(result);
   const loading = Option.isNone(data);
   const action = failed ? (
@@ -121,7 +128,7 @@ export function OAuthFields<A, E>({
 }: {
   readonly providerName: string;
   readonly clientGuide?: string | undefined;
-  readonly account?: Pick<Account, "label">;
+  readonly account?: Pick<Account, "id" | "label">;
   readonly redirectUri: string;
   readonly start: (input: OAuthSubmission) => Promise<Exit.Exit<A, E>>;
   readonly onAuthorized: (value: NoInfer<A>) => "navigating" | "done";
@@ -150,6 +157,16 @@ export function OAuthFields<A, E>({
       : choices.find((offered) => choiceKey(offered) === choiceKey(picked))) ?? choices[0];
   const setup = options;
   const machine = setup !== "unresolved" && setup.grant !== "authorization_code";
+  const subjectTokenSource =
+    setup !== "unresolved" && (setup.grant === "token_exchange" || setup.grant === "jwt_bearer")
+      ? setup.subjectTokenSource
+      : undefined;
+  const eligibleSubjectAccounts =
+    subjectTokenSource?.type === "account" &&
+    setup !== "unresolved" &&
+    (setup.grant === "token_exchange" || setup.grant === "jwt_bearer")
+      ? (setup.subjectAccounts ?? []).filter((candidate) => candidate.id !== account?.id)
+      : [];
   const missing =
     registerClient &&
     !machine &&
@@ -183,22 +200,37 @@ export function OAuthFields<A, E>({
   const [enteredClientId, setClientId] = useState<string>();
   const clientId = enteredClientId ?? (updating ? editing.clientId : "");
   const [clientSecret, setClientSecret] = useState("");
+  const [pickedSubjectAccount, setSubjectAccount] = useState<AccountId | undefined>(undefined);
+  const [subjectToken, setSubjectToken] = useState("");
   const [shared, setShared] = useState(!manualClient);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<Cause.Cause<E>>();
   const [chooseAgain, setChooseAgain] = useState(false);
   const [noticed, setNoticed] = useState<{ readonly value: A }>();
+  const selectedSubjectAccount =
+    pickedSubjectAccount !== undefined &&
+    eligibleSubjectAccounts.some((candidate) => candidate.id === pickedSubjectAccount)
+      ? pickedSubjectAccount
+      : undefined;
   const offersChooseAgain =
     account !== undefined &&
     setup !== "unresolved" &&
     setup.grant === "authorization_code" &&
     setup.chooseAgain === true &&
     (choice?.kind === "current" || choice?.kind === "automatic");
+  const missingSubjectAccount =
+    subjectTokenSource?.type === "account" &&
+    account === undefined &&
+    selectedSubjectAccount === undefined;
+  const missingSubjectToken =
+    subjectTokenSource?.type === "self" && account === undefined && !subjectToken.trim();
   const blocked =
     disabled ||
     setupAction !== undefined ||
     choice === undefined ||
     pending ||
+    missingSubjectAccount ||
+    missingSubjectToken ||
     (manual && (!clientId.trim() || (needsSecret && !updating && !clientSecret.trim())));
   const label = (offered: ClientChoice): ReactNode => {
     switch (offered.kind) {
@@ -233,8 +265,16 @@ export function OAuthFields<A, E>({
     setPending(true);
     onPendingChange?.(true);
     setError(undefined);
-    const submission: OAuthSubmission =
-      choice.kind === "manual"
+    const oboFields: Pick<OAuthSubmission, "subjectAccount" | "subjectToken"> = {
+      ...(subjectTokenSource?.type === "account" && selectedSubjectAccount !== undefined
+        ? { subjectAccount: selectedSubjectAccount }
+        : {}),
+      ...(subjectTokenSource?.type === "self" && subjectToken.trim()
+        ? { subjectToken: Redacted.make(subjectToken.trim()) }
+        : {}),
+    };
+    const submission: OAuthSubmission = {
+      ...(choice.kind === "manual"
         ? {
             client: {
               clientId: clientId.trim(),
@@ -248,13 +288,16 @@ export function OAuthFields<A, E>({
           ? { client: { id: choice.id } }
           : choice.kind === "automatic"
             ? { client: { automatic: true } }
-            : {};
+            : {}),
+      ...oboFields,
+    };
     const operation = start(
       offersChooseAgain && chooseAgain ? { ...submission, chooseAgain: true } : submission,
     );
     void operation.then((exit) => {
       if (Exit.isSuccess(exit)) {
         setClientSecret("");
+        setSubjectToken("");
         if (Schema.is(OwnClientNotice)(exit.value)) setNoticed({ value: exit.value });
         else if (onAuthorized(exit.value) === "navigating") return;
       } else {
@@ -358,6 +401,67 @@ export function OAuthFields<A, E>({
             </label>
           )}
         </>
+      )}
+      {subjectTokenSource?.type === "account" && (
+        <div className="flex flex-col gap-2.25">
+          <label className="field-label flex flex-col gap-2.25 text-[13px] font-medium [&_[data-slot='select-trigger']]:w-full">
+            {account === undefined ? "Subject account" : "Subject account (optional)"}
+            <Select
+              value={selectedSubjectAccount ?? (account !== undefined ? "__keep_current__" : "")}
+              disabled={
+                pending ||
+                disabled ||
+                (account === undefined && eligibleSubjectAccounts.length === 0)
+              }
+              onValueChange={(value) => {
+                setSubjectAccount(
+                  value === "__keep_current__" || value === "" ? undefined : (value as AccountId),
+                );
+                setError(undefined);
+              }}
+            >
+              <SelectTrigger aria-label="Subject account">
+                <SelectValue
+                  placeholder={
+                    eligibleSubjectAccounts.length === 0
+                      ? "No eligible accounts"
+                      : "Choose an account"
+                  }
+                />
+              </SelectTrigger>
+              <SelectContent>
+                {account !== undefined && (
+                  <SelectItem value="__keep_current__">Current subject account</SelectItem>
+                )}
+                {eligibleSubjectAccounts.map((candidate) => (
+                  <SelectItem key={candidate.id} value={candidate.id}>
+                    {candidate.label === candidate.providerName
+                      ? candidate.label
+                      : `${candidate.label} (${candidate.providerName})`}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </label>
+          {eligibleSubjectAccounts.length === 0 && account === undefined && (
+            <p className="text-xs text-muted-foreground">
+              Connect another account first to use it as the subject token source.
+            </p>
+          )}
+        </div>
+      )}
+      {subjectTokenSource?.type === "self" && (
+        <label className="field-label flex flex-col gap-2.25 text-[13px] font-medium [&_[data-slot='select-trigger']]:w-full">
+          {account === undefined ? "Subject token" : "Subject token (optional)"}
+          <Input
+            type="password"
+            {...(account !== undefined ? { placeholder: "Unchanged" } : {})}
+            autoComplete="off"
+            value={subjectToken}
+            onChange={(event) => setSubjectToken(event.target.value)}
+            disabled={pending || disabled}
+          />
+        </label>
       )}
       {manual && missing && setup !== "unresolved" && requested > 0 && (
         <div className="space-y-4">

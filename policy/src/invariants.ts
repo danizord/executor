@@ -2049,6 +2049,23 @@ export const invariants = {
       "../src/implementation/storage.ts",
     ],
   },
+  "hosted-obo-subject-account-isolation": {
+    file: "apps/hosted/server/test/oauth-obo-access.test.ts",
+    rule: "Hosted startOAuth enforces AccountGrants.use on subjectAccount before delegating to the SDK so a member cannot exchange another member's private account in the same organization, and triggers ScheduleWakeup when an on-behalf-of exchange completes synchronously.",
+    whyNoSurface:
+      "Hosted journeys have no OBO-capable stand-in wired into EXECUTOR_URL_ALLOW_HTTP_ORIGINS, so cross-user subjectAccount authorization and synchronous ScheduleWakeup are verified directly against hosted startOAuth.",
+    imports: [
+      "@executor-js/authorization",
+      "@executor-js/sdk/core",
+      "../src/contracts/auth.ts",
+      "../src/contracts/authorization.ts",
+      "../src/contracts/executor.ts",
+      "../src/contracts/groups.ts",
+      "../src/contracts/organization.ts",
+      "../src/contracts/schedules.ts",
+      "../src/implementation/accounts.ts",
+    ],
+  },
 } as const satisfies Readonly<Record<string, Invariant>>;
 
 export type InvariantId = keyof typeof invariants;

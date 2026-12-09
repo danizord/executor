@@ -19,7 +19,7 @@ Generated from the feature map in `journeys/src/features` by `bun run features`.
 ## Counts
 
 - features: 74
-- behaviors: 361
+- behaviors: 364
 - features on `local-web`: 36
 - features on `cloud-web`: 54
 - features on `self-host-web`: 49
@@ -326,6 +326,15 @@ Generated from the feature map in `journeys/src/features` by `bun run features`.
 - behavior `api-oauth-start` works: Starting an OAuth connection through the API returns the address to send the person to.
 - behavior `api-oauth-start` proof: Completing the sign-in there saves the account.
 - behavior `api-oauth-start` only on: `local-api`, `cloud-api`, `self-host-api`
+- behavior `on-behalf-of-account` works: When an app exchanges credentials from another connected account, the form lets you choose which connected account to act on behalf of and connects without opening a separate sign-in page.
+- behavior `on-behalf-of-account` proof: The new account appears connected and linked to the app, and running the app's tool succeeds using the exchanged access.
+- behavior `on-behalf-of-account` only on: `local-web`, `cloud-web`, `self-host-web`
+- behavior `on-behalf-of-token` works: When an app exchanges a token you supply, the form asks for that token in a masked field, connects without opening a separate sign-in page, and lets you reconnect without re-entering the token.
+- behavior `on-behalf-of-token` proof: The account connects on first submit and stays working after reconnecting with the token field left blank.
+- behavior `on-behalf-of-token` only on: `local-web`, `cloud-web`, `self-host-web`
+- behavior `on-behalf-of-rejected` refuses: When the service refuses the token exchange, the form shows the refusal and leaves the account unconnected.
+- behavior `on-behalf-of-rejected` proof: No account is added to the app.
+- behavior `on-behalf-of-rejected` only on: `local-web`, `cloud-web`, `self-host-web`
 
 ## accounts.manage-account
 

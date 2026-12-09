@@ -1,0 +1,4 @@
+{
+  "fails": "token-form",
+  "why": "Omitting the subject token field removes the masked token input from the on-behalf-of connection form."
+}

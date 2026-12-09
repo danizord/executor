@@ -44,7 +44,7 @@ import {
   shownApp,
   VersionId,
 } from "@executor-js/sdk/core";
-import { Effect, Layer, Result, Schema, Stream, Context } from "effect";
+import { Effect, Layer, Result, Schema, Stream, Context, type Redacted } from "effect";
 import type { SqlClient } from "effect/sql";
 import { ApprovalResponse, approvalElicitation } from "apps/contracts";
 import { type AppUiPages, type UiFailed } from "apps/ui/contracts";
@@ -252,13 +252,18 @@ export const dashboard = (
       readonly label?: string | undefined;
       readonly client?: OAuthClientSelection | undefined;
       readonly chooseAgain?: true | undefined;
+      readonly subjectAccount?: AccountId | undefined;
+      readonly subjectToken?: Redacted.Redacted<string> | undefined;
     },
   ) =>
     Effect.gen(function* () {
-      const { method, label, client, chooseAgain, ...target } = payload;
+      const { method, label, client, chooseAgain, subjectAccount, subjectToken, ...target } =
+        payload;
       const request = yield* localRequest(config.port, config.browserOrigin).pipe(
         Effect.mapError(() => new DashboardForbidden()),
       );
+      if (subjectAccount !== undefined && subjectAccount === managedAccount)
+        return yield* new AccountManagementBlocked({ account: subjectAccount });
       const connection = yield* appConnection(params, scope, target);
       const chosen = yield* connectionClient(connection, { method, client });
       const signIn = yield* executor.accountConnections.startOAuth({
@@ -267,8 +272,11 @@ export const dashboard = (
         ...(label === undefined ? {} : { label }),
         ...(chosen === undefined ? {} : { client: chosen }),
         ...(chooseAgain === true ? { chooseAgain } : {}),
+        ...(subjectAccount === undefined ? {} : { subjectAccount }),
+        ...(subjectToken === undefined ? {} : { subjectToken }),
         redirectUri: new URL(OAuthCallbackPath, requestOrigin(config, request)).href,
       });
+      if (signIn.status === "completed") yield* wakeWebhookSources;
       return { ...signIn, connection: connection.id };
     });
   const access = dashboardAccess(config, auth);
@@ -735,11 +743,15 @@ export const dashboard = (
           const request = yield* localRequest(config.port, config.browserOrigin).pipe(
             Effect.mapError(() => new DashboardForbidden()),
           );
-          return yield* connectOptions(executor, {
-            ...payload,
-            owner,
-            redirectUri: new URL(OAuthCallbackPath, requestOrigin(config, request)).href,
-          });
+          return yield* connectOptions(
+            executor,
+            {
+              ...payload,
+              owner,
+              redirectUri: new URL(OAuthCallbackPath, requestOrigin(config, request)).href,
+            },
+            managedAccount === undefined ? undefined : { excludeAccountIds: [managedAccount] },
+          );
         }),
       )
       .handle("completeOAuth", ({ payload }) =>

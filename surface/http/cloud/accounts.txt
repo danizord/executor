@@ -1613,6 +1613,12 @@ GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  20
 GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|3.resource|2.value: null
 GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|3.resource|2: closed object
 GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|3.scopes: Array<string>
+GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|3.subjectAccounts?: Array<closed object>
+GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|3.subjectAccounts?[].id: string (pattern "^acc_", minLength 3)
+GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|3.subjectAccounts?[].label: string
+GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|3.subjectAccounts?[].provider: string (pattern "^prv_[\\s\\S]+$")
+GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|3.subjectAccounts?[].providerName: string
+GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|3.subjectAccounts?[]: closed object
 GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|3.subjectTokenSource: closed object | closed object | closed object
 GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|3.subjectTokenSource|1.field?: string (minLength 1)
 GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|3.subjectTokenSource|1.type: "account"
@@ -1651,6 +1657,12 @@ GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  20
 GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|4.resource|2.value: null
 GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|4.resource|2: closed object
 GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|4.scopes: Array<string>
+GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|4.subjectAccounts?: Array<closed object>
+GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|4.subjectAccounts?[].id: string (pattern "^acc_", minLength 3)
+GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|4.subjectAccounts?[].label: string
+GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|4.subjectAccounts?[].provider: string (pattern "^prv_[\\s\\S]+$")
+GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|4.subjectAccounts?[].providerName: string
+GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|4.subjectAccounts?[]: closed object
 GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|4.subjectTokenSource: closed object | closed object | closed object
 GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|4.subjectTokenSource|1.field?: string (minLength 1)
 GET /api/organizations/:organization/providers/:provider/oauth/:method/setup  200 application/json|4.subjectTokenSource|1.type: "account"

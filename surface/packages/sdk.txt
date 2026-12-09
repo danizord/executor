@@ -5148,6 +5148,7 @@
 @executor-js/sdk  OAuthConnectOptions  value{3}.operatorScopeRefusal: typeof clientSetup.operatorScopeRefusal
 @executor-js/sdk  OAuthConnectOptions  value{3}.resource: typeof OAuthResourceIndicator
 @executor-js/sdk  OAuthConnectOptions  value{3}.scopes: $Array<String>
+@executor-js/sdk  OAuthConnectOptions  value{3}.subjectAccounts: typeof oboConnectOptions.subjectAccounts
 @executor-js/sdk  OAuthConnectOptions  value{3}.subjectTokenSource: typeof OAuthSubjectTokenSource
 @executor-js/sdk  OAuthConnectOptions  value{3}.tokenEndpointAuthMethod: Literals<readonly ["client_secret_post", "client_secret_basic", "client_secret_basic_raw"]>
 @executor-js/sdk  OAuthConnectOptions  value{4}.clients: typeof clients.clients
@@ -5157,6 +5158,7 @@
 @executor-js/sdk  OAuthConnectOptions  value{4}.operatorScopeRefusal: typeof clientSetup.operatorScopeRefusal
 @executor-js/sdk  OAuthConnectOptions  value{4}.resource: typeof OAuthResourceIndicator
 @executor-js/sdk  OAuthConnectOptions  value{4}.scopes: $Array<String>
+@executor-js/sdk  OAuthConnectOptions  value{4}.subjectAccounts: typeof oboConnectOptions.subjectAccounts
 @executor-js/sdk  OAuthConnectOptions  value{4}.subjectTokenSource: typeof OAuthSubjectTokenSource
 @executor-js/sdk  OAuthConnectOptions  value{4}.tokenEndpointAuthMethod: Literals<readonly ["client_secret_post", "client_secret_basic", "client_secret_basic_raw"]>
 @executor-js/sdk  OAuthConnectionClient  const, type
@@ -5400,6 +5402,13 @@
 @executor-js/sdk  OAuthStartResult  value{1}.status: Literal<"redirect">
 @executor-js/sdk  OAuthStartResult  value{2}.account: typeof Account
 @executor-js/sdk  OAuthStartResult  value{2}.status: Literal<"completed">
+@executor-js/sdk  OAuthSubjectAccountOption  const, type
+@executor-js/sdk  OAuthSubjectAccountOption  type: (typeof OAuthSubjectAccountOption)["Type"]
+@executor-js/sdk  OAuthSubjectAccountOption  value: Struct<{1}>
+@executor-js/sdk  OAuthSubjectAccountOption  value{1}.id: brand<String, "acc">
+@executor-js/sdk  OAuthSubjectAccountOption  value{1}.label: String
+@executor-js/sdk  OAuthSubjectAccountOption  value{1}.provider: brand<String, "prv">
+@executor-js/sdk  OAuthSubjectAccountOption  value{1}.providerName: String
 @executor-js/sdk  OAuthSubjectTokenSource  const, type
 @executor-js/sdk  OAuthSubjectTokenSource  type: (typeof OAuthSubjectTokenSource)["Type"]
 @executor-js/sdk  OAuthSubjectTokenSource  value: Union<readonly [Struct<{1}>, Struct<{2}>, Struct<{3}>]>
@@ -9137,6 +9146,8 @@
 @executor-js/sdk  oauthCompletionRecovery  value: object
 @executor-js/sdk  oauthOptions.tokenResponse  declared in packages/apps/src/contracts/provider.ts, not exported
 @executor-js/sdk  oauthOptions.tokenResponse  value: optionalKey<typeof OAuthTokenResponse>
+@executor-js/sdk  oboConnectOptions.subjectAccounts  declared in packages/sdk/src/contracts/oauth-clients.ts, not exported
+@executor-js/sdk  oboConnectOptions.subjectAccounts  value: optionalKey<$Array<typeof OAuthSubjectAccountOption>>
 @executor-js/sdk  operationMcpFailure  const
 @executor-js/sdk  operationMcpFailure  signature: (identity: {1}, error: McpError) => {2}
 @executor-js/sdk  operationMcpFailure{1}.app: string & Brand<"app">

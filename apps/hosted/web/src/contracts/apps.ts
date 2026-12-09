@@ -253,7 +253,16 @@ export function appConnectionAtoms(key: {
         }),
     ),
     startOAuth: HostedClient.runtime.fn(
-      (payload: { method: string; client?: OAuthClientSelection }, get) =>
+      (
+        payload: {
+          readonly method: string;
+          readonly client?: OAuthClientSelection;
+          readonly chooseAgain?: true;
+          readonly subjectAccount?: AccountId;
+          readonly subjectToken?: Redacted.Redacted<string>;
+        },
+        get,
+      ) =>
         Effect.gen(function* () {
           const pending = yield* connection(get);
           const client = yield* HostedClient;
@@ -324,6 +333,8 @@ const startOAuth = Atom.family((key: ConnectionKey) =>
         readonly method: string;
         readonly client?: OAuthClientSelection;
         readonly chooseAgain?: true;
+        readonly subjectAccount?: AccountId;
+        readonly subjectToken?: Redacted.Redacted<string>;
       },
       get,
     ) =>

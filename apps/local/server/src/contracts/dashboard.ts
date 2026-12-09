@@ -323,6 +323,8 @@ const scopeEndpoints = <const S extends AccountScope>(scope: S) => {
         label: Schema.optional(Schema.NonEmptyString),
         client: Schema.optional(OAuthClientSelection),
         chooseAgain: Schema.optional(Schema.Literal(true)),
+        subjectAccount: Schema.optional(AccountId),
+        subjectToken: Schema.optional(Schema.RedactedFromValue(Schema.NonEmptyString)),
       }),
       success: ConnectionSignIn,
       error: [

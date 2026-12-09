@@ -6,6 +6,7 @@ import {
   OAuthClientNotFound,
   oauthClientEntryReasons,
   type Account,
+  type AccountId,
   type AppId,
   type HttpUrl,
   type OAuthClientId,
@@ -20,7 +21,7 @@ import type {
 import { Link } from "@tanstack/react-router";
 import { createContext, useContext, useRef } from "react";
 import { AtomRegistry } from "effect/reactivity";
-import { Cause, Effect, Match, Option, Exit, Schema } from "effect";
+import { Cause, Effect, Match, Option, Exit, Schema, type Redacted } from "effect";
 import { Button } from "@executor-js/ui/components/button";
 import { OAuthFields, OAuthSetup } from "@executor-js/ui/dashboard/oauth-fields";
 import { HostedFailure } from "../components/dashboard-bindings.tsx";
@@ -144,6 +145,8 @@ export function HostedAccountForm<A extends HostedOAuthSignIn>({
     readonly method: string;
     readonly client?: OAuthClientSelection;
     readonly chooseAgain?: true;
+    readonly subjectAccount?: AccountId;
+    readonly subjectToken?: Redacted.Redacted<string>;
   }) => Promise<
     Exit.Exit<A | Extract<HostedOAuthStartResult, { status: "completed" }>, HostedError>
   >;
@@ -287,6 +290,10 @@ export function HostedAccountForm<A extends HostedOAuthSignIn>({
                       ? { client: input.client }
                       : {}),
                   ...(input.chooseAgain === true ? { chooseAgain: true } : {}),
+                  ...(input.subjectAccount !== undefined
+                    ? { subjectAccount: input.subjectAccount }
+                    : {}),
+                  ...(input.subjectToken !== undefined ? { subjectToken: input.subjectToken } : {}),
                 });
                 return Exit.map(exit, (value) => ({
                   ...value,

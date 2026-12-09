@@ -658,6 +658,12 @@ POST /account-connect/api/oauth/setup  200 application/json|3.resource|2.source:
 POST /account-connect/api/oauth/setup  200 application/json|3.resource|2.value: null
 POST /account-connect/api/oauth/setup  200 application/json|3.resource|2: closed object
 POST /account-connect/api/oauth/setup  200 application/json|3.scopes: Array<string>
+POST /account-connect/api/oauth/setup  200 application/json|3.subjectAccounts?: Array<closed object>
+POST /account-connect/api/oauth/setup  200 application/json|3.subjectAccounts?[].id: string (pattern "^acc_", minLength 3)
+POST /account-connect/api/oauth/setup  200 application/json|3.subjectAccounts?[].label: string
+POST /account-connect/api/oauth/setup  200 application/json|3.subjectAccounts?[].provider: string (pattern "^prv_[\\s\\S]+$")
+POST /account-connect/api/oauth/setup  200 application/json|3.subjectAccounts?[].providerName: string
+POST /account-connect/api/oauth/setup  200 application/json|3.subjectAccounts?[]: closed object
 POST /account-connect/api/oauth/setup  200 application/json|3.subjectTokenSource: closed object | closed object | closed object
 POST /account-connect/api/oauth/setup  200 application/json|3.subjectTokenSource|1.field?: string (minLength 1)
 POST /account-connect/api/oauth/setup  200 application/json|3.subjectTokenSource|1.type: "account"
@@ -696,6 +702,12 @@ POST /account-connect/api/oauth/setup  200 application/json|4.resource|2.source:
 POST /account-connect/api/oauth/setup  200 application/json|4.resource|2.value: null
 POST /account-connect/api/oauth/setup  200 application/json|4.resource|2: closed object
 POST /account-connect/api/oauth/setup  200 application/json|4.scopes: Array<string>
+POST /account-connect/api/oauth/setup  200 application/json|4.subjectAccounts?: Array<closed object>
+POST /account-connect/api/oauth/setup  200 application/json|4.subjectAccounts?[].id: string (pattern "^acc_", minLength 3)
+POST /account-connect/api/oauth/setup  200 application/json|4.subjectAccounts?[].label: string
+POST /account-connect/api/oauth/setup  200 application/json|4.subjectAccounts?[].provider: string (pattern "^prv_[\\s\\S]+$")
+POST /account-connect/api/oauth/setup  200 application/json|4.subjectAccounts?[].providerName: string
+POST /account-connect/api/oauth/setup  200 application/json|4.subjectAccounts?[]: closed object
 POST /account-connect/api/oauth/setup  200 application/json|4.subjectTokenSource: closed object | closed object | closed object
 POST /account-connect/api/oauth/setup  200 application/json|4.subjectTokenSource|1.field?: string (minLength 1)
 POST /account-connect/api/oauth/setup  200 application/json|4.subjectTokenSource|1.type: "account"

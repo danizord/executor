@@ -8,6 +8,8 @@ const frontPageCallsGitHub =
   "Cloud's Sign out lands on the marketing front page, whose desktop download button reads GitHub's releases API (api.github.com) from the browser; journeys refuse every request outside loopback, so the page after sign-out cannot load offline";
 const appsReachOnlyPublic =
   "product's address rule: on self-host, app code may reach only public addresses (NetworkRefused private_address: apps on this instance can reach only public addresses), and EXECUTOR_URL_ALLOW_HTTP_ORIGINS, which admits the provider stand-in's exact origin for Executor's own requests (OAuth token exchange), does not apply to app code; the only switch, EXECUTOR_APPS_ALLOW_PRIVATE_FETCH, admits every private address (with it on, an app also reached the npm registry stand-in, which no list names). So an app cannot register a hook at, or call, the stand-in beside the instance; the journey comes back when app egress on self-host honours the exact allowed origins";
+const noOboStandIn =
+  "lab stand-in seam: hosted journeys provide only the GitHub OAuth stand-in, which does not implement RFC 8693 token exchange or RFC 7523 JWT bearer grants, and hosted instances refuse private or loopback HTTP token endpoints outside the declared stand-in origin; needs an OBO-capable stand-in wired into EXECUTOR_URL_ALLOW_HTTP_ORIGINS on Cloud and self-host";
 
 const on = (
   surface: "cloud-web" | "self-host-web",
@@ -27,4 +29,14 @@ export const hostedBlocked: ReadonlyArray<Blocked> = [
   ]),
   ...on("self-host-web", unknownApp, ["apps.app-page/unknown-app"]),
   ...on("self-host-web", appsReachOnlyPublic, ["automation.webhooks/deliveries-reach-app"]),
+  ...on("cloud-web", noOboStandIn, [
+    "accounts.connect-oauth/on-behalf-of-account",
+    "accounts.connect-oauth/on-behalf-of-token",
+    "accounts.connect-oauth/on-behalf-of-rejected",
+  ]),
+  ...on("self-host-web", noOboStandIn, [
+    "accounts.connect-oauth/on-behalf-of-account",
+    "accounts.connect-oauth/on-behalf-of-token",
+    "accounts.connect-oauth/on-behalf-of-rejected",
+  ]),
 ];

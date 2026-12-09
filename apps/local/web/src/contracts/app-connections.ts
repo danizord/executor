@@ -1,4 +1,4 @@
-import { Effect } from "effect";
+import { Effect, type Redacted } from "effect";
 import type { Atom } from "effect/reactivity";
 import type {
   Account,
@@ -55,6 +55,8 @@ export function appConnectionAtoms(key: {
           readonly label?: string;
           readonly client?: OAuthClientSelection;
           readonly chooseAgain?: true;
+          readonly subjectAccount?: AccountId;
+          readonly subjectToken?: Redacted.Redacted<string>;
         },
         get,
       ) =>

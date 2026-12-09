@@ -12,7 +12,14 @@ import { UserFacingError } from "@executor-js/utils/user-facing-error";
 import { Schema, type Effect } from "effect";
 import { HttpApiEndpoint, HttpApiGroup, OpenApi } from "effect/http-api";
 import { AuthMethodName, ProviderNotFound } from "./provider.ts";
-import { CredentialsError, HttpUrl, OwnerId, ProviderId, StorageError } from "./shared.ts";
+import {
+  AccountId,
+  CredentialsError,
+  HttpUrl,
+  OwnerId,
+  ProviderId,
+  StorageError,
+} from "./shared.ts";
 import {
   OAuthClientId,
   OAuthClientInput,
@@ -79,16 +86,33 @@ export const OAuthClientSelection = Schema.Union([
 ]);
 export type OAuthClientSelection = typeof OAuthClientSelection.Type;
 
+/** An existing connected account eligible as `subjectAccount` for an On-Behalf-Of grant. */
+export const OAuthSubjectAccountOption = Schema.Struct({
+  id: AccountId,
+  label: Schema.String,
+  provider: ProviderId,
+  providerName: Schema.String,
+});
+export type OAuthSubjectAccountOption = typeof OAuthSubjectAccountOption.Type;
+
 /**
  * A connect form's choices: the method's setup, with the stored clients for its issuer that the
  * caller may use. The setup's fields stay where callers of the setup check read them.
  */
 const clients = { clients: Schema.Array(OAuthClient) };
+const oboConnectOptions = {
+  ...clients,
+  /**
+   * Eligible accounts in the same owner when `subjectTokenSource.type === "account"`.
+   * Omitted for other subject token sources.
+   */
+  subjectAccounts: Schema.optionalKey(Schema.Array(OAuthSubjectAccountOption)),
+};
 export const OAuthConnectOptions = Schema.Union([
   Schema.Struct({ ...OAuthClientSetup.members[0].fields, ...clients }),
   Schema.Struct({ ...OAuthClientSetup.members[1].fields, ...clients }),
-  Schema.Struct({ ...OAuthClientSetup.members[2].fields, ...clients }),
-  Schema.Struct({ ...OAuthClientSetup.members[3].fields, ...clients }),
+  Schema.Struct({ ...OAuthClientSetup.members[2].fields, ...oboConnectOptions }),
+  Schema.Struct({ ...OAuthClientSetup.members[3].fields, ...oboConnectOptions }),
 ]);
 export type OAuthConnectOptions = typeof OAuthConnectOptions.Type;
 

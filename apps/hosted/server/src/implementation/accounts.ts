@@ -169,11 +169,38 @@ export const oauthSetup = (
     )
       return yield* new OrganizationForbidden();
     const setup = yield* executor.accountConnections.oauthSetup({ ...input, owner });
-    const clients =
-      setup.grant !== "authorization_code"
-        ? []
-        : yield* usableOAuthClients(executor, owner, yield* currentResourceAuthority, setup.issuer);
-    return { ...setup, clients };
+    if (setup.grant === "authorization_code") {
+      const clients = yield* usableOAuthClients(
+        executor,
+        owner,
+        yield* currentResourceAuthority,
+        setup.issuer,
+      );
+      return { ...setup, clients };
+    }
+    if (
+      (setup.grant === "token_exchange" || setup.grant === "jwt_bearer") &&
+      setup.subjectTokenSource.type === "account"
+    ) {
+      const [accounts, providers] = yield* Effect.all(
+        [
+          executor.accounts.list({ owner }).pipe(Effect.flatMap(visibleAccounts)),
+          executor.accounts.providers({ owner }),
+        ],
+        { concurrency: "unbounded" },
+      );
+      const providerNames = new Map(
+        providers.map((provider) => [provider.id, provider.definition.name]),
+      );
+      const subjectAccounts = accounts.map((account) => ({
+        id: account.id,
+        label: account.label,
+        provider: account.provider,
+        providerName: providerNames.get(account.provider) ?? account.provider,
+      }));
+      return { ...setup, clients: [], subjectAccounts };
+    }
+    return { ...setup, clients: [] };
   });
 
 export const removeAccount = ({
@@ -334,13 +361,23 @@ export const startOAuth = (
   Effect.gen(function* () {
     const executor = yield* Effect.flatten(HostedExecutor);
     yield* checkConnection(yield* ownedConnection(executor, owner, input.connection));
+    if (input.subjectAccount !== undefined)
+      yield* AccountGrants.use.pipe(
+        Effect.provideService(AccountTargets.use, { account: input.subjectAccount }),
+      );
     const client = yield* connectionClient(executor, owner, input);
     const { client: _selected, ...rest } = input;
-    return yield* executor.accountConnections.startOAuth({
-      ...rest,
-      owner,
-      ...(client === undefined ? {} : { client }),
-    });
+    return yield* executor.accountConnections
+      .startOAuth({
+        ...rest,
+        owner,
+        ...(client === undefined ? {} : { client }),
+      })
+      .pipe(
+        Effect.tap((result) =>
+          result.status === "completed" ? Effect.flatten(ScheduleWakeup) : Effect.void,
+        ),
+      );
   });
 export const completeOAuth = (
   owner: OwnerId,

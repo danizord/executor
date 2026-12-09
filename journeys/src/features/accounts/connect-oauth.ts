@@ -127,5 +127,31 @@ export const feature: Feature = {
       proof: "Completing the sign-in there saves the account.",
       surfaces: ["local-api", "cloud-api", "self-host-api"],
     },
+    {
+      id: "on-behalf-of-account",
+      outcome: "works",
+      observed:
+        "When an app exchanges credentials from another connected account, the form lets you choose which connected account to act on behalf of and connects without opening a separate sign-in page.",
+      proof:
+        "The new account appears connected and linked to the app, and running the app's tool succeeds using the exchanged access.",
+      surfaces: ["local-web", "cloud-web", "self-host-web"],
+    },
+    {
+      id: "on-behalf-of-token",
+      outcome: "works",
+      observed:
+        "When an app exchanges a token you supply, the form asks for that token in a masked field, connects without opening a separate sign-in page, and lets you reconnect without re-entering the token.",
+      proof:
+        "The account connects on first submit and stays working after reconnecting with the token field left blank.",
+      surfaces: ["local-web", "cloud-web", "self-host-web"],
+    },
+    {
+      id: "on-behalf-of-rejected",
+      outcome: "refuses",
+      observed:
+        "When the service refuses the token exchange, the form shows the refusal and leaves the account unconnected.",
+      proof: "No account is added to the app.",
+      surfaces: ["local-web", "cloud-web", "self-host-web"],
+    },
   ],
 };

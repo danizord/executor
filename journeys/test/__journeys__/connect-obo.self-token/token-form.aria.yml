@@ -1,0 +1,22 @@
+- main:
+  - region "App accounts":
+    - button "Copy prompt to add an app account": Copy prompt
+  - status
+- dialog "Connect Delegated":
+  - heading "Connect Delegated" [level=2]
+  - paragraph: Connect an account for Relay.
+  - heading "Delegated" [level=2]
+  - paragraph: Create an OAuth client in Delegated’s developer settings with the permissions under Advanced, then enter its client ID and secret.
+  - text: Client ID
+  - textbox "Client ID"
+  - text: Client secret
+  - textbox "Client secret"
+  - text: Subject token
+  - textbox "Subject token"
+  - paragraph:
+    - img
+    - text: The app can read your Delegated sign-in and send it anywhere. You can ask your agent to limit where it is sent.
+  - group "Connection options":
+    - button "Connect Delegated" [disabled]
+    - group: Advanced · 1 permission requested
+  - button "Close"

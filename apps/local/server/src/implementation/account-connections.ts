@@ -10,6 +10,7 @@ import {
 import { HttpApiBuilder } from "effect/http-api";
 import {
   type Executor,
+  AccountNotFound,
   CredentialsError,
   type AccountId,
   type AccountScope,
@@ -140,17 +141,30 @@ export const accountConnectHandlers = (
             Effect.gen(function* () {
               const request = yield* authorize(payload);
               const connection = yield* executor.accountConnections.get(payload);
-              return yield* connectOptions(executor, {
-                owner: connection.owner,
-                provider: connection.provider.id,
-                method: payload.method,
-                redirectUri: new URL(OAuthCallbackPath, requestOrigin(config, request)).href,
-              });
+              return yield* connectOptions(
+                executor,
+                {
+                  owner: connection.owner,
+                  provider: connection.provider.id,
+                  method: payload.method,
+                  redirectUri: new URL(OAuthCallbackPath, requestOrigin(config, request)).href,
+                },
+                {
+                  excludeAccountIds: [
+                    managed.account,
+                    ...(connection.reconnectAccount === null
+                      ? []
+                      : [connection.reconnectAccount.id]),
+                  ],
+                },
+              );
             }),
           )
           .handle("startOAuth", ({ payload }) =>
             Effect.gen(function* () {
               const request = yield* authorize(payload);
+              if (payload.subjectAccount === managed.account)
+                return yield* new AccountNotFound({ account: payload.subjectAccount });
               const connection = yield* executor.accountConnections.get(payload);
               const { client: selected, ...rest } = payload;
               const client = yield* connectionClient(connection, {

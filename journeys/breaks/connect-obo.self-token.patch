@@ -1,0 +1,12 @@
+diff --git a/packages/ui/src/implementation/dashboard/oauth-fields.tsx b/packages/ui/src/implementation/dashboard/oauth-fields.tsx
+--- a/packages/ui/src/implementation/dashboard/oauth-fields.tsx
++++ b/packages/ui/src/implementation/dashboard/oauth-fields.tsx
+@@ -450,7 +450,7 @@
+           )}
+         </div>
+       )}
+-      {subjectTokenSource?.type === "self" && (
++      {false && subjectTokenSource?.type === "self" && (
+         <label className="field-label flex flex-col gap-2.25 text-[13px] font-medium [&_[data-slot='select-trigger']]:w-full">
+           {account === undefined ? "Subject token" : "Subject token (optional)"}
+           <Input

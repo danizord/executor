@@ -3620,6 +3620,12 @@ POST /dashboard/api/accounts/oauth/setup  200 application/json|3.resource|2.sour
 POST /dashboard/api/accounts/oauth/setup  200 application/json|3.resource|2.value: null
 POST /dashboard/api/accounts/oauth/setup  200 application/json|3.resource|2: closed object
 POST /dashboard/api/accounts/oauth/setup  200 application/json|3.scopes: Array<string>
+POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectAccounts?: Array<closed object>
+POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectAccounts?[].id: string (pattern "^acc_", minLength 3)
+POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectAccounts?[].label: string
+POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectAccounts?[].provider: string (pattern "^prv_[\\s\\S]+$")
+POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectAccounts?[].providerName: string
+POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectAccounts?[]: closed object
 POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectTokenSource: closed object | closed object | closed object
 POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectTokenSource|1.field?: string (minLength 1)
 POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectTokenSource|1.type: "account"
@@ -3658,6 +3664,12 @@ POST /dashboard/api/accounts/oauth/setup  200 application/json|4.resource|2.sour
 POST /dashboard/api/accounts/oauth/setup  200 application/json|4.resource|2.value: null
 POST /dashboard/api/accounts/oauth/setup  200 application/json|4.resource|2: closed object
 POST /dashboard/api/accounts/oauth/setup  200 application/json|4.scopes: Array<string>
+POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectAccounts?: Array<closed object>
+POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectAccounts?[].id: string (pattern "^acc_", minLength 3)
+POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectAccounts?[].label: string
+POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectAccounts?[].provider: string (pattern "^prv_[\\s\\S]+$")
+POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectAccounts?[].providerName: string
+POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectAccounts?[]: closed object
 POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectTokenSource: closed object | closed object | closed object
 POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectTokenSource|1.field?: string (minLength 1)
 POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectTokenSource|1.type: "account"
@@ -3745,6 +3757,8 @@ POST /dashboard/api/apps/:app/accounts/app/:requirement/connections/oauth  body 
 POST /dashboard/api/apps/:app/accounts/app/:requirement/connections/oauth  body application/json.client?|3: closed object
 POST /dashboard/api/apps/:app/accounts/app/:requirement/connections/oauth  body application/json.label?: string (minLength 1) | null
 POST /dashboard/api/apps/:app/accounts/app/:requirement/connections/oauth  body application/json.method: string (minLength 1)
+POST /dashboard/api/apps/:app/accounts/app/:requirement/connections/oauth  body application/json.subjectAccount?: string (pattern "^acc_", minLength 3) | null
+POST /dashboard/api/apps/:app/accounts/app/:requirement/connections/oauth  body application/json.subjectToken?: string (minLength 1) | null
 POST /dashboard/api/apps/:app/accounts/app/:requirement/connections/oauth  body application/json: closed object
 POST /dashboard/api/apps/:app/accounts/app/:requirement/connections/oauth  description: Start an OAuth sign-in for one requirement of this scope; completing it links the new account to the requirement.
 POST /dashboard/api/apps/:app/accounts/app/:requirement/connections/oauth  endpoint dashboard.appConnectOAuth
@@ -3823,6 +3837,8 @@ POST /dashboard/api/apps/:app/accounts/user/:requirement/connections/oauth  body
 POST /dashboard/api/apps/:app/accounts/user/:requirement/connections/oauth  body application/json.client?|3: closed object
 POST /dashboard/api/apps/:app/accounts/user/:requirement/connections/oauth  body application/json.label?: string (minLength 1) | null
 POST /dashboard/api/apps/:app/accounts/user/:requirement/connections/oauth  body application/json.method: string (minLength 1)
+POST /dashboard/api/apps/:app/accounts/user/:requirement/connections/oauth  body application/json.subjectAccount?: string (pattern "^acc_", minLength 3) | null
+POST /dashboard/api/apps/:app/accounts/user/:requirement/connections/oauth  body application/json.subjectToken?: string (minLength 1) | null
 POST /dashboard/api/apps/:app/accounts/user/:requirement/connections/oauth  body application/json: closed object
 POST /dashboard/api/apps/:app/accounts/user/:requirement/connections/oauth  description: Start an OAuth sign-in for one requirement of this scope; completing it links the new account to the requirement.
 POST /dashboard/api/apps/:app/accounts/user/:requirement/connections/oauth  endpoint dashboard.userConnectOAuth
