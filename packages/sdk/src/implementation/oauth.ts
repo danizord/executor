@@ -501,6 +501,19 @@ const clientCredentialsFailed = (error: OAuthProtocolFailed) => {
   });
 };
 
+const upstreamRenewalSetupFailed = (error: OAuthRenewalFailed) =>
+  new OAuthSetupFailed({
+    reason:
+      error.reason === "rate_limited"
+        ? "rate_limited"
+        : error.reason === "service_unavailable"
+          ? "service_unavailable"
+          : error.reason === "incompatible_response"
+            ? "incompatible_response"
+            : "subject_token_rejected",
+    ...(error.retryAfter === undefined ? {} : { retryAfter: error.retryAfter }),
+  });
+
 const oboExchangeFailed = (stage: "tokenExchange" | "jwtBearer", error: OAuthProtocolFailed) => {
   const reason =
     error.reason === "invalid_client"
@@ -2176,20 +2189,7 @@ export const makeOAuth = (
                 Effect.fail(new OAuthSetupFailed({ reason: "subject_token_unavailable" })),
               OAuthReconnectRequired: () =>
                 Effect.fail(new OAuthSetupFailed({ reason: "subject_token_rejected" })),
-              OAuthRenewalFailed: (error) =>
-                Effect.fail(
-                  new OAuthSetupFailed({
-                    reason:
-                      error.reason === "rate_limited"
-                        ? "rate_limited"
-                        : error.reason === "service_unavailable"
-                          ? "service_unavailable"
-                          : error.reason === "incompatible_response"
-                            ? "incompatible_response"
-                            : "subject_token_rejected",
-                    ...(error.retryAfter === undefined ? {} : { retryAfter: error.retryAfter }),
-                  }),
-                ),
+              OAuthRenewalFailed: (error) => Effect.fail(upstreamRenewalSetupFailed(error)),
             }),
           );
           const oboParams = {
@@ -2209,18 +2209,7 @@ export const makeOAuth = (
                 return error;
               if (Schema.is(OAuthReconnectRequired)(error))
                 return new OAuthSetupFailed({ reason: "subject_token_rejected" });
-              if (Schema.is(OAuthRenewalFailed)(error))
-                return new OAuthSetupFailed({
-                  reason:
-                    error.reason === "rate_limited"
-                      ? "rate_limited"
-                      : error.reason === "service_unavailable"
-                        ? "service_unavailable"
-                        : error.reason === "incompatible_response"
-                          ? "incompatible_response"
-                          : "subject_token_rejected",
-                  ...(error.retryAfter === undefined ? {} : { retryAfter: error.retryAfter }),
-                });
+              if (Schema.is(OAuthRenewalFailed)(error)) return upstreamRenewalSetupFailed(error);
               return oboExchangeFailed(stage, error);
             }),
           );

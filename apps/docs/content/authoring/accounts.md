@@ -60,9 +60,9 @@ Every On-Behalf-Of method declares exactly one **`subjectTokenSource`**:
 
 - `{ type: "account", field?: string }` — chains from another connected account in the same owner (`field` defaults to `"access_token"`), bound via `subjectAccount` when connecting.
 - `{ type: "self" }` — uses a user token supplied when connecting or reconnecting and stored encrypted inside the grant (never projected into `fields`).
-- `{ type: "host" }` — resolves the caller's subject token through the host's configured `resolveSubjectToken` seam.
+- `{ type: "host" }` — resolves the connecting account's subject token through the host's configured `resolveSubjectToken` seam, pinned to the connecting actor so renewals keep a single stable identity.
 
-Exchanged access tokens are cached up to the authorization server's `expires_in` capped at **1 hour** and reach app code through the same sealed `exsec2_` handle and host-allowlist enforcement as other OAuth credentials. When a cached token expires or is rejected (`401`), Executor silently renews via the returned `refresh_token` if issued, or re-resolves the `subjectTokenSource` (transparently refreshing an expiring upstream chained account) and re-runs the exchange. Subject tokens, refresh tokens, and client secrets are never exposed to app code or error logs.
+Exchanged access tokens are cached up to the authorization server's `expires_in` capped at **1 hour** and reach app code through the same sealed `exsec2_` handle and host-allowlist enforcement as other OAuth credentials. When a cached token expires or is rejected (`401`), Executor silently renews via the returned `refresh_token` if issued; if the `refresh_token` is rejected with `invalid_grant` (or none was issued), it falls back to re-resolving the `subjectTokenSource` (transparently refreshing an expiring upstream chained account) and re-runs the exchange. Subject tokens, refresh tokens, and client secrets are never exposed to app code or error logs.
 
 ## Example
 
