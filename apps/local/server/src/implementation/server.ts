@@ -505,6 +505,11 @@ export const localApi = (
                     return Effect.fail(new AppNotFound({ app: input.target.app }));
                   return connectForApp(executor, managed.app, input);
                 },
+                startOAuth: (input) => {
+                  if (input.subjectAccount === managed.account)
+                    return Effect.fail(new AccountNotFound({ account: input.subjectAccount }));
+                  return api.accountConnections.startOAuth(input);
+                },
               },
             }),
           ),
@@ -700,7 +705,9 @@ export const localApi = (
           localMcpApproval(mcp.approvals, auth, config, sql, executor, oauth),
         ),
         HttpApiBuilder.layer(AccountConnectApi).pipe(
-          Layer.provide(accountConnectHandlers(observed("dashboard"), config, crypto, managed)),
+          Layer.provide(
+            accountConnectHandlers(observed("dashboard"), config, crypto, managed, auth),
+          ),
           Layer.provide(privateResponses.layer),
         ),
         appsHostPages(executor, localPagesAccess(config, auth)),

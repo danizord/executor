@@ -1,7 +1,8 @@
 import { RequiredAction } from "./authorization.ts";
 import { requireAccount } from "./account-grants.ts";
-import { AccountWorkflowsActive } from "@executor-js/sdk/core";
+import { AccountSubjectInUse, AccountWorkflowsActive } from "@executor-js/sdk/core";
 import { AccountWebhooksActive } from "@executor-js/sdk/core";
+import { RequirementMismatch } from "./requirement-mismatch.ts";
 import {
   App,
   Provider,
@@ -198,6 +199,7 @@ export const HostedAccounts = HttpApiGroup.make("accounts")
         AccountLinkedToApp,
         AccountWebhooksActive,
         AccountWorkflowsActive,
+        AccountSubjectInUse,
         AccountNotFound,
         OrganizationForbidden,
       ],
@@ -272,6 +274,7 @@ export const HostedAccounts = HttpApiGroup.make("accounts")
       success: HostedOAuthStartResult,
       error: [
         ...completionErrors,
+        RequirementMismatch,
         AuthMethodInvalid,
         OAuthClientUnavailable,
         OAuthClientNotFound,

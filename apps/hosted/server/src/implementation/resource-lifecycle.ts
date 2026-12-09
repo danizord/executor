@@ -4,6 +4,7 @@ import {
   AccountId,
   AccountScope,
   AppId,
+  ProviderDefinition,
   StorageError,
   StorageHost,
   type Account,
@@ -590,6 +591,22 @@ export const hostedResourceLifecycle = Effect.gen(function* () {
                     ),
                   );
             if (!usable.has(input.account.id)) return yield* new AccountConnectionRefused(target);
+            const providerRows = yield* sql`select definition from executor_providers
+              where id = ${input.account.provider}`;
+            const providerDef = (yield* Schema.decodeUnknownEffect(
+              Schema.Array(Schema.Struct({ definition: ProviderDefinition })),
+            )(providerRows))[0]?.definition;
+            const authMethod =
+              providerDef !== undefined && Object.hasOwn(providerDef.auth, input.account.method)
+                ? providerDef.auth[input.account.method]
+                : undefined;
+            if (
+              authMethod !== undefined &&
+              authMethod.type === "oauth2" &&
+              (authMethod.grant === "token_exchange" || authMethod.grant === "jwt_bearer") &&
+              authMethod.subjectTokenSource.type === "account"
+            )
+              return yield* new AccountConnectionRefused(target);
           }
           const sources = yield* webhooks;
           yield* addLink(sql, sources, {

@@ -255,11 +255,32 @@ export function AppConnectionDialogContent({
   readonly onPendingChange: (pending: boolean) => void;
   readonly onSaved: () => void;
 }) {
-  const [form] = useState<ConnectionDialog>(() => ({
-    method,
-    provider: { id: requirement.provider, definition: requirement.definition },
-    redirectUri,
-  }));
+  const [form] = useState<ConnectionDialog>(() => {
+    const usableAuth =
+      scope === "app"
+        ? Object.fromEntries(
+            Object.entries(requirement.definition.auth).filter(
+              ([, auth]) =>
+                !(
+                  auth.type === "oauth2" &&
+                  (auth.grant === "token_exchange" || auth.grant === "jwt_bearer") &&
+                  auth.subjectTokenSource.type === "account"
+                ),
+            ),
+          )
+        : requirement.definition.auth;
+    const definition =
+      Object.keys(usableAuth).length > 0
+        ? { ...requirement.definition, auth: usableAuth }
+        : requirement.definition;
+    return {
+      method: Object.hasOwn(definition.auth, method)
+        ? method
+        : (Object.keys(definition.auth)[0] ?? method),
+      provider: { id: requirement.provider, definition },
+      redirectUri,
+    };
+  });
   return (
     <>
       <ConnectionDialogHeader

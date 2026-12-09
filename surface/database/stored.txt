@@ -675,7 +675,7 @@ record  OAuthServer  value{1}.token_endpoint_auth_methods_supported: optional<$A
 record  OAuthSubjectTokenSource  declared in packages/apps/src/contracts/provider.ts
 record  OAuthSubjectTokenSource  type: (typeof OAuthSubjectTokenSource)["Type"]
 record  OAuthSubjectTokenSource  value: Union<readonly [Struct<{1}>, Struct<{2}>, Struct<{3}>]>
-record  OAuthSubjectTokenSource  value{1}.field: optionalKey<NonEmptyString>
+record  OAuthSubjectTokenSource  value{1}.field: optionalKey<Literals<readonly ["access_token", "id_token"]>>
 record  OAuthSubjectTokenSource  value{1}.type: Literal<"account">
 record  OAuthSubjectTokenSource  value{2}.type: Literal<"self">
 record  OAuthSubjectTokenSource  value{3}.type: Literal<"host">

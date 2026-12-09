@@ -159,10 +159,15 @@ export const OAuthTokenTypeUri = Schema.String.check(
 );
 export type OAuthTokenTypeUri = typeof OAuthTokenTypeUri.Type;
 
+/** Credential field on an upstream OAuth 2.0 account that may supply an On-Behalf-Of subject token. */
+export const OAuthSubjectTokenField = Schema.Literals(["access_token", "id_token"]);
+/** Credential field on an upstream OAuth 2.0 account that may supply an On-Behalf-Of subject token. */
+export type OAuthSubjectTokenField = typeof OAuthSubjectTokenField.Type;
 /**
  * Where an On-Behalf-Of (`token_exchange` or `jwt_bearer`) grant obtains its subject token:
- * - `{ type: "account", field?: string }`: from another connected account in the same owner
- *   (bound via `subjectAccount` when connecting). `field` defaults to `"access_token"`.
+ * - `{ type: "account", field?: "access_token" | "id_token" }`: from another connected OAuth 2.0
+ *   account in the same owner (bound via `subjectAccount` when connecting). `field` defaults to
+ *   `"access_token"`.
  * - `{ type: "self" }`: from a user token supplied when connecting/reconnecting this account and
  *   stored encrypted inside the grant (never projected to app code).
  * - `{ type: "host" }`: from the host's configured `resolveSubjectToken` seam.
@@ -170,8 +175,8 @@ export type OAuthTokenTypeUri = typeof OAuthTokenTypeUri.Type;
 export const OAuthSubjectTokenSource = Schema.Union([
   Schema.Struct({
     type: Schema.Literal("account"),
-    /** Credential field on the chained account holding the subject token. Defaults to `"access_token"`. */
-    field: Schema.optionalKey(Schema.NonEmptyString),
+    /** Credential field on the chained OAuth 2.0 account holding the subject token. Defaults to `"access_token"`. */
+    field: Schema.optionalKey(OAuthSubjectTokenField),
   }),
   Schema.Struct({
     type: Schema.Literal("self"),

@@ -2286,10 +2286,13 @@ apps  OAuth2Method@packages/apps/src/contracts/provider.ts.config{1}|8{1}: same 
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts.exposure?: Readonly<Record<string, FieldExposure>> | undefined
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts.request?: ReadonlyArray<Placement> | undefined
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts.response: Response
+apps  OAuthSubjectTokenField  const, type
+apps  OAuthSubjectTokenField  type: (typeof OAuthSubjectTokenField)["Type"]
+apps  OAuthSubjectTokenField  value: Literals<readonly ["access_token", "id_token"]>
 apps  OAuthSubjectTokenSource  const, type
 apps  OAuthSubjectTokenSource  type: (typeof OAuthSubjectTokenSource)["Type"]
 apps  OAuthSubjectTokenSource  value: Union<readonly [Struct<{1}>, Struct<{2}>, Struct<{3}>]>
-apps  OAuthSubjectTokenSource  value{1}.field: optionalKey<NonEmptyString>
+apps  OAuthSubjectTokenSource  value{1}.field: optionalKey<Literals<readonly ["access_token", "id_token"]>>
 apps  OAuthSubjectTokenSource  value{1}.type: Literal<"account">
 apps  OAuthSubjectTokenSource  value{2}.type: Literal<"self">
 apps  OAuthSubjectTokenSource  value{3}.type: Literal<"host">
@@ -4382,6 +4385,7 @@ apps/contracts  OAuthClientAuth  type: (typeof OAuthClientAuth)["Type"]
 apps/contracts  OAuthClientAuth  value: Literals<readonly ["none", "client_secret_post", "client_secret_basic", "client_secret_basic_raw"]>
 apps/contracts  OAuthSecretClientAuth  const
 apps/contracts  OAuthSecretClientAuth  value: Literals<readonly ["client_secret_post", "client_secret_basic", "client_secret_basic_raw"]>
+apps/contracts  OAuthSubjectTokenField  const, type: same as apps  OAuthSubjectTokenField
 apps/contracts  OAuthSubjectTokenSource  const, type: same as apps  OAuthSubjectTokenSource
 apps/contracts  OAuthTokenRequestFormat  const, type
 apps/contracts  OAuthTokenRequestFormat  type: (typeof OAuthTokenRequestFormat)["Type"]

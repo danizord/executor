@@ -1,14 +1,14 @@
 diff --git a/apps/hosted/server/src/implementation/accounts.ts b/apps/hosted/server/src/implementation/accounts.ts
 --- a/apps/hosted/server/src/implementation/accounts.ts
 +++ b/apps/hosted/server/src/implementation/accounts.ts
-@@ -361,10 +361,6 @@
-   Effect.gen(function* () {
-     const executor = yield* Effect.flatten(HostedExecutor);
-     yield* checkConnection(yield* ownedConnection(executor, owner, input.connection));
+@@ -395,10 +395,6 @@
+         scope: "app",
+         reason: "subject_account",
+       });
 -    if (input.subjectAccount !== undefined)
 -      yield* AccountGrants.use.pipe(
 -        Effect.provideService(AccountTargets.use, { account: input.subjectAccount }),
 -      );
-     const client = yield* connectionClient(executor, owner, input);
-     const { client: _selected, ...rest } = input;
-     return yield* executor.accountConnections
+     const request = yield* Effect.serviceOption(HttpServerRequest.HttpServerRequest);
+     const browserConsent = Option.isSome(request)
+       ? request.value.headers.authorization === undefined

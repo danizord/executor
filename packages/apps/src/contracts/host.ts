@@ -65,6 +65,7 @@ export {
   OAuthAuthorizationParams,
   OAuthClientAuth,
   OAuthSecretClientAuth,
+  OAuthSubjectTokenField,
   OAuthSubjectTokenSource,
   OAuthTokenRequestFormat,
   OAuthTokenResponse,

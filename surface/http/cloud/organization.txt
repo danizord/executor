@@ -375,7 +375,7 @@ GET /api/organizations/:organization/inventory  200 application/json.apps[].requ
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.scopes?: Array<string>
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.type: "account"
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1: closed object
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -432,7 +432,7 @@ GET /api/organizations/:organization/inventory  200 application/json.apps[].requ
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.scopes: Array<string>
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.type: "account"
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1: closed object
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -489,7 +489,7 @@ GET /api/organizations/:organization/inventory  200 application/json.apps[].requ
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.scopes?: Array<string>
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.type: "account"
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1: closed object
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -546,7 +546,7 @@ GET /api/organizations/:organization/inventory  200 application/json.apps[].requ
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.scopes: Array<string>
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.type: "account"
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1: closed object
 GET /api/organizations/:organization/inventory  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|2.type: "self"

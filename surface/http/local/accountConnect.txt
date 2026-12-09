@@ -302,7 +302,7 @@ POST /account-connect/api/cancel  200 application/json.provider.definition.auth.
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|6.scopes?: Array<string>
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.type: "account"
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1: closed object
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -359,7 +359,7 @@ POST /account-connect/api/cancel  200 application/json.provider.definition.auth.
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|7.scopes: Array<string>
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.type: "account"
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1: closed object
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -416,7 +416,7 @@ POST /account-connect/api/cancel  200 application/json.provider.definition.auth.
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|8.scopes?: Array<string>
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.type: "account"
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1: closed object
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -473,7 +473,7 @@ POST /account-connect/api/cancel  200 application/json.provider.definition.auth.
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|9.scopes: Array<string>
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.type: "account"
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1: closed object
 POST /account-connect/api/cancel  200 application/json.provider.definition.auth.*|9.subjectTokenSource|2.type: "self"
@@ -665,13 +665,14 @@ POST /account-connect/api/oauth/setup  200 application/json|3.subjectAccounts?[]
 POST /account-connect/api/oauth/setup  200 application/json|3.subjectAccounts?[].providerName: string
 POST /account-connect/api/oauth/setup  200 application/json|3.subjectAccounts?[]: closed object
 POST /account-connect/api/oauth/setup  200 application/json|3.subjectTokenSource: closed object | closed object | closed object
-POST /account-connect/api/oauth/setup  200 application/json|3.subjectTokenSource|1.field?: string (minLength 1)
+POST /account-connect/api/oauth/setup  200 application/json|3.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /account-connect/api/oauth/setup  200 application/json|3.subjectTokenSource|1.type: "account"
 POST /account-connect/api/oauth/setup  200 application/json|3.subjectTokenSource|1: closed object
 POST /account-connect/api/oauth/setup  200 application/json|3.subjectTokenSource|2.type: "self"
 POST /account-connect/api/oauth/setup  200 application/json|3.subjectTokenSource|2: closed object
 POST /account-connect/api/oauth/setup  200 application/json|3.subjectTokenSource|3.type: "host"
 POST /account-connect/api/oauth/setup  200 application/json|3.subjectTokenSource|3: closed object
+POST /account-connect/api/oauth/setup  200 application/json|3.tokenEndpoint: string
 POST /account-connect/api/oauth/setup  200 application/json|3.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 POST /account-connect/api/oauth/setup  200 application/json|3: closed object
 POST /account-connect/api/oauth/setup  200 application/json|4.clients: Array<closed object>
@@ -709,13 +710,14 @@ POST /account-connect/api/oauth/setup  200 application/json|4.subjectAccounts?[]
 POST /account-connect/api/oauth/setup  200 application/json|4.subjectAccounts?[].providerName: string
 POST /account-connect/api/oauth/setup  200 application/json|4.subjectAccounts?[]: closed object
 POST /account-connect/api/oauth/setup  200 application/json|4.subjectTokenSource: closed object | closed object | closed object
-POST /account-connect/api/oauth/setup  200 application/json|4.subjectTokenSource|1.field?: string (minLength 1)
+POST /account-connect/api/oauth/setup  200 application/json|4.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /account-connect/api/oauth/setup  200 application/json|4.subjectTokenSource|1.type: "account"
 POST /account-connect/api/oauth/setup  200 application/json|4.subjectTokenSource|1: closed object
 POST /account-connect/api/oauth/setup  200 application/json|4.subjectTokenSource|2.type: "self"
 POST /account-connect/api/oauth/setup  200 application/json|4.subjectTokenSource|2: closed object
 POST /account-connect/api/oauth/setup  200 application/json|4.subjectTokenSource|3.type: "host"
 POST /account-connect/api/oauth/setup  200 application/json|4.subjectTokenSource|3: closed object
+POST /account-connect/api/oauth/setup  200 application/json|4.tokenEndpoint: string
 POST /account-connect/api/oauth/setup  200 application/json|4.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 POST /account-connect/api/oauth/setup  200 application/json|4: closed object
 POST /account-connect/api/oauth/setup  api middleware executor/RequestRejection
@@ -1036,7 +1038,7 @@ POST /account-connect/api/read  200 application/json.provider.definition.auth.*|
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|6.scopes?: Array<string>
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-POST /account-connect/api/read  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+POST /account-connect/api/read  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.type: "account"
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1: closed object
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -1093,7 +1095,7 @@ POST /account-connect/api/read  200 application/json.provider.definition.auth.*|
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|7.scopes: Array<string>
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-POST /account-connect/api/read  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+POST /account-connect/api/read  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.type: "account"
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1: closed object
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -1150,7 +1152,7 @@ POST /account-connect/api/read  200 application/json.provider.definition.auth.*|
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|8.scopes?: Array<string>
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-POST /account-connect/api/read  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+POST /account-connect/api/read  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.type: "account"
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1: closed object
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -1207,7 +1209,7 @@ POST /account-connect/api/read  200 application/json.provider.definition.auth.*|
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|9.scopes: Array<string>
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-POST /account-connect/api/read  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+POST /account-connect/api/read  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.type: "account"
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1: closed object
 POST /account-connect/api/read  200 application/json.provider.definition.auth.*|9.subjectTokenSource|2.type: "self"

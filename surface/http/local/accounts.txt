@@ -8,7 +8,7 @@ DELETE /v1/accounts/:account  api middleware executor/RequestRejection
 DELETE /v1/accounts/:account  description: Delete a saved account and its local credentials. Inspect the apps it is linked to and confirm the intended account first. When the service supports revocation, also asks it to revoke the account's OAuth grant after the deletion, best effort; accounts.revocation reports whether it will. To stop using the account in only one app, unlink it from that app instead.
 DELETE /v1/accounts/:account  endpoint accounts.remove
 DELETE /v1/accounts/:account  error 400: RequestInvalid
-DELETE /v1/accounts/:account  error 409: AccountWebhooksActive | AccountWorkflowsActive
+DELETE /v1/accounts/:account  error 409: AccountSubjectInUse | AccountWebhooksActive | AccountWorkflowsActive
 DELETE /v1/accounts/:account  error 500: StorageError
 DELETE /v1/accounts/:account  path account: string (pattern "^acc_", minLength 3)
 DELETE /v1/accounts/:account  query owner?: string (minLength 1)
@@ -366,7 +366,7 @@ GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|6.rev
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|6.scopes?: Array<string>
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|6.subjectTokenSource|1.type: "account"
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|6.subjectTokenSource|1: closed object
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -423,7 +423,7 @@ GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|7.rev
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|7.scopes: Array<string>
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|7.subjectTokenSource|1.type: "account"
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|7.subjectTokenSource|1: closed object
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -480,7 +480,7 @@ GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|8.rev
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|8.scopes?: Array<string>
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|8.subjectTokenSource|1.type: "account"
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|8.subjectTokenSource|1: closed object
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -537,7 +537,7 @@ GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|9.rev
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|9.scopes: Array<string>
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|9.subjectTokenSource|1.type: "account"
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|9.subjectTokenSource|1: closed object
 GET /v1/accounts/:account/provider  200 application/json.definition.auth.*|9.subjectTokenSource|2.type: "self"
@@ -855,7 +855,7 @@ GET /v1/providers  200 application/json[].definition.auth.*|6.revocationUrl?: sc
 GET /v1/providers  200 application/json[].definition.auth.*|6.scopeSeparator?: string (minLength 1)
 GET /v1/providers  200 application/json[].definition.auth.*|6.scopes?: Array<string>
 GET /v1/providers  200 application/json[].definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-GET /v1/providers  200 application/json[].definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+GET /v1/providers  200 application/json[].definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /v1/providers  200 application/json[].definition.auth.*|6.subjectTokenSource|1.type: "account"
 GET /v1/providers  200 application/json[].definition.auth.*|6.subjectTokenSource|1: closed object
 GET /v1/providers  200 application/json[].definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -912,7 +912,7 @@ GET /v1/providers  200 application/json[].definition.auth.*|7.revocationUrl?: st
 GET /v1/providers  200 application/json[].definition.auth.*|7.scopeSeparator?: string (minLength 1)
 GET /v1/providers  200 application/json[].definition.auth.*|7.scopes: Array<string>
 GET /v1/providers  200 application/json[].definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-GET /v1/providers  200 application/json[].definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+GET /v1/providers  200 application/json[].definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /v1/providers  200 application/json[].definition.auth.*|7.subjectTokenSource|1.type: "account"
 GET /v1/providers  200 application/json[].definition.auth.*|7.subjectTokenSource|1: closed object
 GET /v1/providers  200 application/json[].definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -969,7 +969,7 @@ GET /v1/providers  200 application/json[].definition.auth.*|8.revocationUrl?: sc
 GET /v1/providers  200 application/json[].definition.auth.*|8.scopeSeparator?: string (minLength 1)
 GET /v1/providers  200 application/json[].definition.auth.*|8.scopes?: Array<string>
 GET /v1/providers  200 application/json[].definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-GET /v1/providers  200 application/json[].definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+GET /v1/providers  200 application/json[].definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /v1/providers  200 application/json[].definition.auth.*|8.subjectTokenSource|1.type: "account"
 GET /v1/providers  200 application/json[].definition.auth.*|8.subjectTokenSource|1: closed object
 GET /v1/providers  200 application/json[].definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -1026,7 +1026,7 @@ GET /v1/providers  200 application/json[].definition.auth.*|9.revocationUrl?: st
 GET /v1/providers  200 application/json[].definition.auth.*|9.scopeSeparator?: string (minLength 1)
 GET /v1/providers  200 application/json[].definition.auth.*|9.scopes: Array<string>
 GET /v1/providers  200 application/json[].definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-GET /v1/providers  200 application/json[].definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+GET /v1/providers  200 application/json[].definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /v1/providers  200 application/json[].definition.auth.*|9.subjectTokenSource|1.type: "account"
 GET /v1/providers  200 application/json[].definition.auth.*|9.subjectTokenSource|1: closed object
 GET /v1/providers  200 application/json[].definition.auth.*|9.subjectTokenSource|2.type: "self"

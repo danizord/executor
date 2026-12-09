@@ -10,7 +10,7 @@ DELETE /dashboard/api/accounts/:account  endpoint dashboard.disconnectAccount
 DELETE /dashboard/api/accounts/:account  error 400: RequestInvalid
 DELETE /dashboard/api/accounts/:account  error 401: DashboardUnauthorized
 DELETE /dashboard/api/accounts/:account  error 403: DashboardForbidden
-DELETE /dashboard/api/accounts/:account  error 409: AccountLinkedToApp | AccountManagementBlocked | AccountWebhooksActive | AccountWorkflowsActive
+DELETE /dashboard/api/accounts/:account  error 409: AccountLinkedToApp | AccountManagementBlocked | AccountSubjectInUse | AccountWebhooksActive | AccountWorkflowsActive
 DELETE /dashboard/api/accounts/:account  error 500: StorageError
 DELETE /dashboard/api/accounts/:account  error 503: AuthStorageError
 DELETE /dashboard/api/accounts/:account  path account: string (pattern "^acc_", minLength 3)
@@ -382,7 +382,7 @@ GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.a
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.scopes?: Array<string>
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.type: "account"
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1: closed object
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -439,7 +439,7 @@ GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.a
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.scopes: Array<string>
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.type: "account"
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1: closed object
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -496,7 +496,7 @@ GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.a
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.scopes?: Array<string>
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.type: "account"
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1: closed object
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -553,7 +553,7 @@ GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.a
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.scopes: Array<string>
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.type: "account"
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1: closed object
 GET /dashboard/api/accounts/:account  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|2.type: "self"
@@ -889,7 +889,7 @@ GET /dashboard/api/accounts/:account  200 application/json.provider.definition.a
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|6.scopes?: Array<string>
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.type: "account"
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1: closed object
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -946,7 +946,7 @@ GET /dashboard/api/accounts/:account  200 application/json.provider.definition.a
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|7.scopes: Array<string>
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.type: "account"
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1: closed object
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -1003,7 +1003,7 @@ GET /dashboard/api/accounts/:account  200 application/json.provider.definition.a
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|8.scopes?: Array<string>
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.type: "account"
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1: closed object
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -1060,7 +1060,7 @@ GET /dashboard/api/accounts/:account  200 application/json.provider.definition.a
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|9.scopes: Array<string>
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.type: "account"
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1: closed object
 GET /dashboard/api/accounts/:account  200 application/json.provider.definition.auth.*|9.subjectTokenSource|2.type: "self"
@@ -1373,7 +1373,7 @@ GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.d
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|6.scopes?: Array<string>
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.type: "account"
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1: closed object
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -1430,7 +1430,7 @@ GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.d
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|7.scopes: Array<string>
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.type: "account"
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1: closed object
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -1487,7 +1487,7 @@ GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.d
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|8.scopes?: Array<string>
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.type: "account"
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1: closed object
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -1544,7 +1544,7 @@ GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.d
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|9.scopes: Array<string>
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.type: "account"
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1: closed object
 GET /dashboard/api/apps/:app  200 application/json.app.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|2.type: "self"
@@ -2659,7 +2659,7 @@ GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.scopes?: Array<string>
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.type: "account"
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1: closed object
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -2716,7 +2716,7 @@ GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.scopes: Array<string>
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.type: "account"
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1: closed object
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -2773,7 +2773,7 @@ GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.scopes?: Array<string>
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.type: "account"
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1: closed object
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -2830,7 +2830,7 @@ GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.scopes: Array<string>
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.type: "account"
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1: closed object
 GET /dashboard/api/overview  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|2.type: "self"
@@ -3230,7 +3230,7 @@ PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|6.scopes?: Array<string>
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.type: "account"
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1: closed object
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -3287,7 +3287,7 @@ PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|7.scopes: Array<string>
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.type: "account"
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1: closed object
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -3344,7 +3344,7 @@ PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|8.scopes?: Array<string>
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.type: "account"
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1: closed object
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -3401,7 +3401,7 @@ PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|9.scopes: Array<string>
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.type: "account"
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1: closed object
 PATCH /dashboard/api/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|2.type: "self"
@@ -3627,13 +3627,14 @@ POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectAccounts
 POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectAccounts?[].providerName: string
 POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectAccounts?[]: closed object
 POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectTokenSource: closed object | closed object | closed object
-POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectTokenSource|1.field?: string (minLength 1)
+POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectTokenSource|1.type: "account"
 POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectTokenSource|1: closed object
 POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectTokenSource|2.type: "self"
 POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectTokenSource|2: closed object
 POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectTokenSource|3.type: "host"
 POST /dashboard/api/accounts/oauth/setup  200 application/json|3.subjectTokenSource|3: closed object
+POST /dashboard/api/accounts/oauth/setup  200 application/json|3.tokenEndpoint: string
 POST /dashboard/api/accounts/oauth/setup  200 application/json|3.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 POST /dashboard/api/accounts/oauth/setup  200 application/json|3: closed object
 POST /dashboard/api/accounts/oauth/setup  200 application/json|4.clients: Array<closed object>
@@ -3671,13 +3672,14 @@ POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectAccounts
 POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectAccounts?[].providerName: string
 POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectAccounts?[]: closed object
 POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectTokenSource: closed object | closed object | closed object
-POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectTokenSource|1.field?: string (minLength 1)
+POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectTokenSource|1.type: "account"
 POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectTokenSource|1: closed object
 POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectTokenSource|2.type: "self"
 POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectTokenSource|2: closed object
 POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectTokenSource|3.type: "host"
 POST /dashboard/api/accounts/oauth/setup  200 application/json|4.subjectTokenSource|3: closed object
+POST /dashboard/api/accounts/oauth/setup  200 application/json|4.tokenEndpoint: string
 POST /dashboard/api/accounts/oauth/setup  200 application/json|4.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 POST /dashboard/api/accounts/oauth/setup  200 application/json|4: closed object
 POST /dashboard/api/accounts/oauth/setup  api middleware DashboardAccess
@@ -4237,7 +4239,7 @@ POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.de
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|6.scopes?: Array<string>
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.type: "account"
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1: closed object
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -4294,7 +4296,7 @@ POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.de
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|7.scopes: Array<string>
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.type: "account"
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1: closed object
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -4351,7 +4353,7 @@ POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.de
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|8.scopes?: Array<string>
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.type: "account"
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1: closed object
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -4408,7 +4410,7 @@ POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.de
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|9.scopes: Array<string>
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.type: "account"
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1: closed object
 POST /dashboard/api/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|2.type: "self"
@@ -4757,7 +4759,7 @@ POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|6.scopes?: Array<string>
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.type: "account"
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1: closed object
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -4814,7 +4816,7 @@ POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|7.scopes: Array<string>
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.type: "account"
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1: closed object
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -4871,7 +4873,7 @@ POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|8.scopes?: Array<string>
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.type: "account"
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1: closed object
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -4928,7 +4930,7 @@ POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|9.scopes: Array<string>
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.type: "account"
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1: closed object
 POST /dashboard/api/catalog/import  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|2.type: "self"

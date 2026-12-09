@@ -24,6 +24,7 @@ import {
 import { appOrigin } from "../contracts/app-ui.ts";
 import {
   StorageError,
+  SubjectAccountConsent,
   AppNameTaken,
   HttpUrl,
   type AccountFieldsInput,
@@ -262,20 +263,26 @@ export const dashboard = (
       const request = yield* localRequest(config.port, config.browserOrigin).pipe(
         Effect.mapError(() => new DashboardForbidden()),
       );
+      const browserConsent = yield* browserOnly(config, auth).pipe(
+        Effect.as(true),
+        Effect.catch(() => Effect.succeed(false)),
+      );
       if (subjectAccount !== undefined && subjectAccount === managedAccount)
         return yield* new AccountManagementBlocked({ account: subjectAccount });
       const connection = yield* appConnection(params, scope, target);
       const chosen = yield* connectionClient(connection, { method, client });
-      const signIn = yield* executor.accountConnections.startOAuth({
-        connection: connection.id,
-        method,
-        ...(label === undefined ? {} : { label }),
-        ...(chosen === undefined ? {} : { client: chosen }),
-        ...(chooseAgain === true ? { chooseAgain } : {}),
-        ...(subjectAccount === undefined ? {} : { subjectAccount }),
-        ...(subjectToken === undefined ? {} : { subjectToken }),
-        redirectUri: new URL(OAuthCallbackPath, requestOrigin(config, request)).href,
-      });
+      const signIn = yield* executor.accountConnections
+        .startOAuth({
+          connection: connection.id,
+          method,
+          ...(label === undefined ? {} : { label }),
+          ...(chosen === undefined ? {} : { client: chosen }),
+          ...(chooseAgain === true ? { chooseAgain } : {}),
+          ...(subjectAccount === undefined ? {} : { subjectAccount }),
+          ...(subjectToken === undefined ? {} : { subjectToken }),
+          redirectUri: new URL(OAuthCallbackPath, requestOrigin(config, request)).href,
+        })
+        .pipe(Effect.provideService(SubjectAccountConsent, browserConsent));
       if (signIn.status === "completed") yield* wakeWebhookSources;
       return { ...signIn, connection: connection.id };
     });

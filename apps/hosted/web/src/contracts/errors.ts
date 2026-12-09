@@ -182,6 +182,8 @@ const errorMessage = Match.type<HostedError>().pipe(
       "Wait for this app’s workflows to finish or terminate them before deleting it.",
     AccountWorkflowsActive: () =>
       "Wait for this account’s workflows to finish or terminate them before deleting it.",
+    AccountSubjectInUse: () =>
+      "Disconnect or reconnect the on-behalf-of accounts that use this account as a subject token source before deleting it.",
     WorkflowFailure: (error) => `Workflow request failed (${error.reason}).`,
     AppWebhooksActive: () => "Remove this app’s webhook subscriptions before deleting it.",
     AccountWebhooksActive: () => "Remove this account’s webhook subscriptions before deleting it.",

@@ -31,9 +31,11 @@ import {
   type App,
   type Executor,
   type OwnerId,
+  type Provider,
   type OAuthClientSelection,
   type JsonObject,
   StorageError,
+  SubjectAccountConsent,
 } from "@executor-js/sdk/core";
 import { connectionClient, usableOAuthClients } from "./oauth-clients.ts";
 import { Effect, Option, Redacted, Schema } from "effect";
@@ -57,6 +59,27 @@ import { appLinkApps } from "./app-accounts.ts";
 import { AccountLinkedToApp, ExecutorKeyRefused } from "../contracts/accounts.ts";
 import { visibleAccountRefusal } from "./webhooks.ts";
 import { RequirementMismatch } from "../contracts/app-accounts.ts";
+
+export const isAccountSourcedOboMethod = (provider: Provider, method: string) => {
+  if (!Object.hasOwn(provider.definition.auth, method)) return false;
+  const auth = provider.definition.auth[method];
+  return (
+    auth !== undefined &&
+    auth.type === "oauth2" &&
+    (auth.grant === "token_exchange" || auth.grant === "jwt_bearer") &&
+    auth.subjectTokenSource.type === "account"
+  );
+};
+
+const isOAuth2Account = (
+  providersById: ReadonlyMap<Provider["id"], Provider>,
+  account: { readonly provider: Provider["id"]; readonly method: string },
+) => {
+  const provider = providersById.get(account.provider);
+  if (provider === undefined || !Object.hasOwn(provider.definition.auth, account.method))
+    return false;
+  return provider.definition.auth[account.method]?.type === "oauth2";
+};
 
 const LinkedApp = Schema.Struct({ app: AppId, personal: Schema.Boolean });
 const linkedApps = (owner: OwnerId, account: AccountId) =>
@@ -189,15 +212,15 @@ export const oauthSetup = (
         ],
         { concurrency: "unbounded" },
       );
-      const providerNames = new Map(
-        providers.map((provider) => [provider.id, provider.definition.name]),
-      );
-      const subjectAccounts = accounts.map((account) => ({
-        id: account.id,
-        label: account.label,
-        provider: account.provider,
-        providerName: providerNames.get(account.provider) ?? account.provider,
-      }));
+      const providersById = new Map(providers.map((provider) => [provider.id, provider]));
+      const subjectAccounts = accounts
+        .filter((account) => isOAuth2Account(providersById, account))
+        .map((account) => ({
+          id: account.id,
+          label: account.label,
+          provider: account.provider,
+          providerName: providersById.get(account.provider)?.definition.name ?? account.provider,
+        }));
       return { ...setup, clients: [], subjectAccounts };
     }
     return { ...setup, clients: [] };
@@ -360,11 +383,26 @@ export const startOAuth = (
 ) =>
   Effect.gen(function* () {
     const executor = yield* Effect.flatten(HostedExecutor);
-    yield* checkConnection(yield* ownedConnection(executor, owner, input.connection));
+    const connection = yield* ownedConnection(executor, owner, input.connection);
+    const access = yield* checkConnection(connection);
+    if (
+      access.target.scope === "app" &&
+      isAccountSourcedOboMethod(connection.provider, input.method)
+    )
+      return yield* new RequirementMismatch({
+        app: access.target.app,
+        requirement: access.target.requirement,
+        scope: "app",
+        reason: "subject_account",
+      });
     if (input.subjectAccount !== undefined)
       yield* AccountGrants.use.pipe(
         Effect.provideService(AccountTargets.use, { account: input.subjectAccount }),
       );
+    const request = yield* Effect.serviceOption(HttpServerRequest.HttpServerRequest);
+    const browserConsent = Option.isSome(request)
+      ? request.value.headers.authorization === undefined
+      : yield* SubjectAccountConsent;
     const client = yield* connectionClient(executor, owner, input);
     const { client: _selected, ...rest } = input;
     return yield* executor.accountConnections
@@ -374,6 +412,7 @@ export const startOAuth = (
         ...(client === undefined ? {} : { client }),
       })
       .pipe(
+        Effect.provideService(SubjectAccountConsent, browserConsent),
         Effect.tap((result) =>
           result.status === "completed" ? Effect.flatten(ScheduleWakeup) : Effect.void,
         ),

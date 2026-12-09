@@ -101,6 +101,15 @@ AccountSelectionInvalidEncoded.recovery.instructions: string
 AccountSelectionInvalidEncoded.recovery: closed object
 AccountSelectionInvalidEncoded.slot: string
 AccountSelectionInvalidEncoded: closed object
+AccountSubjectInUseEncoded description: Other on-behalf-of accounts exchange credentials from this account, so it cannot be disconnected yet. Disconnect or reconnect the dependent accounts to another source, then try again.
+AccountSubjectInUseEncoded._tag: "AccountSubjectInUse"
+AccountSubjectInUseEncoded.account: string (pattern "^acc_", minLength 3)
+AccountSubjectInUseEncoded.dependents: [string (pattern "^acc_", minLength 3), ...string (pattern "^acc_", minLength 3)] (minItems 1)
+AccountSubjectInUseEncoded.message: string
+AccountSubjectInUseEncoded.recovery.action: string
+AccountSubjectInUseEncoded.recovery.instructions: string
+AccountSubjectInUseEncoded.recovery: closed object
+AccountSubjectInUseEncoded: closed object
 AccountWebhooksActiveEncoded._tag: "AccountWebhooksActive"
 AccountWebhooksActiveEncoded.account: string (pattern "^acc_", minLength 3)
 AccountWebhooksActiveEncoded.dependents?.hidden: integer (minimum 0, maximum 9007199254740991)
@@ -748,7 +757,7 @@ DeclaredAccounts.declared[].definition.auth.*|6.revocationUrl?: schema
 DeclaredAccounts.declared[].definition.auth.*|6.scopeSeparator?: string (minLength 1)
 DeclaredAccounts.declared[].definition.auth.*|6.scopes?: Array<string>
 DeclaredAccounts.declared[].definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-DeclaredAccounts.declared[].definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+DeclaredAccounts.declared[].definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 DeclaredAccounts.declared[].definition.auth.*|6.subjectTokenSource|1.type: "account"
 DeclaredAccounts.declared[].definition.auth.*|6.subjectTokenSource|1: closed object
 DeclaredAccounts.declared[].definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -805,7 +814,7 @@ DeclaredAccounts.declared[].definition.auth.*|7.revocationUrl?: string
 DeclaredAccounts.declared[].definition.auth.*|7.scopeSeparator?: string (minLength 1)
 DeclaredAccounts.declared[].definition.auth.*|7.scopes: Array<string>
 DeclaredAccounts.declared[].definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-DeclaredAccounts.declared[].definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+DeclaredAccounts.declared[].definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 DeclaredAccounts.declared[].definition.auth.*|7.subjectTokenSource|1.type: "account"
 DeclaredAccounts.declared[].definition.auth.*|7.subjectTokenSource|1: closed object
 DeclaredAccounts.declared[].definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -862,7 +871,7 @@ DeclaredAccounts.declared[].definition.auth.*|8.revocationUrl?: schema
 DeclaredAccounts.declared[].definition.auth.*|8.scopeSeparator?: string (minLength 1)
 DeclaredAccounts.declared[].definition.auth.*|8.scopes?: Array<string>
 DeclaredAccounts.declared[].definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-DeclaredAccounts.declared[].definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+DeclaredAccounts.declared[].definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 DeclaredAccounts.declared[].definition.auth.*|8.subjectTokenSource|1.type: "account"
 DeclaredAccounts.declared[].definition.auth.*|8.subjectTokenSource|1: closed object
 DeclaredAccounts.declared[].definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -919,7 +928,7 @@ DeclaredAccounts.declared[].definition.auth.*|9.revocationUrl?: string
 DeclaredAccounts.declared[].definition.auth.*|9.scopeSeparator?: string (minLength 1)
 DeclaredAccounts.declared[].definition.auth.*|9.scopes: Array<string>
 DeclaredAccounts.declared[].definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-DeclaredAccounts.declared[].definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+DeclaredAccounts.declared[].definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 DeclaredAccounts.declared[].definition.auth.*|9.subjectTokenSource|1.type: "account"
 DeclaredAccounts.declared[].definition.auth.*|9.subjectTokenSource|1: closed object
 DeclaredAccounts.declared[].definition.auth.*|9.subjectTokenSource|2.type: "self"
@@ -1140,7 +1149,7 @@ OAuthSetupFailedEncoded.operatorScopes?|1.instead[].scopes: [string, ...string] 
 OAuthSetupFailedEncoded.operatorScopes?|1.instead[]: closed object
 OAuthSetupFailedEncoded.operatorScopes?|1.scopes: [string, ...string] (minItems 1)
 OAuthSetupFailedEncoded.operatorScopes?|1: closed object
-OAuthSetupFailedEncoded.reason: "service_unavailable" | "rate_limited" | "discovery_missing" | "discovery_invalid" | "discovery_blocked" | "resource_mismatch" | "client_not_approved" | "client_registration_required" | "client_metadata_rejected" | "registration_rejected" | "incompatible_response" | "invalid_client" | "invalid_redirect" | "token_exchange" | "subject_token_unavailable" | "subject_token_rejected" | "unsupported" | "operator_scope_refused"
+OAuthSetupFailedEncoded.reason: "service_unavailable" | "rate_limited" | "discovery_missing" | "discovery_invalid" | "discovery_blocked" | "resource_mismatch" | "client_not_approved" | "client_registration_required" | "client_metadata_rejected" | "registration_rejected" | "incompatible_response" | "invalid_client" | "invalid_redirect" | "token_exchange" | "subject_token_unavailable" | "subject_token_rejected" | "subject_token_endpoint_untrusted" | "unsupported" | "operator_scope_refused"
 OAuthSetupFailedEncoded.recovery.action: string
 OAuthSetupFailedEncoded.recovery.instructions: string
 OAuthSetupFailedEncoded.recovery: closed object

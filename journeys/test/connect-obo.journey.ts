@@ -16,16 +16,16 @@ const bridgeSource = (base: string) => `import {
   ProviderError,
   query,
   router,
-  secrets,
-  string,
 } from "apps";
 
 const identity = defineProvider({
   name: "Identity",
   auth: {
-    token: secrets({
-      label: "Identity token",
-      fields: object({ access_token: string({ description: "Upstream access token" }) }),
+    oauth: oauth2({
+      grant: "client_credentials",
+      tokenUrl: ${JSON.stringify(`${base}/oauth/identity-token`)},
+      scopes: ["identity.read"],
+      tokenEndpointAuthMethod: "client_secret_post",
     }),
   },
   health: async ({ account }) => {
@@ -131,6 +131,11 @@ journey(accountChain, ({ cli, local, web }) =>
   Effect.gen(function* () {
     const server = yield* startFixedServer(
       {
+        "/oauth/identity-token": fixedAnswer(200, {
+          access_token: "upstream-secret-token",
+          token_type: "Bearer",
+          expires_in: 3600,
+        }),
         "/oauth/exchange": fixedAnswer(200, {
           access_token: "exchanged-access-token",
           token_type: "Bearer",
@@ -158,8 +163,9 @@ journey(accountChain, ({ cli, local, web }) =>
     });
     const emptySubject = yield* web.checkpoint("empty-subject");
     expect(emptySubject).toContain(
-      "Connect another account first to use it as the subject token source.",
+      "Connect another OAuth account first to use it as the subject token source.",
     );
+    expect(emptySubject).toContain("This account’s access token is sent to http://<loopback>.");
     expect(emptySubject).not.toContain("Copy redirect URL");
 
     yield* web.act("close Downstream and connect Identity", async (page) => {
@@ -175,8 +181,9 @@ journey(accountChain, ({ cli, local, web }) =>
         .last();
       await card.getByRole("button", { name: "Connect new account" }).click();
       const dialog = page.getByRole("dialog", { name: "Connect Identity" });
-      await dialog.getByLabel(/^Access_token|^Access token/iu).fill("upstream-secret-token");
-      await dialog.getByRole("button", { name: "Add account" }).click();
+      await dialog.getByLabel("Client ID").fill("identity-client");
+      await dialog.getByLabel("Client secret").fill("identity-secret");
+      await dialog.getByRole("button", { name: "Connect Identity" }).click();
       await page.getByRole("dialog", { name: "Name this account" }).waitFor();
     });
     yield* nameAccount(web, "Identity primary");

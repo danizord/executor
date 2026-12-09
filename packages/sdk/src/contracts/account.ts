@@ -339,6 +339,25 @@ export const AccountWorkflowsActive = ApiError.define({
 });
 export type AccountWorkflowsActive = typeof AccountWorkflowsActive.Type;
 
+/** Downstream On-Behalf-Of accounts exchange subject tokens from this upstream account. */
+export const AccountSubjectInUse = UserFacingError.define({
+  tag: "AccountSubjectInUse",
+  status: 409,
+  fields: {
+    account: AccountId,
+    dependents: Schema.NonEmptyArray(AccountId),
+  },
+  title: "Account is used as a subject token source",
+  description:
+    "Other on-behalf-of accounts exchange credentials from this account, so it cannot be disconnected yet.",
+  recovery: {
+    action: "Disconnect or reconnect the dependent accounts to another source, then try again.",
+    instructions:
+      "Disconnect the dependent accounts listed in `dependents` (or reconnect them to a different subject account) before deleting this upstream account.",
+  },
+});
+export type AccountSubjectInUse = typeof AccountSubjectInUse.Type;
+
 /**
  * Saved sign-in state without refreshing tokens or contacting the provider. `reconnectAt` is the
  * moment a non-renewable grant expires. The fingerprint changes whenever stored credentials do.
@@ -375,7 +394,7 @@ export const AccountsGroup = HttpApiGroup.make("accounts")
       params: accountParams,
       query: ownerQuery,
       success: Schema.Struct({ account: AccountId }),
-      error: [StorageError, AccountWebhooksActive, AccountWorkflowsActive],
+      error: [StorageError, AccountWebhooksActive, AccountWorkflowsActive, AccountSubjectInUse],
     }).annotate(
       OpenApi.Description,
       "Delete a saved account and its local credentials. Inspect the apps it is linked to and confirm the intended account first. When the service supports revocation, also asks it to revoke the account's OAuth grant after the deletion, best effort; accounts.revocation reports whether it will. To stop using the account in only one app, unlink it from that app instead.",

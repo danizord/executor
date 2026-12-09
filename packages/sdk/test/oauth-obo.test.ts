@@ -20,8 +20,13 @@ import { Clock, Effect, Layer, Redacted, Result, Schema, Stream } from "effect";
 import { HttpClient, HttpClientResponse } from "effect/http";
 import { SqlClient } from "effect/sql";
 import { pgliteLayer } from "fumadb-effect/pglite";
+import { AccountSubjectInUse } from "../src/contracts/account.ts";
 import { AppSlug } from "../src/contracts/app-slug.ts";
-import { CurrentActor, type ResourceLifecycle } from "../src/contracts/executor.ts";
+import {
+  CurrentActor,
+  SubjectAccountConsent,
+  type ResourceLifecycle,
+} from "../src/contracts/executor.ts";
 import type { NewFormatRequirement } from "../src/contracts/new-format-accounts.ts";
 import {
   OAuthReconnectRequired,
@@ -30,8 +35,16 @@ import {
   type OAuthOptions,
 } from "../src/contracts/oauth.ts";
 import { ProviderDefinition } from "../src/contracts/provider.ts";
-import { AccountId, AppCodeId, AppId, OwnerId, ProviderId } from "../src/contracts/shared.ts";
+import {
+  AccountId,
+  AppCodeId,
+  AppId,
+  HttpUrl,
+  OwnerId,
+  ProviderId,
+} from "../src/contracts/shared.ts";
 import { makeAccountConnections } from "../src/implementation/account-connections.ts";
+import { makeAccounts } from "../src/implementation/accounts.ts";
 import {
   credentialFetch,
   credentialKey,
@@ -268,9 +281,11 @@ const withHarness = <A, E, R>(
   options: {
     readonly responder: MockResponder;
     readonly resolveSubjectToken?: OAuthOptions["resolveSubjectToken"];
+    readonly trustedSubjectTokenEndpoints?: OAuthOptions["trustedSubjectTokenEndpoints"];
   },
   fn: (harness: {
     readonly oauth: ReturnType<typeof makeOAuth>;
+    readonly accounts: ReturnType<typeof makeAccounts>;
     readonly connections: ReturnType<typeof makeAccountConnections>;
     readonly recorded: ReadonlyArray<RecordedRequest>;
     readonly advanceMs: (ms: number) => Effect.Effect<void>;
@@ -297,6 +312,7 @@ const withHarness = <A, E, R>(
       readonly subjectAccount?: AccountId;
       readonly subjectToken?: string;
       readonly reconnectAccount?: AccountId;
+      readonly browserConsent?: boolean;
     }) => Effect.Effect<
       Effect.Success<ReturnType<ReturnType<typeof makeOAuth>["connections"]["startOAuth"]>>,
       unknown
@@ -355,6 +371,7 @@ const withHarness = <A, E, R>(
       },
     };
 
+    const accounts = makeAccounts(db, credentials, crypto, lifecycle);
     const connections = makeAccountConnections(db, credentials, crypto, lifecycle);
     const oauth = makeOAuth(
       db,
@@ -367,6 +384,9 @@ const withHarness = <A, E, R>(
         ...(options.resolveSubjectToken === undefined
           ? {}
           : { resolveSubjectToken: options.resolveSubjectToken }),
+        ...(options.trustedSubjectTokenEndpoints === undefined
+          ? {}
+          : { trustedSubjectTokenEndpoints: options.trustedSubjectTokenEndpoints }),
       },
       lifecycle,
     );
@@ -454,6 +474,7 @@ const withHarness = <A, E, R>(
       readonly subjectAccount?: AccountId;
       readonly subjectToken?: string;
       readonly reconnectAccount?: AccountId;
+      readonly browserConsent?: boolean;
     }) =>
       Effect.gen(function* () {
         const owner = input.owner ?? OWNER_A;
@@ -463,19 +484,21 @@ const withHarness = <A, E, R>(
           target: { app, requirement: input.slot },
           ...(input.reconnectAccount === undefined ? {} : { account: input.reconnectAccount }),
         });
-        return yield* oauth.connections.startOAuth({
-          connection: conn.id,
-          owner,
-          method: input.method,
-          client: {
-            clientId: input.clientId,
-            clientSecret: Redacted.make(input.clientSecret),
-          },
-          ...(input.subjectAccount === undefined ? {} : { subjectAccount: input.subjectAccount }),
-          ...(input.subjectToken === undefined
-            ? {}
-            : { subjectToken: Redacted.make(input.subjectToken) }),
-        });
+        return yield* oauth.connections
+          .startOAuth({
+            connection: conn.id,
+            owner,
+            method: input.method,
+            client: {
+              clientId: input.clientId,
+              clientSecret: Redacted.make(input.clientSecret),
+            },
+            ...(input.subjectAccount === undefined ? {} : { subjectAccount: input.subjectAccount }),
+            ...(input.subjectToken === undefined
+              ? {}
+              : { subjectToken: Redacted.make(input.subjectToken) }),
+          })
+          .pipe(Effect.provideService(SubjectAccountConsent, input.browserConsent ?? true));
       });
 
     const readRawCredentials = (accountId: AccountId) =>
@@ -493,6 +516,7 @@ const withHarness = <A, E, R>(
 
     return yield* fn({
       oauth,
+      accounts,
       connections,
       recorded,
       advanceMs: stepping.advanceMs,
@@ -766,8 +790,10 @@ tests(declarations, {
         let upstreamCounter = 0;
         let downstreamCounter = 0;
         let rejectFirstAssertionOnRenewal = sourceType === "account";
+        let rejectSecondAssertionWithinWindow = false;
         let hostSubjectCounter = 0;
         let observedActor: string | undefined;
+        let observedTokenEndpoint: string | undefined;
 
         const responder: MockResponder = (req) => {
           if (req.url === upstreamTokenUrl) {
@@ -799,6 +825,12 @@ tests(declarations, {
                 body: { error: "invalid_grant", error_description: "assertion expired" },
               };
             }
+            if (rejectSecondAssertionWithinWindow && req.form["assertion"] === "upstream_jwt_2") {
+              return {
+                status: 400,
+                body: { error: "invalid_grant", error_description: "assertion still rejected" },
+              };
+            }
             downstreamCounter += 1;
             return {
               status: 200,
@@ -818,6 +850,7 @@ tests(declarations, {
         const resolveSubjectToken: OAuthOptions["resolveSubjectToken"] = (input) =>
           Effect.sync(() => {
             observedActor = input.actor;
+            observedTokenEndpoint = input.tokenEndpoint;
             hostSubjectCounter += 1;
             return Redacted.make(`host_subject_jwt_${hostSubjectCounter}`);
           });
@@ -910,6 +943,7 @@ tests(declarations, {
             } else {
               expect(exchangeReq?.form["assertion"]).toBe("host_subject_jwt_1");
               expect(observedActor).toBe("user_alice");
+              expect(observedTokenEndpoint).toBe(entraTokenUrl);
             }
 
             yield* h.advanceMs(21 * MINUTE_MS);
@@ -922,6 +956,17 @@ tests(declarations, {
               expect(upstreamCounter).toBe(2);
               const lastEntra = h.recorded.filter((r) => r.url === entraTokenUrl).at(-1);
               expect(lastEntra?.form["assertion"]).toBe("upstream_jwt_2");
+              yield* h.advanceMs(10 * SECOND_MS);
+              rejectSecondAssertionWithinWindow = true;
+              const windowedFailure = yield* Effect.flip(
+                h.oauth.brokeredAccounts.renewRejected({
+                  app: BROKER_APP_A,
+                  account: oboId,
+                  rejected: Redacted.make({ access_token: "entra_obo_2" }),
+                }),
+              );
+              expect(windowedFailure).toBeInstanceOf(OAuthReconnectRequired);
+              expect(upstreamCounter).toBe(2);
             } else if (sourceType === "self") {
               const lastEntra = h.recorded.filter((r) => r.url === entraTokenUrl).at(-1);
               expect(lastEntra?.form["grant_type"]).toBe(JWT_BEARER_GRANT_TYPE);
@@ -929,6 +974,7 @@ tests(declarations, {
             } else {
               expect(hostSubjectCounter).toBe(2);
               expect(observedActor).toBe("user_alice");
+              expect(observedTokenEndpoint).toBe(entraTokenUrl);
             }
           }),
         );
@@ -1400,19 +1446,81 @@ tests(declarations, {
             }
 
             serverBehavior = "ok";
-            const rootUpstream = yield* h.connectSecretsAccount({
+            const secretUpstream = yield* h.connectSecretsAccount({
               slot: "upstream",
-              fields: { access_token: "root_upstream_tok" },
+              fields: { access_token: "secret_upstream_tok" },
             });
+            const secretsUpstreamRejected = yield* Effect.flip(
+              h.connectOAuthAccount({
+                slot: "obo-account",
+                method: "obo",
+                clientId: "cid",
+                clientSecret,
+                subjectAccount: secretUpstream.id,
+              }),
+            );
+            expect(secretsUpstreamRejected).toBeInstanceOf(OAuthSetupFailed);
+            if (secretsUpstreamRejected instanceof OAuthSetupFailed) {
+              expect(secretsUpstreamRejected.reason).toBe("subject_token_unavailable");
+            }
+
+            yield* h.registerRequirement({
+              slot: "upstream-oauth",
+              providerId: "upstream-oauth-provider",
+              definition: toProviderDefinition("upstream-oauth-provider", {
+                machine: {
+                  grant: "client_credentials",
+                  tokenUrl,
+                  tokenEndpointAuthMethod: "client_secret_basic",
+                  scopes: ["upstream:read"],
+                },
+              }),
+            });
+            const rootUpstream = yield* h.connectOAuthAccount({
+              slot: "upstream-oauth",
+              method: "machine",
+              clientId: "up-cid",
+              clientSecret: "up-csec",
+            });
+            expect(rootUpstream.status).toBe("completed");
+            if (rootUpstream.status !== "completed") return;
+            const rootUpstreamId = rootUpstream.account.id;
+
+            const nonBrowserUntrusted = yield* Effect.flip(
+              h.connectOAuthAccount({
+                slot: "obo-account",
+                method: "obo",
+                clientId: "cid",
+                clientSecret,
+                subjectAccount: rootUpstreamId,
+                browserConsent: false,
+              }),
+            );
+            expect(nonBrowserUntrusted).toBeInstanceOf(OAuthSetupFailed);
+            if (nonBrowserUntrusted instanceof OAuthSetupFailed) {
+              expect(nonBrowserUntrusted.reason).toBe("subject_token_endpoint_untrusted");
+            }
+
             const chainA = yield* h.connectOAuthAccount({
               slot: "obo-account",
               method: "obo",
               clientId: "cid",
               clientSecret,
-              subjectAccount: rootUpstream.id,
+              subjectAccount: rootUpstreamId,
             });
             expect(chainA.status).toBe("completed");
             if (chainA.status !== "completed") return;
+
+            const reconnectKeptWithoutBrowser = yield* h.connectOAuthAccount({
+              slot: "obo-account",
+              method: "obo",
+              clientId: "cid",
+              clientSecret,
+              reconnectAccount: chainA.account.id,
+              browserConsent: false,
+            });
+            expect(reconnectKeptWithoutBrowser.status).toBe("completed");
+
             const chainB = yield* h.connectOAuthAccount({
               slot: "obo-account",
               method: "obo",
@@ -1422,6 +1530,15 @@ tests(declarations, {
             });
             expect(chainB.status).toBe("completed");
             if (chainB.status !== "completed") return;
+
+            const deleteBlocked = yield* Effect.flip(
+              h.accounts.remove({ owner: OWNER_A, account: rootUpstreamId }),
+            );
+            expect(deleteBlocked).toBeInstanceOf(AccountSubjectInUse);
+            if (deleteBlocked instanceof AccountSubjectInUse) {
+              expect(deleteBlocked.account).toBe(rootUpstreamId);
+              expect(deleteBlocked.dependents).toEqual([chainA.account.id]);
+            }
 
             const cachedCycle = yield* Effect.flip(
               h.connectOAuthAccount({
@@ -1462,6 +1579,24 @@ tests(declarations, {
               access_token: exchangedAccessToken,
             });
 
+            yield* h.accounts.remove({ owner: OWNER_A, account: chainB.account.id });
+            yield* h.accounts.remove({ owner: OWNER_A, account: chainA.account.id });
+            const removedUpstream = yield* h.accounts.remove({
+              owner: OWNER_A,
+              account: rootUpstreamId,
+            });
+            expect(removedUpstream.account).toBe(rootUpstreamId);
+
+            expect(() =>
+              oauth2({
+                grant: "token_exchange",
+                tokenUrl,
+                tokenEndpointAuthMethod: "client_secret_basic",
+                scopes: ["api:read"],
+                subjectTokenSource: { type: "account", field: "refresh_token" as never },
+              }),
+            ).toThrow(DeclarationInvalid);
+
             expect(() =>
               oauth2({
                 grant: "jwt_bearer",
@@ -1483,6 +1618,60 @@ tests(declarations, {
               } as never),
             ).toThrow(DeclarationInvalid);
           }),
+        );
+
+        serverBehavior = "ok";
+        yield* withHarness(
+          setup,
+          {
+            responder,
+            trustedSubjectTokenEndpoints: [HttpUrl.make(tokenUrl)],
+          },
+          (h) =>
+            Effect.gen(function* () {
+              yield* h.registerRequirement({
+                slot: "upstream-oauth",
+                providerId: "upstream-oauth-provider",
+                definition: toProviderDefinition("upstream-oauth-provider", {
+                  machine: {
+                    grant: "client_credentials",
+                    tokenUrl,
+                    tokenEndpointAuthMethod: "client_secret_basic",
+                    scopes: ["upstream:read"],
+                  },
+                }),
+              });
+              yield* h.registerRequirement({
+                slot: "obo-account",
+                providerId: "obo-account-provider",
+                definition: toProviderDefinition("obo-account-provider", {
+                  obo: {
+                    grant: "token_exchange",
+                    tokenUrl,
+                    tokenEndpointAuthMethod: "client_secret_basic",
+                    scopes: ["api:read"],
+                    subjectTokenSource: { type: "account", field: "access_token" },
+                  },
+                }),
+              });
+              const upstream = yield* h.connectOAuthAccount({
+                slot: "upstream-oauth",
+                method: "machine",
+                clientId: "up-cid",
+                clientSecret: "up-csec",
+              });
+              expect(upstream.status).toBe("completed");
+              if (upstream.status !== "completed") return;
+              const trustedBinding = yield* h.connectOAuthAccount({
+                slot: "obo-account",
+                method: "obo",
+                clientId: "cid",
+                clientSecret,
+                subjectAccount: upstream.account.id,
+                browserConsent: false,
+              });
+              expect(trustedBinding.status).toBe("completed");
+            }),
         );
       }),
     { setup: setupDb, runs: 6 },

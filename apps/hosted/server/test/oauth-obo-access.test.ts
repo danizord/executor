@@ -7,12 +7,14 @@ import {
   AppId,
   HttpUrl,
   ProviderId,
+  SubjectAccountConsent,
   type Account,
   type AccountConnection,
   type Executor,
 } from "@executor-js/sdk/core";
 import { Cause, Effect, Exit, Option, Schema } from "effect";
 import type { SqlClient } from "effect/sql";
+import { HttpServerRequest } from "effect/http";
 import { CurrentUserId } from "../src/contracts/auth.ts";
 import { CurrentPolicy } from "../src/contracts/authorization.ts";
 import { HostedExecutor } from "../src/contracts/executor.ts";
@@ -24,7 +26,7 @@ import {
   organizationOwner,
 } from "../src/contracts/organization.ts";
 import { ScheduleWakeup } from "../src/contracts/schedules.ts";
-import { startOAuth } from "../src/implementation/accounts.ts";
+import { isAccountSourcedOboMethod, startOAuth } from "../src/implementation/accounts.ts";
 import declarations from "./oauth-obo-access.verifies.ts";
 
 const orgId = Schema.decodeUnknownSync(OrganizationId)("org-obo-test");
@@ -40,6 +42,7 @@ const makeFakeSql = (
   memberId: typeof OrganizationMemberId.Type,
   callerUser: string,
   ownedByCaller: ReadonlySet<AccountId>,
+  scope: "user" | "app" = "user",
 ) => {
   const inHelper = (_column: string, values: ReadonlyArray<unknown>) => ({
     __inValues: values,
@@ -51,7 +54,7 @@ const makeFakeSql = (
         {
           connection: connectionId,
           creator: callerUser,
-          target: { app: appId, requirement: "downstream", scope: "user" },
+          target: { app: appId, requirement: "downstream", scope },
         },
       ]);
     if (query.includes("left join hosted_app_access"))
@@ -116,20 +119,37 @@ tests(declarations, {
           description: null,
           createdAt: new Date("2026-01-01T00:00:00.000Z"),
         };
+        const oboProviderDefinition = {
+          name: "Downstream",
+          auth: {
+            oauth: {
+              type: "oauth2" as const,
+              grant: "token_exchange" as const,
+              tokenUrl: HttpUrl.make("https://idp.example/oauth/token"),
+              scopes: ["api:read"],
+              tokenEndpointAuthMethod: "client_secret_post" as const,
+              subjectTokenSource: { type: "account" as const },
+              response: { access_token: { type: "string" } },
+            },
+          },
+        };
         const sampleConnection: AccountConnection = {
           id: connectionId,
           owner,
           target: { app: appId, requirement: "downstream", name: "Bridge" },
           provider: {
             id: providerId,
-            definition: { name: "Downstream", auth: {} },
+            definition: oboProviderDefinition,
           },
           reconnectAccount: null,
           state: { status: "pending" },
           createdAt: new Date("2026-01-01T00:00:00.000Z"),
           expiresAt: new Date("2026-01-01T01:00:00.000Z"),
         };
-        const startedSubjects: Array<AccountId | undefined> = [];
+        const startedSubjects: Array<{
+          readonly subjectAccount: AccountId | undefined;
+          readonly browserConsent: boolean;
+        }> = [];
         let wakeups = 0;
         const fakeExecutor = {
           apps: {
@@ -137,22 +157,37 @@ tests(declarations, {
           },
           accountConnections: {
             get: () => Effect.succeed(sampleConnection),
-            startOAuth: (input: { readonly subjectAccount?: AccountId | undefined }) => {
-              startedSubjects.push(input.subjectAccount);
-              return Effect.succeed({
-                status: "completed" as const,
-                account: sampleAccount,
-              });
-            },
+            startOAuth: (input: { readonly subjectAccount?: AccountId | undefined }) =>
+              Effect.gen(function* () {
+                const browserConsent = yield* SubjectAccountConsent;
+                startedSubjects.push({ subjectAccount: input.subjectAccount, browserConsent });
+                return {
+                  status: "completed" as const,
+                  account: sampleAccount,
+                };
+              }),
           },
         } as unknown as Executor;
 
-        const provide = <A, E, R>(effect: Effect.Effect<A, E, R>) =>
+        const provide = <A, E, R>(
+          effect: Effect.Effect<A, E, R>,
+          options: {
+            readonly scope?: "user" | "app";
+            readonly authorization?: string;
+          } = {},
+        ) =>
           effect.pipe(
             Effect.provideService(HostedExecutor, Effect.succeed(fakeExecutor)),
             Effect.provideService(
               GroupDatabase,
-              Effect.succeed(makeFakeSql(memberId, callerUser, new Set([callerAccount]))),
+              Effect.succeed(
+                makeFakeSql(
+                  memberId,
+                  callerUser,
+                  new Set([callerAccount]),
+                  options.scope ?? "user",
+                ),
+              ),
             ),
             Effect.provideService(CurrentOrganization, {
               organization: orgId,
@@ -162,6 +197,10 @@ tests(declarations, {
             }),
             Effect.provideService(CurrentUserId, callerUser),
             Effect.provideService(CurrentPolicy, fullAuthority),
+            Effect.provideService(HttpServerRequest.HttpServerRequest, {
+              headers:
+                options.authorization === undefined ? {} : { authorization: options.authorization },
+            } as unknown as HttpServerRequest.HttpServerRequest),
             Effect.provideService(
               ScheduleWakeup,
               Effect.sync(() => {
@@ -169,6 +208,30 @@ tests(declarations, {
               }),
             ),
           );
+
+        expect(isAccountSourcedOboMethod(sampleConnection.provider, "oauth")).toBe(true);
+        const appScopeRefused = yield* Effect.exit(
+          provide(
+            startOAuth(owner, {
+              connection: connectionId,
+              method: "oauth",
+              redirectUri,
+              subjectAccount: callerAccount,
+            }),
+            { scope: "app" },
+          ),
+        );
+        expect(Exit.isFailure(appScopeRefused)).toBe(true);
+        if (Exit.isFailure(appScopeRefused)) {
+          const failure = Option.getOrUndefined(Cause.findErrorOption(appScopeRefused.cause));
+          expect(failure, Cause.pretty(appScopeRefused.cause)).toMatchObject({
+            _tag: "RequirementMismatch",
+            scope: "app",
+            reason: "subject_account",
+          });
+        }
+        expect(startedSubjects).toEqual([]);
+        expect(wakeups).toBe(0);
 
         const refused = yield* Effect.exit(
           provide(
@@ -190,7 +253,7 @@ tests(declarations, {
         expect(startedSubjects).toEqual([]);
         expect(wakeups).toBe(0);
 
-        const allowed = yield* provide(
+        const allowedBrowser = yield* provide(
           startOAuth(owner, {
             connection: connectionId,
             method: "oauth",
@@ -198,9 +261,25 @@ tests(declarations, {
             subjectAccount: callerAccount,
           }),
         );
-        expect(allowed.status).toBe("completed");
-        expect(startedSubjects).toEqual([callerAccount]);
+        expect(allowedBrowser.status).toBe("completed");
+        expect(startedSubjects).toEqual([{ subjectAccount: callerAccount, browserConsent: true }]);
         expect(wakeups).toBe(1);
+
+        const bearerCall = yield* provide(
+          startOAuth(owner, {
+            connection: connectionId,
+            method: "oauth",
+            redirectUri,
+            subjectAccount: callerAccount,
+          }),
+          { authorization: "Bearer pat_token" },
+        );
+        expect(bearerCall.status).toBe("completed");
+        expect(startedSubjects).toEqual([
+          { subjectAccount: callerAccount, browserConsent: true },
+          { subjectAccount: callerAccount, browserConsent: false },
+        ]);
+        expect(wakeups).toBe(2);
       }),
     { runs: 5 },
   ),

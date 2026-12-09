@@ -87,6 +87,7 @@ export {
   type AuthMethodData,
   type AuthMethods,
   type ManyAccounts,
+  type OAuthSubjectTokenField,
   type OAuthSubjectTokenSource,
   type OAuthTokenTypeUri,
   type Provider,

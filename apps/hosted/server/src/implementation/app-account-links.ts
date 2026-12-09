@@ -28,7 +28,7 @@ import { HostedExecutor } from "../contracts/executor.ts";
 import { OrganizationForbidden } from "../contracts/organization.ts";
 import { ScheduleWakeup } from "../contracts/schedules.ts";
 import { appManagerOwner, currentOwner, usableApp } from "./access.ts";
-import { connectAccount, connectionUrl } from "./accounts.ts";
+import { connectAccount, connectionUrl, isAccountSourcedOboMethod } from "./accounts.ts";
 import { accountOAuthRedirectUri } from "./auth.ts";
 import { addLink, callerLinkedAccounts, lockedChange, removeLink } from "./app-accounts.ts";
 import {
@@ -426,9 +426,19 @@ export const hostedAppAccountHandlers = HttpApiBuilder.group(HostedApi, "appAcco
           const executor = yield* Effect.flatten(HostedExecutor);
           const app = yield* executor.apps.get({ owner, app: params.app });
           yield* requireAccountOwner(params.account);
+          const account = yield* executor.accounts.get({ owner, account: params.account });
+          const provider = yield* executor.accounts
+            .provider({ owner, account: params.account })
+            .pipe(Effect.catchTag("ProviderNotFound", () => Effect.fail(new StorageError())));
+          if (isAccountSourcedOboMethod(provider, account.method))
+            return yield* new RequirementMismatch({
+              app: params.app,
+              requirement: params.requirement,
+              scope: "app",
+              reason: "subject_account",
+            });
           if (isNewFormat(executor, app))
             return yield* newFormatLink(executor, owner, app, "app", user, params);
-          yield* executor.accounts.get({ owner, account: params.account });
           const changed = yield* lockedChange(
             executor,
             { app: params.app, access: "manage", account: params.account },

@@ -291,7 +291,7 @@ GET /api/organizations/:organization/apps/:app  200 application/json.requirement
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|6.scopes?: Array<string>
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.type: "account"
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1: closed object
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -348,7 +348,7 @@ GET /api/organizations/:organization/apps/:app  200 application/json.requirement
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|7.scopes: Array<string>
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.type: "account"
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1: closed object
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -405,7 +405,7 @@ GET /api/organizations/:organization/apps/:app  200 application/json.requirement
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|8.scopes?: Array<string>
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.type: "account"
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1: closed object
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -462,7 +462,7 @@ GET /api/organizations/:organization/apps/:app  200 application/json.requirement
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|9.scopes: Array<string>
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.type: "account"
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1: closed object
 GET /api/organizations/:organization/apps/:app  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|2.type: "self"
@@ -979,7 +979,7 @@ PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requ
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|6.scopes?: Array<string>
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.type: "account"
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1: closed object
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -1036,7 +1036,7 @@ PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requ
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|7.scopes: Array<string>
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.type: "account"
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1: closed object
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -1093,7 +1093,7 @@ PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requ
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|8.scopes?: Array<string>
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.type: "account"
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1: closed object
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -1150,7 +1150,7 @@ PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requ
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|9.scopes: Array<string>
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.type: "account"
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1: closed object
 PATCH /api/organizations/:organization/apps/:app/name  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|2.type: "self"
@@ -1497,7 +1497,7 @@ POST /api/organizations/:organization/apps/:app/activate  200 application/json.r
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|6.scopes?: Array<string>
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.type: "account"
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1: closed object
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -1554,7 +1554,7 @@ POST /api/organizations/:organization/apps/:app/activate  200 application/json.r
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|7.scopes: Array<string>
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.type: "account"
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1: closed object
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -1611,7 +1611,7 @@ POST /api/organizations/:organization/apps/:app/activate  200 application/json.r
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|8.scopes?: Array<string>
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.type: "account"
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1: closed object
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -1668,7 +1668,7 @@ POST /api/organizations/:organization/apps/:app/activate  200 application/json.r
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|9.scopes: Array<string>
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.type: "account"
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1: closed object
 POST /api/organizations/:organization/apps/:app/activate  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|2.type: "self"
@@ -2040,7 +2040,7 @@ POST /api/organizations/:organization/apps/deploy  200 application/json.requirem
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|6.scopes?: Array<string>
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.type: "account"
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1: closed object
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -2097,7 +2097,7 @@ POST /api/organizations/:organization/apps/deploy  200 application/json.requirem
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|7.scopes: Array<string>
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.type: "account"
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1: closed object
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -2154,7 +2154,7 @@ POST /api/organizations/:organization/apps/deploy  200 application/json.requirem
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|8.scopes?: Array<string>
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.type: "account"
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1: closed object
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -2211,7 +2211,7 @@ POST /api/organizations/:organization/apps/deploy  200 application/json.requirem
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|9.scopes: Array<string>
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.type: "account"
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1: closed object
 POST /api/organizations/:organization/apps/deploy  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|2.type: "self"
@@ -2599,7 +2599,7 @@ POST /api/organizations/:organization/apps/import  200 application/json.requirem
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|6.scopes?: Array<string>
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.type: "account"
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1: closed object
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -2656,7 +2656,7 @@ POST /api/organizations/:organization/apps/import  200 application/json.requirem
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|7.scopes: Array<string>
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.type: "account"
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1: closed object
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -2713,7 +2713,7 @@ POST /api/organizations/:organization/apps/import  200 application/json.requirem
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|8.scopes?: Array<string>
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.type: "account"
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1: closed object
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -2770,7 +2770,7 @@ POST /api/organizations/:organization/apps/import  200 application/json.requirem
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|9.scopes: Array<string>
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.type: "account"
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1: closed object
 POST /api/organizations/:organization/apps/import  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|2.type: "self"
@@ -3121,7 +3121,7 @@ POST /api/organizations/:organization/apps/install  200 application/json.require
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|6.scopes?: Array<string>
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1.type: "account"
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|1: closed object
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -3178,7 +3178,7 @@ POST /api/organizations/:organization/apps/install  200 application/json.require
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|7.scopes: Array<string>
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1.type: "account"
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|1: closed object
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -3235,7 +3235,7 @@ POST /api/organizations/:organization/apps/install  200 application/json.require
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|8.scopes?: Array<string>
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1.type: "account"
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|1: closed object
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -3292,7 +3292,7 @@ POST /api/organizations/:organization/apps/install  200 application/json.require
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|9.scopes: Array<string>
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1.type: "account"
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|1: closed object
 POST /api/organizations/:organization/apps/install  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|2.type: "self"

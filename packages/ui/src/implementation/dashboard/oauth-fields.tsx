@@ -46,12 +46,29 @@ export function OAuthSetup<E extends UserFacingError>({
 }) {
   const { result, data, refresh } = useQuery(query);
   const refreshedOnMount = useRef(false);
+  const [silentRefresh, setSilentRefresh] = useState(
+    () =>
+      Option.isSome(data) &&
+      !result.waiting &&
+      (data.value.grant === "token_exchange" || data.value.grant === "jwt_bearer") &&
+      data.value.subjectTokenSource.type === "account",
+  );
   useEffect(() => {
     if (refreshedOnMount.current) return;
     refreshedOnMount.current = true;
-    if (Option.isSome(data) && !result.waiting) refresh();
+    if (
+      Option.isSome(data) &&
+      !result.waiting &&
+      (data.value.grant === "token_exchange" || data.value.grant === "jwt_bearer") &&
+      data.value.subjectTokenSource.type === "account"
+    )
+      refresh();
   }, [data, refresh, result.waiting]);
-  const failed = AsyncResult.isFailure(result);
+  const explicitRefresh = () => {
+    setSilentRefresh(false);
+    refresh();
+  };
+  const failed = AsyncResult.isFailure(result) && !(silentRefresh && Option.isSome(data));
   const loading = Option.isNone(data);
   const action = failed ? (
     <ErrorNotice
@@ -59,7 +76,7 @@ export function OAuthSetup<E extends UserFacingError>({
         undeclaredError(result.cause),
       )}
       context="While preparing account sign-in."
-      retry={refresh}
+      retry={explicitRefresh}
       retrying={result.waiting}
     />
   ) : loading ? (
@@ -74,7 +91,7 @@ export function OAuthSetup<E extends UserFacingError>({
       {children({
         setup: Option.isSome(data) ? data.value : "unresolved",
         action,
-        refresh,
+        refresh: explicitRefresh,
       })}
     </div>
   );
@@ -161,6 +178,15 @@ export function OAuthFields<A, E>({
     setup !== "unresolved" && (setup.grant === "token_exchange" || setup.grant === "jwt_bearer")
       ? setup.subjectTokenSource
       : undefined;
+  const oboTokenEndpointOrigin =
+    setup !== "unresolved" && (setup.grant === "token_exchange" || setup.grant === "jwt_bearer")
+      ? new URL(setup.tokenEndpoint).origin
+      : undefined;
+  const subjectAccountsUnavailable =
+    subjectTokenSource?.type === "account" &&
+    setup !== "unresolved" &&
+    (setup.grant === "token_exchange" || setup.grant === "jwt_bearer") &&
+    setup.subjectAccounts === undefined;
   const eligibleSubjectAccounts =
     subjectTokenSource?.type === "account" &&
     setup !== "unresolved" &&
@@ -411,7 +437,8 @@ export function OAuthFields<A, E>({
               disabled={
                 pending ||
                 disabled ||
-                (account === undefined && eligibleSubjectAccounts.length === 0)
+                (account === undefined &&
+                  (subjectAccountsUnavailable || eligibleSubjectAccounts.length === 0))
               }
               onValueChange={(value) => {
                 setSubjectAccount(
@@ -423,9 +450,11 @@ export function OAuthFields<A, E>({
               <SelectTrigger aria-label="Subject account">
                 <SelectValue
                   placeholder={
-                    eligibleSubjectAccounts.length === 0
-                      ? "No eligible accounts"
-                      : "Choose an account"
+                    subjectAccountsUnavailable
+                      ? "Sign in to choose an account"
+                      : eligibleSubjectAccounts.length === 0
+                        ? "No eligible accounts"
+                        : "Choose an account"
                   }
                 />
               </SelectTrigger>
@@ -443,10 +472,25 @@ export function OAuthFields<A, E>({
               </SelectContent>
             </Select>
           </label>
-          {eligibleSubjectAccounts.length === 0 && account === undefined && (
+          {subjectAccountsUnavailable && account === undefined ? (
             <p className="text-xs text-muted-foreground">
-              Connect another account first to use it as the subject token source.
+              Sign in to the dashboard in this browser to choose a subject account.
             </p>
+          ) : (
+            <>
+              {eligibleSubjectAccounts.length === 0 && account === undefined && (
+                <p className="text-xs text-muted-foreground">
+                  Connect another OAuth account first to use it as the subject token source.
+                </p>
+              )}
+              {oboTokenEndpointOrigin !== undefined && (
+                <p className="text-xs text-muted-foreground">
+                  This account’s{" "}
+                  {subjectTokenSource.field === "id_token" ? "ID token" : "access token"} is sent to{" "}
+                  {oboTokenEndpointOrigin}.
+                </p>
+              )}
+            </>
           )}
         </div>
       )}

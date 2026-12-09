@@ -78,6 +78,16 @@ export const CurrentActor = Context.Reference<string | undefined>("executor/Curr
 });
 
 /**
+ * Whether an interactive browser session is authorizing a new or changed `subjectAccount` binding
+ * for an On-Behalf-Of grant. Products provide `true` only on browser-authenticated handlers; API
+ * and non-browser callers keep the default `false`, which restricts new/changed `subjectAccount`
+ * bindings to `OAuthOptions.trustedSubjectTokenEndpoints`. Never read from untrusted request input.
+ */
+export const SubjectAccountConsent = Context.Reference<boolean>("executor/SubjectAccountConsent", {
+  defaultValue: () => false,
+});
+
+/**
  * An account an app requirement uses: the product authorizes it by the app link of that account to
  * that requirement. Requirement names are unique across scopes.
  */

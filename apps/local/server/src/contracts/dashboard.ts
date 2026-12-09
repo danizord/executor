@@ -15,6 +15,7 @@ import { AccountChoiceUnsupported, ToolKind, ToolKindMismatch } from "@executor-
 import {
   AppWorkflowsActive,
   AccountWorkflowsActive,
+  AccountSubjectInUse,
   NewFormatAppsOff,
 } from "@executor-js/sdk/core";
 import { DashboardSchedules } from "./schedules.ts";
@@ -791,6 +792,7 @@ const dashboardApi = HttpApi.make("local-dashboard").add(
           AccountLinkedToApp,
           AccountWebhooksActive,
           AccountWorkflowsActive,
+          AccountSubjectInUse,
           AccountManagementBlocked,
         ],
       }),

@@ -262,7 +262,7 @@ GET /v1/account-connections/:connection  200 application/json.provider.definitio
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|6.scopes?: Array<string>
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.type: "account"
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1: closed object
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -319,7 +319,7 @@ GET /v1/account-connections/:connection  200 application/json.provider.definitio
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|7.scopes: Array<string>
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.type: "account"
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1: closed object
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -376,7 +376,7 @@ GET /v1/account-connections/:connection  200 application/json.provider.definitio
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.scopes?: Array<string>
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.type: "account"
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1: closed object
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -433,7 +433,7 @@ GET /v1/account-connections/:connection  200 application/json.provider.definitio
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.scopes: Array<string>
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.type: "account"
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1: closed object
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.subjectTokenSource|2.type: "self"
@@ -762,7 +762,7 @@ POST /v1/account-connections  200 application/json.provider.definition.auth.*|6.
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|6.scopes?: Array<string>
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-POST /v1/account-connections  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+POST /v1/account-connections  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.type: "account"
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1: closed object
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -819,7 +819,7 @@ POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.scopes: Array<string>
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.type: "account"
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1: closed object
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -876,7 +876,7 @@ POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.scopes?: Array<string>
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.type: "account"
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1: closed object
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -933,7 +933,7 @@ POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.scopes: Array<string>
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.type: "account"
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1: closed object
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.subjectTokenSource|2.type: "self"
@@ -1268,7 +1268,7 @@ POST /v1/account-connections/:connection/cancel  200 application/json.provider.d
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|6.scopes?: Array<string>
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.type: "account"
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1: closed object
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -1325,7 +1325,7 @@ POST /v1/account-connections/:connection/cancel  200 application/json.provider.d
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|7.scopes: Array<string>
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.type: "account"
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1: closed object
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -1382,7 +1382,7 @@ POST /v1/account-connections/:connection/cancel  200 application/json.provider.d
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.scopes?: Array<string>
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.type: "account"
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1: closed object
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -1439,7 +1439,7 @@ POST /v1/account-connections/:connection/cancel  200 application/json.provider.d
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.scopes: Array<string>
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.type: "account"
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1: closed object
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.subjectTokenSource|2.type: "self"
@@ -1788,7 +1788,7 @@ POST /v1/account-connections/oauth/find  200 application/json.provider.definitio
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|6.scopeSeparator?: string (minLength 1)
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|6.scopes?: Array<string>
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|6.subjectTokenSource: closed object | closed object | closed object
-POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.field?: string (minLength 1)
+POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1.type: "account"
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|6.subjectTokenSource|1: closed object
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|6.subjectTokenSource|2.type: "self"
@@ -1845,7 +1845,7 @@ POST /v1/account-connections/oauth/find  200 application/json.provider.definitio
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|7.scopeSeparator?: string (minLength 1)
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|7.scopes: Array<string>
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|7.subjectTokenSource: closed object | closed object | closed object
-POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.field?: string (minLength 1)
+POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1.type: "account"
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|7.subjectTokenSource|1: closed object
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|7.subjectTokenSource|2.type: "self"
@@ -1902,7 +1902,7 @@ POST /v1/account-connections/oauth/find  200 application/json.provider.definitio
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.scopeSeparator?: string (minLength 1)
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.scopes?: Array<string>
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.subjectTokenSource: closed object | closed object | closed object
-POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.field?: string (minLength 1)
+POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1.type: "account"
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.subjectTokenSource|1: closed object
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.subjectTokenSource|2.type: "self"
@@ -1959,7 +1959,7 @@ POST /v1/account-connections/oauth/find  200 application/json.provider.definitio
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.scopeSeparator?: string (minLength 1)
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.scopes: Array<string>
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.subjectTokenSource: closed object | closed object | closed object
-POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.field?: string (minLength 1)
+POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1.type: "account"
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.subjectTokenSource|1: closed object
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.subjectTokenSource|2.type: "self"
@@ -2096,13 +2096,14 @@ POST /v1/account-connections/oauth/setup  200 application/json|3.resource|2.valu
 POST /v1/account-connections/oauth/setup  200 application/json|3.resource|2: closed object
 POST /v1/account-connections/oauth/setup  200 application/json|3.scopes: Array<string>
 POST /v1/account-connections/oauth/setup  200 application/json|3.subjectTokenSource: closed object | closed object | closed object
-POST /v1/account-connections/oauth/setup  200 application/json|3.subjectTokenSource|1.field?: string (minLength 1)
+POST /v1/account-connections/oauth/setup  200 application/json|3.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /v1/account-connections/oauth/setup  200 application/json|3.subjectTokenSource|1.type: "account"
 POST /v1/account-connections/oauth/setup  200 application/json|3.subjectTokenSource|1: closed object
 POST /v1/account-connections/oauth/setup  200 application/json|3.subjectTokenSource|2.type: "self"
 POST /v1/account-connections/oauth/setup  200 application/json|3.subjectTokenSource|2: closed object
 POST /v1/account-connections/oauth/setup  200 application/json|3.subjectTokenSource|3.type: "host"
 POST /v1/account-connections/oauth/setup  200 application/json|3.subjectTokenSource|3: closed object
+POST /v1/account-connections/oauth/setup  200 application/json|3.tokenEndpoint: string
 POST /v1/account-connections/oauth/setup  200 application/json|3.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 POST /v1/account-connections/oauth/setup  200 application/json|3: closed object
 POST /v1/account-connections/oauth/setup  200 application/json|4.firstParty?.label: string (minLength 1)
@@ -2125,13 +2126,14 @@ POST /v1/account-connections/oauth/setup  200 application/json|4.resource|2.valu
 POST /v1/account-connections/oauth/setup  200 application/json|4.resource|2: closed object
 POST /v1/account-connections/oauth/setup  200 application/json|4.scopes: Array<string>
 POST /v1/account-connections/oauth/setup  200 application/json|4.subjectTokenSource: closed object | closed object | closed object
-POST /v1/account-connections/oauth/setup  200 application/json|4.subjectTokenSource|1.field?: string (minLength 1)
+POST /v1/account-connections/oauth/setup  200 application/json|4.subjectTokenSource|1.field?: "access_token" | "id_token"
 POST /v1/account-connections/oauth/setup  200 application/json|4.subjectTokenSource|1.type: "account"
 POST /v1/account-connections/oauth/setup  200 application/json|4.subjectTokenSource|1: closed object
 POST /v1/account-connections/oauth/setup  200 application/json|4.subjectTokenSource|2.type: "self"
 POST /v1/account-connections/oauth/setup  200 application/json|4.subjectTokenSource|2: closed object
 POST /v1/account-connections/oauth/setup  200 application/json|4.subjectTokenSource|3.type: "host"
 POST /v1/account-connections/oauth/setup  200 application/json|4.subjectTokenSource|3: closed object
+POST /v1/account-connections/oauth/setup  200 application/json|4.tokenEndpoint: string
 POST /v1/account-connections/oauth/setup  200 application/json|4.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 POST /v1/account-connections/oauth/setup  200 application/json|4: closed object
 POST /v1/account-connections/oauth/setup  api middleware executor/RequestRejection

@@ -1,17 +1,19 @@
-import { AccountWorkflowsActive } from "../contracts/account.ts";
-import { AccountWebhookDependent, AccountWebhooksActive } from "../contracts/account.ts";
 import { Clock, Data, Effect, Redacted, Schema } from "effect";
 import type { HostCrypto } from "./host-crypto.ts";
 import {
   Account,
   AccountNotFound,
+  AccountSubjectInUse,
+  AccountWebhookDependent,
+  AccountWebhooksActive,
+  AccountWorkflowsActive,
   type AccountSignIn,
   type ManagedAccountInputs,
 } from "../contracts/account.ts";
 import { OAuthGrant } from "../contracts/oauth.ts";
 import type { Executor, ResourceLifecycle } from "../contracts/executor.ts";
 import { Provider, ProviderNotFound } from "../contracts/provider.ts";
-import { AccountId, StorageError, type OwnerId, type ProviderId } from "../contracts/shared.ts";
+import { AccountId, OwnerId, StorageError, type ProviderId } from "../contracts/shared.ts";
 import { StoredAccount, type Credentials } from "../contracts/storage.ts";
 import { query, transaction, type Query } from "./database.ts";
 import { validateFields } from "./provider.ts";
@@ -100,6 +102,80 @@ const webhookDependents = (tx: Query, account: AccountId) =>
         .filter((row) => row.status !== "disabled" || row.sourceAccount === account)
         .map((row) => ({ app: row.app, subscription: row.id, status: row.status })),
     ).pipe(Effect.mapError(() => new StorageError()));
+  });
+
+const isAccountOboMethod = (provider: Provider, methodName: string) => {
+  if (!Object.hasOwn(provider.definition.auth, methodName)) return false;
+  const auth = provider.definition.auth[methodName];
+  return (
+    auth !== undefined &&
+    auth.type === "oauth2" &&
+    (auth.grant === "token_exchange" || auth.grant === "jwt_bearer") &&
+    auth.subjectTokenSource.type === "account"
+  );
+};
+
+const subjectAccountDependents = (
+  tx: Query,
+  credentials: Credentials,
+  account: AccountId,
+  owner: OwnerId,
+) =>
+  Effect.gen(function* () {
+    const peers = yield* query(() =>
+      tx.findMany("accounts", {
+        select: ["id", "provider", "method"],
+        where: (b) => b.and(b("owner", "=", owner), b("id", "!=", account)),
+        orderBy: ["id", "asc"],
+      }),
+    );
+    if (peers.length === 0) return [];
+    const providerIds = [...new Set(peers.map((peer) => peer.provider))];
+    const providerRows = yield* query(() =>
+      tx.findMany("providers", {
+        where: (b) => b("id", "in", providerIds),
+      }),
+    );
+    const providers = new Map<string, Provider>();
+    for (const row of providerRows) {
+      const decoded = yield* Schema.decodeUnknownEffect(Provider)(row).pipe(
+        Effect.mapError(() => new StorageError()),
+      );
+      providers.set(decoded.id, decoded);
+    }
+    const candidates = peers.filter((peer) => {
+      const provider = providers.get(peer.provider);
+      return provider !== undefined && isAccountOboMethod(provider, peer.method);
+    });
+    if (candidates.length === 0) return [];
+    const grantRows = yield* query(() =>
+      tx.findMany("oauthGrants", {
+        select: ["id", "encrypted"],
+        where: (b) =>
+          b(
+            "id",
+            "in",
+            candidates.map((candidate) => candidate.id),
+          ),
+      }),
+    );
+    const dependents: Array<AccountId> = [];
+    for (const row of grantRows) {
+      const candidateId = yield* Schema.decodeUnknownEffect(AccountId)(row.id).pipe(
+        Effect.mapError(() => new StorageError()),
+      );
+      const grant = yield* credentials.decrypt(candidateId, Redacted.make(row.encrypted)).pipe(
+        Effect.flatMap((value) => Schema.decodeUnknownEffect(OAuthGrant)(Redacted.value(value))),
+        Effect.orElseSucceed(() => undefined),
+      );
+      if (
+        grant !== undefined &&
+        (grant.grant === "token_exchange" || grant.grant === "jwt_bearer") &&
+        grant.subjectAccount === account
+      )
+        dependents.push(candidateId);
+    }
+    return dependents.toSorted();
   });
 
 export const defaultLabel = (tx: Query, owner: OwnerId, provider: ProviderId) =>
@@ -266,6 +342,17 @@ export const makeAccounts = (
             db.findFirst("workflowAccounts", { where: (b) => b("account", "=", owned.id) }),
           );
           if (workflow !== null) return yield* new AccountWorkflowsActive({ account: owned.id });
+          const [firstDependent, ...otherDependents] = yield* subjectAccountDependents(
+            db,
+            credentials,
+            owned.id,
+            owned.owner,
+          );
+          if (firstDependent !== undefined)
+            return yield* new AccountSubjectInUse({
+              account: owned.id,
+              dependents: [firstDependent, ...otherDependents],
+            });
           if (lifecycle) {
             const account = yield* Schema.decodeUnknownEffect(Account)(owned).pipe(
               Effect.mapError(() => new StorageError()),
@@ -314,6 +401,23 @@ export const makeAccounts = (
                 tx.findFirst("workflowAccounts", { where: (b) => b("account", "=", row.id) }),
               );
               if (workflow !== null) return yield* new AccountWorkflowsActive({ account: row.id });
+              const rowId = yield* Schema.decodeUnknownEffect(AccountId)(row.id).pipe(
+                Effect.mapError(() => new StorageError()),
+              );
+              const rowOwner = yield* Schema.decodeUnknownEffect(OwnerId)(row.owner).pipe(
+                Effect.mapError(() => new StorageError()),
+              );
+              const [firstDependent, ...otherDependents] = yield* subjectAccountDependents(
+                tx,
+                credentials,
+                rowId,
+                rowOwner,
+              );
+              if (firstDependent !== undefined)
+                return yield* new AccountSubjectInUse({
+                  account: rowId,
+                  dependents: [firstDependent, ...otherDependents],
+                });
               if (lifecycle) {
                 const account = yield* Schema.decodeUnknownEffect(Account)(row).pipe(
                   Effect.mapError(() => new StorageError()),

@@ -13,7 +13,8 @@
   - textbox "Client secret"
   - text: Subject account
   - combobox "Subject account" [disabled]: No eligible accounts
-  - paragraph: Connect another account first to use it as the subject token source.
+  - paragraph: Connect another OAuth account first to use it as the subject token source.
+  - paragraph: This account’s access token is sent to http://<loopback>.
   - paragraph:
     - img
     - text: The app can read your Downstream sign-in and send it anywhere. You can ask your agent to limit where it is sent.

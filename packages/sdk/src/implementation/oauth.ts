@@ -1,4 +1,9 @@
-import { CurrentActor, type AppAccountUse, type ResourceLifecycle } from "../contracts/executor.ts";
+import {
+  CurrentActor,
+  SubjectAccountConsent,
+  type AppAccountUse,
+  type ResourceLifecycle,
+} from "../contracts/executor.ts";
 import type { BackgroundWork } from "../contracts/declarations.ts";
 import { parseDestination, parseEndpoint, httpsOnlyUrlPolicy } from "@executor-js/utils/url-policy";
 import {
@@ -768,6 +773,7 @@ export const makeOAuth = (
       readonly subjectAccount?: AccountId | undefined;
       readonly subjectToken?: string | undefined;
       readonly subjectActor?: string | undefined;
+      readonly tokenEndpoint: typeof HttpUrl.Type;
       readonly audience?: string | undefined;
       readonly resource?: string | undefined;
       readonly scopes: readonly string[];
@@ -798,6 +804,7 @@ export const makeOAuth = (
             method: input.method,
             ...(input.account === undefined ? {} : { account: input.account }),
             ...(actor === undefined ? {} : { actor }),
+            tokenEndpoint: input.tokenEndpoint,
             ...(input.audience === undefined ? {} : { audience: input.audience }),
             ...(input.resource === undefined ? {} : { resource: input.resource }),
             scopes: input.scopes,
@@ -826,6 +833,11 @@ export const makeOAuth = (
           const upstreamProvider = yield* storedProvider(upstream.provider).pipe(
             Effect.catchTag("ProviderNotFound", () => Effect.fail(new StorageError())),
           );
+          const upstreamMethod = Object.hasOwn(upstreamProvider.definition.auth, upstream.method)
+            ? upstreamProvider.definition.auth[upstream.method]
+            : undefined;
+          if (upstreamMethod === undefined || upstreamMethod.type !== "oauth2")
+            return yield* new SubjectTokenUnavailable({ permanent: true });
           const nextVisited = new Set(visited);
           nextVisited.add(upstream.id);
           const credential = yield* resolveCredentials(
@@ -913,13 +925,15 @@ export const makeOAuth = (
         (error) =>
           Effect.gen(function* () {
             const upstream = resolved.upstream!;
+            const retryVisited = new Set(visited);
+            retryVisited.add(upstream.account.id);
             const refreshed = yield* resolveCredentials(
               purpose,
               upstream.account,
               upstream.provider,
               { contested: false },
-              { fields: upstream.fields },
-              visited,
+              { fields: upstream.fields, windowed: true },
+              retryVisited,
             );
             const nextValue = Redacted.value(refreshed.fields)[upstream.fieldName];
             if (
@@ -969,6 +983,7 @@ export const makeOAuth = (
                 subjectAccount: operating.subjectAccount,
                 subjectToken: operating.subjectToken,
                 subjectActor: operating.subjectActor,
+                tokenEndpoint: HttpUrl.make(operating.server.token_endpoint),
                 audience: operating.grant === "token_exchange" ? operating.audience : undefined,
                 resource: operating.resource,
                 scopes: operating.scopes,
@@ -1431,6 +1446,7 @@ export const makeOAuth = (
           grant: method.grant,
           tokenEndpointAuthMethod: method.tokenEndpointAuthMethod,
           subjectTokenSource: method.subjectTokenSource,
+          tokenEndpoint: HttpUrl.make(discovered.server.token_endpoint),
           resource,
         } satisfies OAuthClientSetup;
       const operator =
@@ -2160,6 +2176,16 @@ export const makeOAuth = (
             discovered.subjectTokenSource.type === "host"
               ? (currentActor ?? previousObo?.subjectActor)
               : undefined;
+          const tokenEndpoint = HttpUrl.make(discovered.server.token_endpoint);
+          if (
+            discovered.subjectTokenSource.type === "account" &&
+            input.subjectAccount !== undefined
+          ) {
+            const browserConsent = yield* SubjectAccountConsent;
+            const trusted = options?.trustedSubjectTokenEndpoints ?? [];
+            if (!browserConsent && !trusted.includes(tokenEndpoint))
+              return yield* new OAuthSetupFailed({ reason: "subject_token_endpoint_untrusted" });
+          }
           if (
             existing !== undefined &&
             subjectAccount !== undefined &&
@@ -2178,6 +2204,7 @@ export const makeOAuth = (
               subjectAccount,
               subjectToken: selfSubjectToken,
               subjectActor,
+              tokenEndpoint,
               audience: discovered.grant === "token_exchange" ? discovered.audience : undefined,
               resource: discovered.resource,
               scopes: discovered.scopes,
@@ -2260,10 +2287,40 @@ export const makeOAuth = (
                 const claimed = yield* requireOpen(input, current);
                 if (!checked && wantsCheck(lifecycle?.newFormatAccounts, claimed))
                   return needsCheck;
-                const stored =
-                  existing === undefined
-                    ? undefined
-                    : yield* lockedAccount(tx, { account: account.id, owner: input.owner });
+                let stored: StoredAccount | undefined = undefined;
+                if (subjectAccount !== undefined && existing !== undefined) {
+                  for (const id of [existing.id, subjectAccount].toSorted())
+                    if (id === existing.id)
+                      stored = yield* lockedAccount(tx, {
+                        account: existing.id,
+                        owner: input.owner,
+                      });
+                    else
+                      yield* lockedAccount(tx, {
+                        account: subjectAccount,
+                        owner: input.owner,
+                      }).pipe(
+                        Effect.catchTag("AccountNotFound", () =>
+                          Effect.fail(
+                            new OAuthSetupFailed({ reason: "subject_token_unavailable" }),
+                          ),
+                        ),
+                      );
+                } else {
+                  if (subjectAccount !== undefined)
+                    yield* lockedAccount(tx, {
+                      account: subjectAccount,
+                      owner: input.owner,
+                    }).pipe(
+                      Effect.catchTag("AccountNotFound", () =>
+                        Effect.fail(new OAuthSetupFailed({ reason: "subject_token_unavailable" })),
+                      ),
+                    );
+                  stored =
+                    existing === undefined
+                      ? undefined
+                      : yield* lockedAccount(tx, { account: account.id, owner: input.owner });
+                }
                 const saved = stored ?? {
                   ...account,
                   label: input.label ?? (yield* defaultLabel(tx, input.owner, input.provider)),

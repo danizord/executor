@@ -170,12 +170,14 @@ export const OAuthClientSetup = Schema.Union([
     grant: Schema.Literal("token_exchange"),
     tokenEndpointAuthMethod: OAuthSecretClientAuth,
     subjectTokenSource: OAuthSubjectTokenSource,
+    tokenEndpoint: HttpUrl,
   }),
   Schema.Struct({
     ...clientSetup,
     grant: Schema.Literal("jwt_bearer"),
     tokenEndpointAuthMethod: OAuthSecretClientAuth,
     subjectTokenSource: OAuthSubjectTokenSource,
+    tokenEndpoint: HttpUrl,
   }),
 ]);
 export type OAuthClientSetup = typeof OAuthClientSetup.Type;
@@ -616,11 +618,18 @@ export interface OAuthOptions {
   /** The operator's own OAuth clients, offered after supplied and saved clients. */
   readonly firstPartyClients?: readonly FirstPartyOAuthClient[];
   /**
+   * Exact token endpoint URLs trusted to receive subject tokens from `{ type: "account" }` OBO
+   * bindings created or changed outside an interactive browser session (e.g., via bearer API).
+   * Defaults to empty `[]`, which requires browser consent for every new or changed binding.
+   */
+  readonly trustedSubjectTokenEndpoints?: readonly (typeof HttpUrl.Type)[];
+  /**
    * Optional host-owned seam supplying the account subject's token for On-Behalf-Of
    * (`token_exchange` / `jwt_bearer`) grants whose `subjectTokenSource` is `{ type: "host" }`.
    * `actor` is the subject recorded when the account was connected or reconnected (for per-caller
-   * OBO identities, bind the requirement under `ctx.user.accounts`). Return `undefined` when no
-   * subject token is available. Never exposed to app code or logs.
+   * OBO identities, bind the requirement under `ctx.user.accounts`). `tokenEndpoint` is the exact
+   * token endpoint URL that will receive the returned token, so hosts can enforce an allowlist.
+   * Return `undefined` when no subject token is available. Never exposed to app code or logs.
    */
   readonly resolveSubjectToken?: (input: {
     readonly owner: OwnerId;
@@ -628,6 +637,7 @@ export interface OAuthOptions {
     readonly method: string;
     readonly account?: AccountId | undefined;
     readonly actor?: string | undefined;
+    readonly tokenEndpoint: typeof HttpUrl.Type;
     readonly audience?: string | undefined;
     readonly resource?: string | undefined;
     readonly scopes: readonly string[];
@@ -717,6 +727,7 @@ export const OAuthSetupFailed = UserFacingError.define({
       "token_exchange",
       "subject_token_unavailable",
       "subject_token_rejected",
+      "subject_token_endpoint_untrusted",
       "unsupported",
       "operator_scope_refused",
     ]),
@@ -889,6 +900,17 @@ export const OAuthSetupFailed = UserFacingError.define({
                 "Reconnect the source account or supply a fresh subject token, then try again.",
               instructions:
                 "The authorization server returned `invalid_grant` (or the chained source account needs reconnection). Refresh or reconnect the upstream source account, or obtain a fresh subject token with the audience and scopes the downstream service expects, then retry the connection. Never print or log the subject token.",
+            },
+          },
+          subject_token_endpoint_untrusted: {
+            title: "Browser confirmation required for subject account",
+            description:
+              "Linking a subject account sends its token to this service’s token endpoint, so new or changed links must be confirmed in the browser unless the operator allowlists the endpoint.",
+            recovery: {
+              action:
+                "Open the connection form in your browser to choose the subject account, or ask the operator to allowlist the token endpoint.",
+              instructions:
+                "Create a browser connection link so the user confirms sending the source account’s token to the target token endpoint, or configure `OAuthOptions.trustedSubjectTokenEndpoints` with the exact token endpoint URL. Never forward an upstream account’s token to an unapproved endpoint.",
             },
           },
           unsupported: {

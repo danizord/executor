@@ -12,6 +12,7 @@ import {
   type Executor,
   AccountNotFound,
   CredentialsError,
+  SubjectAccountConsent,
   type AccountId,
   type AccountScope,
   type AppId,
@@ -25,7 +26,7 @@ import {
 import { AuthForbidden, PairingUnauthorized } from "../contracts/auth.ts";
 import { OAuthCallbackPath } from "../contracts/dashboard.ts";
 import type { ServerConfig } from "../contracts/config.ts";
-import { localBearer, localRequest, requestOrigin } from "./auth.ts";
+import { localBearer, localRequest, requestOrigin, sessionCookie, type LocalAuth } from "./auth.ts";
 import { connectOptions, connectionClient } from "./oauth-clients.ts";
 import { executorAppOwner, localOwner } from "./owners.ts";
 import { requireScopedRequirement } from "./app-accounts.ts";
@@ -65,10 +66,18 @@ export const accountConnectHandlers = (
   config: ServerConfig,
   crypto: Crypto,
   managed: { readonly app: AppId; readonly account: AccountId },
+  auth: LocalAuth,
 ) =>
   Layer.unwrap(
     Effect.gen(function* () {
       const key = yield* connectionKey(config, crypto);
+      const hasBrowserSession = (request: Effect.Success<ReturnType<typeof localRequest>>) =>
+        request.headers.authorization !== undefined ||
+        (request.method === "POST" && request.headers.origin !== requestOrigin(config, request))
+          ? Effect.succeed(false)
+          : auth
+              .valid(request.cookies[sessionCookie(config)])
+              .pipe(Effect.catchTag("AuthStorageError", () => Effect.succeed(false)));
       const authorize = (grant: ConnectionGrant) =>
         Effect.gen(function* () {
           const request = yield* localRequest(config.port, config.browserOrigin);
@@ -140,6 +149,7 @@ export const accountConnectHandlers = (
           .handle("oauthSetup", ({ payload }) =>
             Effect.gen(function* () {
               const request = yield* authorize(payload);
+              const browserConsent = yield* hasBrowserSession(request);
               const connection = yield* executor.accountConnections.get(payload);
               return yield* connectOptions(
                 executor,
@@ -150,6 +160,7 @@ export const accountConnectHandlers = (
                   redirectUri: new URL(OAuthCallbackPath, requestOrigin(config, request)).href,
                 },
                 {
+                  includeSubjectAccounts: browserConsent,
                   excludeAccountIds: [
                     managed.account,
                     ...(connection.reconnectAccount === null
@@ -163,6 +174,7 @@ export const accountConnectHandlers = (
           .handle("startOAuth", ({ payload }) =>
             Effect.gen(function* () {
               const request = yield* authorize(payload);
+              const browserConsent = yield* hasBrowserSession(request);
               if (payload.subjectAccount === managed.account)
                 return yield* new AccountNotFound({ account: payload.subjectAccount });
               const connection = yield* executor.accountConnections.get(payload);
@@ -171,11 +183,13 @@ export const accountConnectHandlers = (
                 method: payload.method,
                 client: selected,
               });
-              return yield* executor.accountConnections.startOAuth({
-                ...rest,
-                ...(client === undefined ? {} : { client }),
-                redirectUri: new URL(OAuthCallbackPath, requestOrigin(config, request)).href,
-              });
+              return yield* executor.accountConnections
+                .startOAuth({
+                  ...rest,
+                  ...(client === undefined ? {} : { client }),
+                  redirectUri: new URL(OAuthCallbackPath, requestOrigin(config, request)).href,
+                })
+                .pipe(Effect.provideService(SubjectAccountConsent, browserConsent));
             }),
           )
           .handle("completeOAuth", ({ payload }) =>

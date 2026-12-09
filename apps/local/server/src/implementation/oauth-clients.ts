@@ -13,7 +13,10 @@ import { Effect, Schema } from "effect";
 export const connectOptions = (
   executor: Executor,
   input: Parameters<Executor["accountConnections"]["oauthSetup"]>[0],
-  options?: { readonly excludeAccountIds?: ReadonlyArray<AccountId> },
+  options?: {
+    readonly excludeAccountIds?: ReadonlyArray<AccountId>;
+    readonly includeSubjectAccounts?: boolean;
+  },
 ) =>
   Effect.gen(function* () {
     const setup = yield* executor.accountConnections.oauthSetup(input);
@@ -28,6 +31,7 @@ export const connectOptions = (
       (setup.grant === "token_exchange" || setup.grant === "jwt_bearer") &&
       setup.subjectTokenSource.type === "account"
     ) {
+      if (options?.includeSubjectAccounts === false) return { ...setup, clients: [] };
       const excluded = new Set(options?.excludeAccountIds ?? []);
       const [accounts, providers] = yield* Effect.all(
         [
@@ -36,16 +40,20 @@ export const connectOptions = (
         ],
         { concurrency: "unbounded" },
       );
-      const providerNames = new Map(
-        providers.map((provider) => [provider.id, provider.definition.name]),
-      );
+      const providersById = new Map(providers.map((provider) => [provider.id, provider]));
       const subjectAccounts: Array<OAuthSubjectAccountOption> = accounts
-        .filter((account) => !excluded.has(account.id))
+        .filter((account) => {
+          if (excluded.has(account.id)) return false;
+          const provider = providersById.get(account.provider);
+          if (provider === undefined || !Object.hasOwn(provider.definition.auth, account.method))
+            return false;
+          return provider.definition.auth[account.method]?.type === "oauth2";
+        })
         .map((account) => ({
           id: account.id,
           label: account.label,
           provider: account.provider,
-          providerName: providerNames.get(account.provider) ?? account.provider,
+          providerName: providersById.get(account.provider)?.definition.name ?? account.provider,
         }));
       return { ...setup, clients: [], subjectAccounts };
     }
