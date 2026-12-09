@@ -510,6 +510,8 @@ tests(declarations, {
       Effect.gen(function* () {
         let upstreamCounter = 0;
         let downstreamCounter = 0;
+        let rejectRefreshToken = false;
+        let issueRefreshTokenOnExchange = returnsRefreshToken;
         const upstreamTokenUrl = "https://idp.example/oauth/token";
         const downstreamTokenUrl = "https://auth.downstream.example/oauth/token";
 
@@ -526,6 +528,12 @@ tests(declarations, {
             };
           }
           if (req.url === downstreamTokenUrl) {
+            if (req.form["grant_type"] === "refresh_token" && rejectRefreshToken) {
+              return {
+                status: 400,
+                body: { error: "invalid_grant", error_description: "refresh token revoked" },
+              };
+            }
             downstreamCounter += 1;
             if (req.form["grant_type"] === "refresh_token") {
               return {
@@ -543,7 +551,7 @@ tests(declarations, {
               body: {
                 access_token: `downstream_exchanged_${downstreamCounter}`,
                 token_type: "Bearer",
-                ...(returnsRefreshToken
+                ...(issueRefreshTokenOnExchange
                   ? { refresh_token: `rt_downstream_${downstreamCounter}` }
                   : {}),
                 ...(serverExpiresIn > 0 ? { expires_in: serverExpiresIn } : {}),
@@ -671,6 +679,38 @@ tests(declarations, {
               expect(lastReq?.url).toBe(downstreamTokenUrl);
               expect(lastReq?.form["grant_type"]).toBe("refresh_token");
               expect(lastReq?.form["refresh_token"]).toBe("rt_downstream_1");
+
+              rejectRefreshToken = true;
+              issueRefreshTokenOnExchange = false;
+              yield* h.advanceMs(31 * MINUTE_MS);
+              const resolved3 = yield* h.oauth.brokeredAccounts.resolve({
+                app: BROKER_APP_A,
+                account: oboId,
+              });
+              expect(Redacted.value(resolved3.fields)).toEqual({
+                access_token: "downstream_exchanged_3",
+              });
+              expect(upstreamCounter).toBe(2);
+              const fallbackReq = h.recorded.at(-1);
+              expect(fallbackReq?.url).toBe(downstreamTokenUrl);
+              expect(fallbackReq?.form["grant_type"]).toBe(TOKEN_EXCHANGE_GRANT_TYPE);
+              expect(fallbackReq?.form["subject_token"]).toBe("upstream_tok_2");
+
+              const refreshCountBeforeNext = h.recorded.filter(
+                (r) => r.url === downstreamTokenUrl && r.form["grant_type"] === "refresh_token",
+              ).length;
+              yield* h.advanceMs(61 * MINUTE_MS);
+              const resolved4 = yield* h.oauth.brokeredAccounts.resolve({
+                app: BROKER_APP_A,
+                account: oboId,
+              });
+              expect(Redacted.value(resolved4.fields)).toEqual({
+                access_token: "downstream_exchanged_4",
+              });
+              const refreshCountAfterNext = h.recorded.filter(
+                (r) => r.url === downstreamTokenUrl && r.form["grant_type"] === "refresh_token",
+              ).length;
+              expect(refreshCountAfterNext).toBe(refreshCountBeforeNext);
             } else {
               expect(Redacted.value(resolved2.fields)).toEqual({
                 access_token: "downstream_exchanged_2",

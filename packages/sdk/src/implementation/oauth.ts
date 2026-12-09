@@ -863,6 +863,39 @@ export const makeOAuth = (
       ? protocol.tokenExchange({ ...params, subjectToken: Redacted.value(subjectToken) })
       : protocol.jwtBearer({ ...params, subjectToken: Redacted.value(subjectToken) });
 
+  const exchangeOboWithUpstreamRetry = (
+    protocol: ReturnType<typeof makeOAuthProtocol>,
+    params: Parameters<typeof executeOboExchange>[1],
+    resolved: SubjectTokenResolution,
+    purpose: CredentialPurpose,
+    visited: ReadonlySet<AccountId>,
+  ) =>
+    executeOboExchange(protocol, params, resolved.token).pipe(
+      Effect.catchIf(
+        (error) => error.reason === "invalid_grant" && resolved.upstream !== undefined,
+        (error) =>
+          Effect.gen(function* () {
+            const upstream = resolved.upstream!;
+            const refreshed = yield* resolveCredentials(
+              purpose,
+              upstream.account,
+              upstream.provider,
+              { contested: false },
+              { fields: upstream.fields },
+              visited,
+            );
+            const nextValue = Redacted.value(refreshed.fields)[upstream.fieldName];
+            if (
+              typeof nextValue !== "string" ||
+              nextValue.length === 0 ||
+              nextValue === Redacted.value(resolved.token)
+            )
+              return yield* error;
+            return yield* executeOboExchange(protocol, params, Redacted.make(nextValue));
+          }),
+      ),
+    );
+
   const renewalOf = (
     protocol: ReturnType<typeof makeOAuthProtocol>,
     grant: OAuthGrant,
@@ -880,22 +913,14 @@ export const makeOAuth = (
         { name: "token_endpoint", url: operating.server.token_endpoint },
       );
       if (operating.grant === "client_credentials")
-        return { attributes, request: protocol.clientCredentials({ ...operating, clientKind }) };
-      if (isOboGrant(operating.grant)) {
-        if (operating.refreshToken !== undefined)
-          return {
-            attributes,
-            request: protocol.refresh({
-              ...operating,
-              clientKind,
-              refreshToken: operating.refreshToken,
-            }),
-          };
-        if (!isGrantRenewable(operating)) return undefined;
-        const oboGrant = operating as OboGrant;
         return {
           attributes,
-          request: Effect.gen(function* () {
+          refreshTokenInvalidated: () => false,
+          request: protocol.clientCredentials({ ...operating, clientKind }),
+        };
+      if (isOboGrantRecord(operating)) {
+        const exchangeFromSubject = () =>
+          Effect.gen(function* () {
             const resolved = yield* resolveSubjectToken(
               purpose,
               {
@@ -903,55 +928,63 @@ export const makeOAuth = (
                 provider: account.provider,
                 method: account.method,
                 account: account.id,
-                source: oboGrant.subjectTokenSource,
-                subjectAccount: oboGrant.subjectAccount,
-                subjectToken: oboGrant.subjectToken,
-                audience: oboGrant.grant === "token_exchange" ? oboGrant.audience : undefined,
-                resource: oboGrant.resource,
-                scopes: oboGrant.scopes,
+                source: operating.subjectTokenSource,
+                subjectAccount: operating.subjectAccount,
+                subjectToken: operating.subjectToken,
+                audience: operating.grant === "token_exchange" ? operating.audience : undefined,
+                resource: operating.resource,
+                scopes: operating.scopes,
               },
               visited,
             );
-            return yield* executeOboExchange(
+            return yield* exchangeOboWithUpstreamRetry(
               protocol,
-              { ...oboGrant, clientKind },
-              resolved.token,
-            ).pipe(
-              Effect.catchIf(
-                (error) => error.reason === "invalid_grant" && resolved.upstream !== undefined,
-                (error) =>
-                  Effect.gen(function* () {
-                    const upstream = resolved.upstream!;
-                    const refreshed = yield* resolveCredentials(
-                      purpose,
-                      upstream.account,
-                      upstream.provider,
-                      { contested: false },
-                      { fields: upstream.fields },
-                      visited,
-                    );
-                    const nextValue = Redacted.value(refreshed.fields)[upstream.fieldName];
-                    if (
-                      typeof nextValue !== "string" ||
-                      nextValue.length === 0 ||
-                      nextValue === Redacted.value(resolved.token)
-                    )
-                      return yield* error;
-                    return yield* executeOboExchange(
-                      protocol,
-                      { ...oboGrant, clientKind },
-                      Redacted.make(nextValue),
-                    );
-                  }),
-              ),
+              { ...operating, clientKind },
+              resolved,
+              purpose,
+              visited,
             );
-          }),
+          });
+        if (operating.refreshToken !== undefined) {
+          let refreshTokenInvalidated = false;
+          const refreshRequest = protocol.refresh({
+            ...operating,
+            clientKind,
+            refreshToken: operating.refreshToken,
+          });
+          return {
+            attributes,
+            refreshTokenInvalidated: () => refreshTokenInvalidated,
+            request:
+              operating.subjectTokenSource.type === "self"
+                ? refreshRequest
+                : refreshRequest.pipe(
+                    Effect.catchIf(
+                      (error) => error.reason === "invalid_grant",
+                      () =>
+                        Effect.suspend(() => {
+                          refreshTokenInvalidated = true;
+                          return exchangeFromSubject();
+                        }),
+                    ),
+                  ),
+          };
+        }
+        if (!isGrantRenewable(operating)) return undefined;
+        return {
+          attributes,
+          refreshTokenInvalidated: () => false,
+          request: exchangeFromSubject(),
         };
       }
       const { refreshToken } = operating;
       return refreshToken === undefined
         ? undefined
-        : { attributes, request: protocol.refresh({ ...operating, clientKind, refreshToken }) };
+        : {
+            attributes,
+            refreshTokenInvalidated: () => false,
+            request: protocol.refresh({ ...operating, clientKind, refreshToken }),
+          };
     });
 
   const firstPartyClient = (
@@ -2073,8 +2106,8 @@ export const makeOAuth = (
                   Effect.orElseSucceed(() => undefined),
                 );
           const previousObo =
-            previousGrant !== undefined && isOboGrant(previousGrant.grant)
-              ? (previousGrant as OboGrant)
+            previousGrant !== undefined && isOboGrantRecord(previousGrant)
+              ? previousGrant
               : undefined;
           subjectAccount =
             discovered.subjectTokenSource.type === "account"
@@ -2129,40 +2162,32 @@ export const makeOAuth = (
             client: confidential,
             clientKind: { kind: chosen.kind } as const,
           };
-          tokens = yield* executeOboExchange(protocol, oboParams, resolvedSubject.token).pipe(
-            Effect.catchIf(
-              (error) => error.reason === "invalid_grant" && resolvedSubject.upstream !== undefined,
-              (error) =>
-                Effect.gen(function* () {
-                  const upstream = resolvedSubject.upstream!;
-                  const refreshed = yield* resolveCredentials(
-                    "resolve",
-                    upstream.account,
-                    upstream.provider,
-                    { contested: false },
-                    { fields: upstream.fields },
-                    visited,
-                  ).pipe(
-                    Effect.catchTags({
-                      OAuthReconnectRequired: () => Effect.fail(error),
-                      OAuthRenewalFailed: () => Effect.fail(error),
-                    }),
-                  );
-                  const nextValue = Redacted.value(refreshed.fields)[upstream.fieldName];
-                  if (
-                    typeof nextValue !== "string" ||
-                    nextValue.length === 0 ||
-                    nextValue === Redacted.value(resolvedSubject.token)
-                  )
-                    return yield* error;
-                  return yield* executeOboExchange(protocol, oboParams, Redacted.make(nextValue));
-                }),
-            ),
-            Effect.mapError((error) =>
-              Schema.is(StorageError)(error) || Schema.is(CredentialsError)(error)
-                ? error
-                : oboExchangeFailed(stage, error),
-            ),
+          tokens = yield* exchangeOboWithUpstreamRetry(
+            protocol,
+            oboParams,
+            resolvedSubject,
+            "resolve",
+            visited,
+          ).pipe(
+            Effect.mapError((error) => {
+              if (Schema.is(StorageError)(error) || Schema.is(CredentialsError)(error))
+                return error;
+              if (Schema.is(OAuthReconnectRequired)(error))
+                return new OAuthSetupFailed({ reason: "subject_token_rejected" });
+              if (Schema.is(OAuthRenewalFailed)(error))
+                return new OAuthSetupFailed({
+                  reason:
+                    error.reason === "rate_limited"
+                      ? "rate_limited"
+                      : error.reason === "service_unavailable"
+                        ? "service_unavailable"
+                        : error.reason === "incompatible_response"
+                          ? "incompatible_response"
+                          : "subject_token_rejected",
+                  ...(error.retryAfter === undefined ? {} : { retryAfter: error.retryAfter }),
+                });
+              return oboExchangeFailed(stage, error);
+            }),
           );
         }
         const fields = yield* project(method.response, tokens).pipe(
@@ -3079,11 +3104,18 @@ export const makeOAuth = (
                 return { kind: "upstream_renewal_failed", error };
               if (Schema.is(SubjectTokenUnavailable)(error))
                 return { kind: "subject_unavailable", permanent: error.permanent };
+              const effectiveStage =
+                isOboGrantRecord(grant) &&
+                (grant.refreshToken === undefined || renewal.refreshTokenInvalidated())
+                  ? grant.grant === "token_exchange"
+                    ? ("tokenExchange" as const)
+                    : ("jwtBearer" as const)
+                  : stage;
               const outcome = renewalOutcome(error);
               return {
                 kind: "protocol",
                 outcome,
-                cause: causeOf(stage, error),
+                cause: causeOf(effectiveStage, error),
                 retry: retryAfterOf(outcome, error),
                 exceeded: undefined,
               };
@@ -3145,9 +3177,7 @@ export const makeOAuth = (
             const { outcome, cause, retry, exceeded } = failure;
             yield* Effect.annotateCurrentSpan("oauth.renewal.outcome", outcome);
             const keepRecoverable =
-              isOboGrantRecord(grant) &&
-              grant.refreshToken === undefined &&
-              grant.subjectTokenSource.type !== "self";
+              isOboGrantRecord(grant) && grant.subjectTokenSource.type !== "self";
             const settled = yield* releaseClaim(outcome === "reconnect" && !keepRecoverable);
             if (exceeded !== undefined && isFirstPartyGrant(grant)) {
               yield* revokeRefused(
@@ -3189,19 +3219,25 @@ export const makeOAuth = (
           }
           const { fields, tokens } = result.success;
           const updatedAt = new Date(yield* Clock.currentTimeMillis);
+          const clearedRefreshToken = renewal.refreshTokenInvalidated();
           const refreshToken =
             grant.grant === "client_credentials"
               ? undefined
-              : (tokens.refresh_token ?? grant.refreshToken);
-          const renewedFrom = (base: OAuthGrant) =>
-            decode(OAuthGrant, {
-              ...Struct.omit(base, ["expiresAt"]),
+              : (tokens.refresh_token ?? (clearedRefreshToken ? undefined : grant.refreshToken));
+          const renewedFrom = (base: OAuthGrant) => {
+            const stripped =
+              clearedRefreshToken && base.grant !== "client_credentials"
+                ? Struct.omit(base, ["expiresAt", "refreshToken"])
+                : Struct.omit(base, ["expiresAt"]);
+            return decode(OAuthGrant, {
+              ...stripped,
               fields,
               ...(base.grant === "client_credentials" || refreshToken === undefined
                 ? {}
                 : { refreshToken }),
               ...grantExpiry(base.grant, updatedAt.getTime(), tokens.expires_in),
             }).pipe(Effect.flatMap((updated) => encrypt(account.id, updated)));
+          };
           const renewed = yield* renewedFrom(grant);
           const encryptedCredentials = yield* encrypt(account.id, fields);
           const ready = `ready_${yield* nextId}`;
