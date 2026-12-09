@@ -1,0 +1,12 @@
+diff --git a/packages/sdk/src/implementation/oauth.ts b/packages/sdk/src/implementation/oauth.ts
+--- a/packages/sdk/src/implementation/oauth.ts
++++ b/packages/sdk/src/implementation/oauth.ts
+@@ -3012,7 +3012,7 @@ export const makeOAuth = (
+         const windowed = refused && rejection?.windowed === true;
+         const lastRejectionRenewal = grant.rejectionRenewalAt;
+         if (
+-          windowed &&
++          false &&
+           !abandoned &&
+           lastRejectionRenewal !== undefined &&
+           now - lastRejectionRenewal < rejectionRenewalInterval

@@ -90,6 +90,8 @@ const clientChoices = (
 ): ReadonlyArray<ClientChoice> => {
   if (options === "unresolved") return [];
   const current: ReadonlyArray<ClientChoice> = reconnect ? [{ kind: "current" }] : [];
+  if (options.grant === "token_exchange" || options.grant === "jwt_bearer")
+    return [...current, { kind: "manual" }];
   if (options.grant === "client_credentials") return [...current, { kind: "manual" }];
   return [
     ...current,
@@ -147,7 +149,7 @@ export function OAuthFields<A, E>({
       ? undefined
       : choices.find((offered) => choiceKey(offered) === choiceKey(picked))) ?? choices[0];
   const setup = options;
-  const machine = setup !== "unresolved" && setup.grant === "client_credentials";
+  const machine = setup !== "unresolved" && setup.grant !== "authorization_code";
   const missing =
     registerClient &&
     !machine &&

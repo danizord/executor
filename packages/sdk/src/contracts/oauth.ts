@@ -4,20 +4,29 @@ import { ApiError } from "@executor-js/utils/api-error";
 import type { UrlPolicy } from "@executor-js/utils/url-policy";
 import { AuthMethodName } from "./provider.ts";
 import { AccountConnectionId } from "./shared.ts";
-import { Match, Schema } from "effect";
+import { type Effect, Match, type Redacted, Schema } from "effect";
 import {
   CredentialHost,
   OAuthAuthorizationParams,
   OAuthClientAuth,
   OAuthSecretClientAuth,
+  OAuthSubjectTokenSource,
   OAuthTokenRequestFormat,
   OAuthTokenResponse,
+  OAuthTokenTypeUri,
   PlacementHeaderName,
 } from "apps/contracts";
 import { Account } from "./account.ts";
-export { OAuthClientAuth } from "apps/contracts";
+export { OAuthClientAuth, OAuthSubjectTokenSource, OAuthTokenTypeUri } from "apps/contracts";
 import type { HttpClient } from "effect/http";
-import { AccountId, HttpUrl, JsonObject, OwnerId, ProviderId } from "./shared.ts";
+import {
+  AccountId,
+  HttpUrl,
+  JsonObject,
+  OwnerId,
+  ProviderId,
+  type StorageError,
+} from "./shared.ts";
 
 /**
  * A sign-in URL, its expiry and the callback it sent as `redirect_uri`, which a saved client may
@@ -156,6 +165,18 @@ export const OAuthClientSetup = Schema.Union([
     grant: Schema.Literal("client_credentials"),
     tokenEndpointAuthMethod: OAuthSecretClientAuth,
   }),
+  Schema.Struct({
+    ...clientSetup,
+    grant: Schema.Literal("token_exchange"),
+    tokenEndpointAuthMethod: OAuthSecretClientAuth,
+    subjectTokenSource: OAuthSubjectTokenSource,
+  }),
+  Schema.Struct({
+    ...clientSetup,
+    grant: Schema.Literal("jwt_bearer"),
+    tokenEndpointAuthMethod: OAuthSecretClientAuth,
+    subjectTokenSource: OAuthSubjectTokenSource,
+  }),
 ]);
 export type OAuthClientSetup = typeof OAuthClientSetup.Type;
 /** Inspect the sign-in method for one provider and callback; stored clients are listed separately. */
@@ -222,6 +243,8 @@ export const OAuthFailureCause = Schema.Struct({
     "authorize",
     "exchange",
     "clientCredentials",
+    "tokenExchange",
+    "jwtBearer",
     "refresh",
   ]),
   status: Schema.optional(Schema.Int),
@@ -592,6 +615,22 @@ export interface OAuthOptions {
   readonly statePrefix?: string;
   /** The operator's own OAuth clients, offered after supplied and saved clients. */
   readonly firstPartyClients?: readonly FirstPartyOAuthClient[];
+  /**
+   * Optional host-owned seam supplying the caller's subject token for On-Behalf-Of
+   * (`token_exchange` / `jwt_bearer`) grants whose `subjectTokenSource` is `{ type: "host" }`.
+   * Return `undefined` when no subject token is available for the caller. Never exposed to app
+   * code or logs.
+   */
+  readonly resolveSubjectToken?: (input: {
+    readonly owner: OwnerId;
+    readonly provider: ProviderId;
+    readonly method: string;
+    readonly account?: AccountId | undefined;
+    readonly actor?: string | undefined;
+    readonly audience?: string | undefined;
+    readonly resource?: string | undefined;
+    readonly scopes: readonly string[];
+  }) => Effect.Effect<Redacted.Redacted<string> | undefined, StorageError | OAuthReconnectRequired>;
 }
 
 /** At most five scopes, each at most 120 characters, and how many more there are. */
@@ -675,6 +714,8 @@ export const OAuthSetupFailed = UserFacingError.define({
       "invalid_client",
       "invalid_redirect",
       "token_exchange",
+      "subject_token_unavailable",
+      "subject_token_rejected",
       "unsupported",
       "operator_scope_refused",
     ]),
@@ -826,6 +867,28 @@ export const OAuthSetupFailed = UserFacingError.define({
                 "Inspect the app’s OAuth token endpoint, client authentication method, callback configuration, and authorization flow. Check for an expired or already-used authorization code without printing it. Fix verified configuration errors and start a fresh user sign-in when needed; never replay a consumed code.",
             },
             retryable: true,
+          },
+          subject_token_unavailable: {
+            title: "Subject token not available",
+            description:
+              "This On-Behalf-Of connection needs a subject token from the configured source before Executor can exchange it.",
+            recovery: {
+              action:
+                "Connect or select the source account, supply a subject token, or configure the host’s subject-token provider, then try again.",
+              instructions:
+                'Check the provider method\'s `subjectTokenSource`. For `{ type: "account" }`, pass `subjectAccount` naming a connected account in the same owner that holds the configured token field. For `{ type: "self" }`, pass a redacted `subjectToken`. For `{ type: "host" }`, configure `OAuthOptions.resolveSubjectToken` on the host. Never log or print subject token values.',
+            },
+          },
+          subject_token_rejected: {
+            title: "Subject token rejected by service",
+            description:
+              "The service refused to exchange the subject token, which may be expired, revoked, or lack the required audience or scopes.",
+            recovery: {
+              action:
+                "Reconnect the source account or supply a fresh subject token, then try again.",
+              instructions:
+                "The authorization server returned `invalid_grant` (or the chained source account needs reconnection). Refresh or reconnect the upstream source account, or obtain a fresh subject token with the audience and scopes the downstream service expects, then retry the connection. Never print or log the subject token.",
+            },
           },
           unsupported: {
             title: "Sign-in method unavailable",
@@ -1698,6 +1761,44 @@ export const OAuthGrant = Schema.Union([
     scopes: Schema.Array(Schema.String),
     /** Joins `scopes` on each exchange. Grants saved before it was retained use a space. */
     scopeSeparator: Schema.optional(Schema.NonEmptyString),
+    generation: grantGeneration,
+  }),
+  Schema.Struct({
+    ...grantFields,
+    grant: Schema.Literal("token_exchange"),
+    server: OAuthTokenServer,
+    client: OAuthConfidentialRegistration,
+    scopes: Schema.Array(Schema.String),
+    scopeSeparator: Schema.optional(Schema.NonEmptyString),
+    tokenResponse: Schema.optional(OAuthTokenResponse),
+    subjectTokenSource: OAuthSubjectTokenSource,
+    /** Chained upstream account when `subjectTokenSource.type === "account"`. */
+    subjectAccount: Schema.optional(AccountId),
+    /** Encrypted user token when `subjectTokenSource.type === "self"`. Never projected to `fields`. */
+    subjectToken: Schema.optional(Schema.NonEmptyString),
+    subjectTokenType: Schema.optional(OAuthTokenTypeUri),
+    requestedTokenType: Schema.optional(OAuthTokenTypeUri),
+    audience: Schema.optional(Schema.NonEmptyString),
+    /** Stored encrypted when the authorization server returns a refresh token on exchange. */
+    refreshToken: Schema.optional(Schema.NonEmptyString),
+    generation: grantGeneration,
+  }),
+  Schema.Struct({
+    ...grantFields,
+    grant: Schema.Literal("jwt_bearer"),
+    server: OAuthTokenServer,
+    client: OAuthConfidentialRegistration,
+    scopes: Schema.Array(Schema.String),
+    scopeSeparator: Schema.optional(Schema.NonEmptyString),
+    tokenResponse: Schema.optional(OAuthTokenResponse),
+    subjectTokenSource: OAuthSubjectTokenSource,
+    /** Chained upstream account when `subjectTokenSource.type === "account"`. */
+    subjectAccount: Schema.optional(AccountId),
+    /** Encrypted user token when `subjectTokenSource.type === "self"`. Never projected to `fields`. */
+    subjectToken: Schema.optional(Schema.NonEmptyString),
+    requestedTokenUse: Schema.optional(Schema.Literal("on_behalf_of")),
+    /** Stored encrypted when the authorization server returns a refresh token on exchange. */
+    refreshToken: Schema.optional(Schema.NonEmptyString),
     generation: grantGeneration,
   }),
   /**

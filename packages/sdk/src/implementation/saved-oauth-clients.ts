@@ -128,7 +128,10 @@ export const makeSavedOAuthClients = (
         owner: account.owner,
         provider: account.provider,
         secret: client.token_endpoint_auth_method === "none" ? undefined : client.client_secret,
-        machine: grant.value.grant === "client_credentials",
+        machine:
+          grant.value.grant === "client_credentials" ||
+          grant.value.grant === "token_exchange" ||
+          grant.value.grant === "jwt_bearer",
         method: account.method,
         issuer: server.issuer,
         identity: oauthClientIssuer(server),
@@ -374,7 +377,10 @@ export const makeSavedOAuthClients = (
     provider === undefined
       ? []
       : Object.entries(provider.definition.auth).flatMap(([name, method]) =>
-          method.type === "oauth2" && method.grant !== "client_credentials"
+          method.type === "oauth2" &&
+          method.grant !== "client_credentials" &&
+          method.grant !== "token_exchange" &&
+          method.grant !== "jwt_bearer"
             ? [{ name, method }]
             : [],
         );

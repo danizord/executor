@@ -440,6 +440,8 @@ export const makeAccounts = (
       const saved = decoded.value;
       const reconnectAt =
         saved.grant !== "client_credentials" &&
+        saved.grant !== "token_exchange" &&
+        saved.grant !== "jwt_bearer" &&
         saved.refreshToken === undefined &&
         saved.expiresAt !== undefined
           ? new Date(saved.expiresAt)

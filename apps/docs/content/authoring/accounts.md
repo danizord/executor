@@ -47,7 +47,22 @@ Add setup help alongside the provider's account fields and authorization methods
 
 - Put per-field instructions in top-level field options (`string({ title: "...", description: "..." })`), where `description` is Markdown.
 - Add `guide` on a `secrets` method for ordered setup steps, prerequisites, or warnings shown above the form.
-- Add `clientGuide` on an `oauth2` method for manual OAuth client entry. In browser redirect flows, Executor displays **Redirect URL** above your `clientGuide` (client-credentials flows show `clientGuide` without a redirect URL).
+- Add `clientGuide` on an `oauth2` method for manual OAuth client entry. In browser redirect flows, Executor displays **Redirect URL** above your `clientGuide` (client-credentials and On-Behalf-Of flows show `clientGuide` without a redirect URL).
+
+### 5. Use OAuth 2.0 On-Behalf-Of grants (`token_exchange` and `jwt_bearer`)
+
+For downstream services that require exchanging a caller's subject token for a scoped downstream access token, `oauth2(...)` supports two On-Behalf-Of grant types alongside `authorization_code` and `client_credentials`:
+
+- **`grant: "token_exchange"`** (RFC 8693, `urn:ietf:params:oauth:grant-type:token-exchange`): accepts `subjectTokenSource`, optional `subjectTokenType` (defaults to `urn:ietf:params:oauth:token-type:access_token`), optional `requestedTokenType`, optional `audience`, and optional `resource`.
+- **`grant: "jwt_bearer"`** (RFC 7523, `urn:ietf:params:oauth:grant-type:jwt-bearer`): sends the subject token as `assertion` and accepts optional `requestedTokenUse: "on_behalf_of"` (for Microsoft Entra ID On-Behalf-Of) and optional `resource`.
+
+Every On-Behalf-Of method declares exactly one **`subjectTokenSource`**:
+
+- `{ type: "account", field?: string }` — chains from another connected account in the same owner (`field` defaults to `"access_token"`), bound via `subjectAccount` when connecting.
+- `{ type: "self" }` — uses a user token supplied when connecting or reconnecting and stored encrypted inside the grant (never projected into `fields`).
+- `{ type: "host" }` — resolves the caller's subject token through the host's configured `resolveSubjectToken` seam.
+
+Exchanged access tokens are cached up to the authorization server's `expires_in` capped at **1 hour** and reach app code through the same sealed `exsec2_` handle and host-allowlist enforcement as other OAuth credentials. When a cached token expires or is rejected (`401`), Executor silently renews via the returned `refresh_token` if issued, or re-resolves the `subjectTokenSource` (transparently refreshing an expiring upstream chained account) and re-runs the exchange. Subject tokens, refresh tokens, and client secrets are never exposed to app code or error logs.
 
 ## Example
 

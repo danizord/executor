@@ -151,6 +151,64 @@ const oauthOptions = {
 };
 
 /**
+ * URI identifying a token type in RFC 8693 Token Exchange, such as
+ * `urn:ietf:params:oauth:token-type:access_token` or `urn:ietf:params:oauth:token-type:jwt`.
+ */
+export const OAuthTokenTypeUri = Schema.String.check(
+  Schema.isPattern(/^[a-zA-Z][a-zA-Z0-9+.-]*:\S+$/),
+);
+export type OAuthTokenTypeUri = typeof OAuthTokenTypeUri.Type;
+
+/**
+ * Where an On-Behalf-Of (`token_exchange` or `jwt_bearer`) grant obtains its subject token:
+ * - `{ type: "account", field?: string }`: from another connected account in the same owner
+ *   (bound via `subjectAccount` when connecting). `field` defaults to `"access_token"`.
+ * - `{ type: "self" }`: from a user token supplied when connecting/reconnecting this account and
+ *   stored encrypted inside the grant (never projected to app code).
+ * - `{ type: "host" }`: from the host's configured `resolveSubjectToken` seam.
+ */
+export const OAuthSubjectTokenSource = Schema.Union([
+  Schema.Struct({
+    type: Schema.Literal("account"),
+    /** Credential field on the chained account holding the subject token. Defaults to `"access_token"`. */
+    field: Schema.optionalKey(Schema.NonEmptyString),
+  }),
+  Schema.Struct({
+    type: Schema.Literal("self"),
+  }),
+  Schema.Struct({
+    type: Schema.Literal("host"),
+  }),
+]);
+export type OAuthSubjectTokenSource = typeof OAuthSubjectTokenSource.Type;
+
+const oboOptions = {
+  ...tokenRequestOptions,
+  tokenResponse: Schema.optionalKey(OAuthTokenResponse),
+  tokenEndpointAuthMethod: OAuthSecretClientAuth,
+  resource: Schema.optionalKey(Schema.NullOr(HttpUrl)),
+  subjectTokenSource: OAuthSubjectTokenSource,
+};
+
+const tokenExchangeOptions = {
+  ...oboOptions,
+  grant: Schema.Literal("token_exchange"),
+  /** RFC 8693 §3 token type URI of the subject token. Defaults to `urn:ietf:params:oauth:token-type:access_token`. */
+  subjectTokenType: Schema.optionalKey(OAuthTokenTypeUri),
+  /** RFC 8693 §3 token type URI requested from the authorization server (optional). */
+  requestedTokenType: Schema.optionalKey(OAuthTokenTypeUri),
+  /** RFC 8693 §2.1 logical target service audience (optional). */
+  audience: Schema.optionalKey(Schema.NonEmptyString),
+};
+
+const jwtBearerOptions = {
+  ...oboOptions,
+  grant: Schema.Literal("jwt_bearer"),
+  /** Microsoft Entra ID On-Behalf-Of requires `requested_token_use=on_behalf_of`. */
+  requestedTokenUse: Schema.optionalKey(Schema.Literal("on_behalf_of")),
+};
+
+/**
  * OAuth endpoints and protocol choices. Omitted grant means authorization code; clients remain
  * host-owned. Declared endpoints may name an RFC 7009 `revocationUrl`; discovery reads the
  * server's `revocation_endpoint` metadata instead.
@@ -204,6 +262,44 @@ export const OAuth2Config = Schema.Union([
     ...tokenRequestOptions,
     tokenEndpointAuthMethod: OAuthSecretClientAuth,
     resource: Schema.optionalKey(Schema.NullOr(HttpUrl)),
+    authorizationUrl: Schema.optionalKey(Schema.Never),
+    discover: Schema.optionalKey(Schema.Never),
+    authorizationServerMetadataUrl: Schema.optionalKey(Schema.Never),
+  }),
+  Schema.Struct({
+    ...tokenExchangeOptions,
+    discover: HttpUrl,
+    /** Fetch this exact metadata document and verify its issuer against discovery. */
+    authorizationServerMetadataUrl: Schema.optionalKey(HttpUrl),
+    authorizationUrl: Schema.optionalKey(Schema.Never),
+    tokenUrl: Schema.optionalKey(Schema.Never),
+    revocationUrl: Schema.optionalKey(Schema.Never),
+    scopes: Schema.optionalKey(Schema.Array(Schema.String)),
+  }),
+  Schema.Struct({
+    ...tokenExchangeOptions,
+    tokenUrl: HttpUrl,
+    revocationUrl: Schema.optionalKey(HttpUrl),
+    scopes: Schema.Array(Schema.String),
+    authorizationUrl: Schema.optionalKey(Schema.Never),
+    discover: Schema.optionalKey(Schema.Never),
+    authorizationServerMetadataUrl: Schema.optionalKey(Schema.Never),
+  }),
+  Schema.Struct({
+    ...jwtBearerOptions,
+    discover: HttpUrl,
+    /** Fetch this exact metadata document and verify its issuer against discovery. */
+    authorizationServerMetadataUrl: Schema.optionalKey(HttpUrl),
+    authorizationUrl: Schema.optionalKey(Schema.Never),
+    tokenUrl: Schema.optionalKey(Schema.Never),
+    revocationUrl: Schema.optionalKey(Schema.Never),
+    scopes: Schema.optionalKey(Schema.Array(Schema.String)),
+  }),
+  Schema.Struct({
+    ...jwtBearerOptions,
+    tokenUrl: HttpUrl,
+    revocationUrl: Schema.optionalKey(HttpUrl),
+    scopes: Schema.Array(Schema.String),
     authorizationUrl: Schema.optionalKey(Schema.Never),
     discover: Schema.optionalKey(Schema.Never),
     authorizationServerMetadataUrl: Schema.optionalKey(Schema.Never),

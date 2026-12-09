@@ -266,6 +266,8 @@ export const HostedAccounts = HttpApiGroup.make("accounts")
         label: Schema.optional(Schema.NonEmptyString),
         client: Schema.optional(OAuthClientSelection),
         chooseAgain: Schema.optional(Schema.Literal(true)),
+        subjectAccount: Schema.optional(AccountId),
+        subjectToken: Schema.optional(Schema.RedactedFromValue(Schema.NonEmptyString)),
       }),
       success: HostedOAuthStartResult,
       error: [

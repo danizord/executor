@@ -87,6 +87,8 @@ const clients = { clients: Schema.Array(OAuthClient) };
 export const OAuthConnectOptions = Schema.Union([
   Schema.Struct({ ...OAuthClientSetup.members[0].fields, ...clients }),
   Schema.Struct({ ...OAuthClientSetup.members[1].fields, ...clients }),
+  Schema.Struct({ ...OAuthClientSetup.members[2].fields, ...clients }),
+  Schema.Struct({ ...OAuthClientSetup.members[3].fields, ...clients }),
 ]);
 export type OAuthConnectOptions = typeof OAuthConnectOptions.Type;
 

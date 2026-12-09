@@ -170,7 +170,7 @@ export const oauthSetup = (
       return yield* new OrganizationForbidden();
     const setup = yield* executor.accountConnections.oauthSetup({ ...input, owner });
     const clients =
-      setup.grant === "client_credentials"
+      setup.grant !== "authorization_code"
         ? []
         : yield* usableOAuthClients(executor, owner, yield* currentResourceAuthority, setup.issuer);
     return { ...setup, clients };

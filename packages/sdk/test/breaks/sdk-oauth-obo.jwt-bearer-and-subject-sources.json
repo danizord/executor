@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If RFC 7523 jwt_bearer requests omit the assertion parameter, authorization servers never receive the subject token."
+}

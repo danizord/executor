@@ -217,6 +217,17 @@ export const StartConnectionOAuth = Schema.Struct({
    * alone, so the service asks again which account or organization to use.
    */
   chooseAgain: Schema.optional(Schema.Literal(true)),
+  /**
+   * For On-Behalf-Of (`token_exchange` / `jwt_bearer`) methods whose `subjectTokenSource` is
+   * `{ type: "account" }`: the existing connected account in the same owner whose credential
+   * supplies the subject token.
+   */
+  subjectAccount: Schema.optional(AccountId),
+  /**
+   * For On-Behalf-Of (`token_exchange` / `jwt_bearer`) methods whose `subjectTokenSource` is
+   * `{ type: "self" }`: the user's subject token to exchange. Write-only and encrypted at rest.
+   */
+  subjectToken: Schema.optional(Schema.RedactedFromValue(Schema.NonEmptyString)),
 });
 /** Both request identity and OAuth state must match before exchanging a code. */
 export const CompleteConnectionOAuth = Schema.Struct({

@@ -24,6 +24,11 @@
       "message": "accounts",
       "protocols": [13],
       "adapter": "The protocol 13 adapter, which every earlier one shares, sends each account without its credential hosts that hold an underscore, which those bundles reject. A sealed handle keeps the hosts it was sealed for, and the outbound network checks those, so what the bundle reads changes nothing it does."
+    },
+    {
+      "message": "accounts",
+      "protocols": [14],
+      "adapter": "Protocol 14 bundles cannot declare token_exchange or jwt_bearer OAuth2 methods, so the host only sends them accounts whose providers use methods protocol 14 accepts."
     }
   ],
   "additions": [

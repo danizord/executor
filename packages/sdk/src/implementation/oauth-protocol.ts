@@ -135,9 +135,16 @@ const secretForms = (secrets: SentSecrets) => {
   return [...forms].sort((a, b) => b.length - a.length);
 };
 
+/** RFC 8693 §2.1 OAuth 2.0 Token Exchange grant type URI. */
+export const TOKEN_EXCHANGE_GRANT_TYPE = "urn:ietf:params:oauth:grant-type:token-exchange";
+/** RFC 7523 §2.1 OAuth 2.0 JWT Bearer Authorization Grant type URI. */
+export const JWT_BEARER_GRANT_TYPE = "urn:ietf:params:oauth:grant-type:jwt-bearer";
+/** RFC 8693 §3 default subject token type URI for an OAuth 2.0 access token. */
+export const ACCESS_TOKEN_TYPE = "urn:ietf:params:oauth:token-type:access_token";
+
 const namedCredentials: ReadonlyArray<readonly [RegExp, string]> = [
   [
-    /\b(access_token|refresh_token|id_token|client_secret|code_verifier|client_assertion|password)(["']?\s*[:=]\s*["']?)[\w.~+/%=-]+/gi,
+    /\b(access_token|refresh_token|id_token|client_secret|code_verifier|client_assertion|subject_token|actor_token|assertion|password)(["']?\s*[:=]\s*["']?)[\w.~+/%=-]+/gi,
     "$1$2[redacted]",
   ],
   [/\b(Basic|Bearer|DPoP)(\s+)[\w.~+/-]{16,}=*/g, "$1$2[redacted]"],
@@ -514,6 +521,8 @@ const protocolStage =
       | "authorize"
       | "exchange"
       | "clientCredentials"
+      | "tokenExchange"
+      | "jwtBearer"
       | "refresh"
       | "revoke"
       | "deleteClient",
@@ -525,7 +534,7 @@ const protocolStage =
       Effect.withSpan(`oauth.${stage}`, { attributes: { ...attributes, "oauth.stage": stage } }),
     );
 const tokenStage = (
-  stage: "exchange" | "clientCredentials" | "refresh",
+  stage: "exchange" | "clientCredentials" | "tokenExchange" | "jwtBearer" | "refresh",
   input: {
     readonly clientKind: OAuthClientKind;
     readonly client: OAuthRegistration;
@@ -1360,7 +1369,7 @@ export const makeOAuthProtocol = (options: OAuthOptions) => {
         metadataUrl,
       ).pipe(Effect.flatMap(requireIssuer));
       if (
-        method.grant !== "client_credentials" &&
+        (method.grant === undefined || method.grant === "authorization_code") &&
         method.scopes === undefined &&
         server.scopes_supported?.includes("offline_access")
       )
@@ -1472,6 +1481,36 @@ export const makeOAuthProtocol = (options: OAuthOptions) => {
         if (method.grant === "client_credentials") {
           yield* allowedEndpoints(resolved.server);
           return { ...resolved, ...requestEncoding, grant: "client_credentials" as const };
+        }
+        if (method.grant === "token_exchange") {
+          yield* allowedEndpoints(resolved.server);
+          return {
+            ...resolved,
+            ...requestEncoding,
+            grant: "token_exchange" as const,
+            subjectTokenSource: method.subjectTokenSource,
+            ...(method.subjectTokenType === undefined
+              ? {}
+              : { subjectTokenType: method.subjectTokenType }),
+            ...(method.requestedTokenType === undefined
+              ? {}
+              : { requestedTokenType: method.requestedTokenType }),
+            ...(method.audience === undefined ? {} : { audience: method.audience }),
+            ...(method.tokenResponse === undefined ? {} : { tokenResponse: method.tokenResponse }),
+          };
+        }
+        if (method.grant === "jwt_bearer") {
+          yield* allowedEndpoints(resolved.server);
+          return {
+            ...resolved,
+            ...requestEncoding,
+            grant: "jwt_bearer" as const,
+            subjectTokenSource: method.subjectTokenSource,
+            ...(method.requestedTokenUse === undefined
+              ? {}
+              : { requestedTokenUse: method.requestedTokenUse }),
+            ...(method.tokenResponse === undefined ? {} : { tokenResponse: method.tokenResponse }),
+          };
         }
         return {
           ...resolved,
@@ -1784,8 +1823,104 @@ export const makeOAuthProtocol = (options: OAuthOptions) => {
           sent: serviceWords(input.clientKind, clientSecrets(input.client)),
         },
       ).pipe(tokenStage("clientCredentials", input)),
+    /** RFC 8693 OAuth 2.0 Token Exchange grant (`urn:ietf:params:oauth:grant-type:token-exchange`). */
+    tokenExchange: (input: {
+      server: OAuthTokenServer;
+      client: OAuthConfidentialRegistration;
+      clientKind: OAuthClientKind;
+      subjectToken: string;
+      subjectTokenType?: string | undefined;
+      requestedTokenType?: string | undefined;
+      audience?: string | undefined;
+      scopes: readonly string[];
+      resource?: string | undefined;
+      scopeSeparator?: string | undefined;
+      tokenRequestFormat?: OAuthTokenRequestFormat | undefined;
+      tokenResponse?: OAuthTokenResponse | undefined;
+    }) =>
+      request(
+        async (settings) => {
+          const server = metadata(input.server);
+          const parameters = new URLSearchParams();
+          parameters.set("subject_token", input.subjectToken);
+          parameters.set("subject_token_type", input.subjectTokenType ?? ACCESS_TOKEN_TYPE);
+          if (input.requestedTokenType !== undefined)
+            parameters.set("requested_token_type", input.requestedTokenType);
+          if (input.audience !== undefined) parameters.set("audience", input.audience);
+          if (input.scopes.length > 0)
+            parameters.set("scope", input.scopes.join(input.scopeSeparator ?? " "));
+          if (input.resource !== undefined) parameters.set("resource", input.resource);
+          const response = await tokenResponse(
+            await oauth.genericTokenEndpointRequest(
+              server,
+              input.client,
+              clientAuth(input.client),
+              TOKEN_EXCHANGE_GRANT_TYPE,
+              parameters,
+              settings,
+            ),
+            input.tokenResponse,
+          );
+          return oauth.processGenericTokenEndpointResponse(server, input.client, response, {
+            recognizedTokenTypes: await tokenTypes(response),
+          });
+        },
+        {
+          format: input.tokenRequestFormat,
+          sent: serviceWords(input.clientKind, [
+            input.subjectToken,
+            ...clientSecrets(input.client),
+          ]),
+        },
+      ).pipe(tokenStage("tokenExchange", input)),
+    /** RFC 7523 OAuth 2.0 JWT Bearer Authorization Grant (`urn:ietf:params:oauth:grant-type:jwt-bearer`). */
+    jwtBearer: (input: {
+      server: OAuthTokenServer;
+      client: OAuthConfidentialRegistration;
+      clientKind: OAuthClientKind;
+      subjectToken: string;
+      requestedTokenUse?: "on_behalf_of" | undefined;
+      scopes: readonly string[];
+      resource?: string | undefined;
+      scopeSeparator?: string | undefined;
+      tokenRequestFormat?: OAuthTokenRequestFormat | undefined;
+      tokenResponse?: OAuthTokenResponse | undefined;
+    }) =>
+      request(
+        async (settings) => {
+          const server = metadata(input.server);
+          const parameters = new URLSearchParams();
+          parameters.set("assertion", input.subjectToken);
+          if (input.requestedTokenUse !== undefined)
+            parameters.set("requested_token_use", input.requestedTokenUse);
+          if (input.scopes.length > 0)
+            parameters.set("scope", input.scopes.join(input.scopeSeparator ?? " "));
+          if (input.resource !== undefined) parameters.set("resource", input.resource);
+          const response = await tokenResponse(
+            await oauth.genericTokenEndpointRequest(
+              server,
+              input.client,
+              clientAuth(input.client),
+              JWT_BEARER_GRANT_TYPE,
+              parameters,
+              settings,
+            ),
+            input.tokenResponse,
+          );
+          return oauth.processGenericTokenEndpointResponse(server, input.client, response, {
+            recognizedTokenTypes: await tokenTypes(response),
+          });
+        },
+        {
+          format: input.tokenRequestFormat,
+          sent: serviceWords(input.clientKind, [
+            input.subjectToken,
+            ...clientSecrets(input.client),
+          ]),
+        },
+      ).pipe(tokenStage("jwtBearer", input)),
     refresh: (input: {
-      server: OAuthServer;
+      server: OAuthTokenServer;
       client: OAuthRegistration;
       clientKind: OAuthClientKind;
       refreshToken: string;

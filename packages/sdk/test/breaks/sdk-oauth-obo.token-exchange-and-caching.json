@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If On-Behalf-Of grants no longer cap their cached token lifetime at one hour, exchanged tokens with long or omitted expires_in remain cached past the bounded window."
+}

@@ -1,0 +1,12 @@
+diff --git a/packages/sdk/src/implementation/oauth.ts b/packages/sdk/src/implementation/oauth.ts
+--- a/packages/sdk/src/implementation/oauth.ts
++++ b/packages/sdk/src/implementation/oauth.ts
+@@ -511,7 +511,7 @@ const oboExchangeFailed = (
+       : error.reason === "unsupported" || error.providerError === "unsupported_grant_type"
+         ? ("unsupported" as const)
+         : error.reason === "invalid_grant"
+-          ? ("subject_token_rejected" as const)
++          ? ("token_exchange" as const)
+           : Match.value(outcome(error)).pipe(
+               Match.when("unavailable", () => "service_unavailable" as const),
+               Match.when("limited", () => "rate_limited" as const),

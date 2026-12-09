@@ -1,0 +1,4 @@
+{
+  "fails": "assertion",
+  "why": "If rejection renewals stop honoring the 30-second deferral window, repeated rejections trigger immediate exchange requests instead of returning deferred."
+}

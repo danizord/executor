@@ -15,7 +15,7 @@ export const connectOptions = (
   Effect.gen(function* () {
     const setup = yield* executor.accountConnections.oauthSetup(input);
     const clients =
-      setup.grant === "client_credentials"
+      setup.grant !== "authorization_code"
         ? []
         : (yield* executor.oauthClients.list({
             owner: input.owner,
@@ -39,6 +39,10 @@ export const connectionClient = (
     const method = Object.hasOwn(connection.provider.definition.auth, input.method)
       ? connection.provider.definition.auth[input.method]
       : undefined;
-    const machine = method?.type === "oauth2" && method.grant === "client_credentials";
+    const machine =
+      method?.type === "oauth2" &&
+      (method.grant === "client_credentials" ||
+        method.grant === "token_exchange" ||
+        method.grant === "jwt_bearer");
     return { ...selected, ...(machine ? {} : { save: true }) };
   });

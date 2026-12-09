@@ -1,0 +1,12 @@
+diff --git a/packages/sdk/src/implementation/oauth.ts b/packages/sdk/src/implementation/oauth.ts
+--- a/packages/sdk/src/implementation/oauth.ts
++++ b/packages/sdk/src/implementation/oauth.ts
+@@ -262,7 +262,7 @@ const grantExpiry = (
+   issuedAt: number,
+   expiresIn: number | undefined,
+ ) => {
+-  if (!isOboGrant(grant)) return expiry(issuedAt, expiresIn);
++  if (grant !== undefined || isOboGrant(grant)) return expiry(issuedAt, expiresIn);
+   const lifetimeMs =
+     expiresIn === undefined || expiresIn <= 0
+       ? oboMaxCacheLifetimeMs

@@ -76,6 +76,8 @@ export const ConnectionOAuthStart = Schema.Struct({
   label: Schema.optional(Schema.NonEmptyString),
   client: Schema.optional(OAuthClientSelection),
   chooseAgain: Schema.optional(Schema.Literal(true)),
+  subjectAccount: Schema.optional(AccountId),
+  subjectToken: Schema.optional(Schema.RedactedFromValue(Schema.NonEmptyString)),
 });
 
 const errors = [
