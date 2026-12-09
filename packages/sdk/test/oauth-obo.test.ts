@@ -2,7 +2,15 @@ import { expect } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
 import { property, tests } from "@executor-js/lab";
 import { httpsOnlyUrlPolicy } from "@executor-js/utils/url-policy";
-import { defineProvider, oauth2, object, secrets, string, type OAuth2Config } from "apps";
+import {
+  DeclarationInvalid,
+  defineProvider,
+  oauth2,
+  object,
+  secrets,
+  string,
+  type OAuth2Config,
+} from "apps";
 import {
   networkRefusalStatus,
   type HostAccounts,
@@ -453,9 +461,7 @@ const withHarness = <A, E, R>(
         const conn = yield* connections.create({
           owner,
           target: { app, requirement: input.slot },
-          ...(input.reconnectAccount === undefined
-            ? {}
-            : { reconnectAccount: input.reconnectAccount }),
+          ...(input.reconnectAccount === undefined ? {} : { account: input.reconnectAccount }),
         });
         return yield* oauth.connections.startOAuth({
           connection: conn.id,
@@ -511,6 +517,7 @@ tests(declarations, {
         let upstreamCounter = 0;
         let downstreamCounter = 0;
         let rejectRefreshToken = false;
+        let transientExchangeFailure = false;
         let issueRefreshTokenOnExchange = returnsRefreshToken;
         const upstreamTokenUrl = "https://idp.example/oauth/token";
         const downstreamTokenUrl = "https://auth.downstream.example/oauth/token";
@@ -532,6 +539,12 @@ tests(declarations, {
               return {
                 status: 400,
                 body: { error: "invalid_grant", error_description: "refresh token revoked" },
+              };
+            }
+            if (req.form["grant_type"] !== "refresh_token" && transientExchangeFailure) {
+              return {
+                status: 503,
+                body: { error: "temporarily_unavailable" },
               };
             }
             downstreamCounter += 1;
@@ -681,8 +694,21 @@ tests(declarations, {
               expect(lastReq?.form["refresh_token"]).toBe("rt_downstream_1");
 
               rejectRefreshToken = true;
+              transientExchangeFailure = true;
               issueRefreshTokenOnExchange = false;
               yield* h.advanceMs(31 * MINUTE_MS);
+              const transientFallback = yield* Effect.flip(
+                h.oauth.brokeredAccounts.resolve({
+                  app: BROKER_APP_A,
+                  account: oboId,
+                }),
+              );
+              expect(transientFallback).toBeInstanceOf(OAuthRenewalFailed);
+
+              const refreshCountAfterTransient = h.recorded.filter(
+                (r) => r.url === downstreamTokenUrl && r.form["grant_type"] === "refresh_token",
+              ).length;
+              transientExchangeFailure = false;
               const resolved3 = yield* h.oauth.brokeredAccounts.resolve({
                 app: BROKER_APP_A,
                 account: oboId,
@@ -691,14 +717,15 @@ tests(declarations, {
                 access_token: "downstream_exchanged_3",
               });
               expect(upstreamCounter).toBe(2);
+              const refreshCountAfterRecovery = h.recorded.filter(
+                (r) => r.url === downstreamTokenUrl && r.form["grant_type"] === "refresh_token",
+              ).length;
+              expect(refreshCountAfterRecovery).toBe(refreshCountAfterTransient);
               const fallbackReq = h.recorded.at(-1);
               expect(fallbackReq?.url).toBe(downstreamTokenUrl);
               expect(fallbackReq?.form["grant_type"]).toBe(TOKEN_EXCHANGE_GRANT_TYPE);
               expect(fallbackReq?.form["subject_token"]).toBe("upstream_tok_2");
 
-              const refreshCountBeforeNext = h.recorded.filter(
-                (r) => r.url === downstreamTokenUrl && r.form["grant_type"] === "refresh_token",
-              ).length;
               yield* h.advanceMs(61 * MINUTE_MS);
               const resolved4 = yield* h.oauth.brokeredAccounts.resolve({
                 app: BROKER_APP_A,
@@ -710,7 +737,7 @@ tests(declarations, {
               const refreshCountAfterNext = h.recorded.filter(
                 (r) => r.url === downstreamTokenUrl && r.form["grant_type"] === "refresh_token",
               ).length;
-              expect(refreshCountAfterNext).toBe(refreshCountBeforeNext);
+              expect(refreshCountAfterNext).toBe(refreshCountAfterTransient);
             } else {
               expect(Redacted.value(resolved2.fields)).toEqual({
                 access_token: "downstream_exchanged_2",
@@ -755,6 +782,12 @@ tests(declarations, {
             };
           }
           if (req.url === entraTokenUrl) {
+            if (req.form["grant_type"] === "refresh_token") {
+              return {
+                status: 400,
+                body: { error: "invalid_grant", error_description: "refresh token expired" },
+              };
+            }
             if (
               rejectFirstAssertionOnRenewal &&
               downstreamCounter >= 1 &&
@@ -772,6 +805,9 @@ tests(declarations, {
               body: {
                 access_token: `entra_obo_${downstreamCounter}`,
                 token_type: "Bearer",
+                ...(sourceType === "self" && downstreamCounter === 1
+                  ? { refresh_token: "rt_self_revoked_later" }
+                  : {}),
                 expires_in: 1200,
               },
             };
@@ -879,15 +915,20 @@ tests(declarations, {
             yield* h.advanceMs(21 * MINUTE_MS);
             const renewed = yield* h.oauth.brokeredAccounts
               .resolve({ app: BROKER_APP_A, account: oboId })
-              .pipe(Effect.provideService(CurrentActor, "user_alice"));
+              .pipe(Effect.provideService(CurrentActor, "user_bob"));
             expect(Redacted.value(renewed.fields)).toEqual({ access_token: "entra_obo_2" });
 
             if (sourceType === "account") {
               expect(upstreamCounter).toBe(2);
               const lastEntra = h.recorded.filter((r) => r.url === entraTokenUrl).at(-1);
               expect(lastEntra?.form["assertion"]).toBe("upstream_jwt_2");
-            } else if (sourceType === "host") {
+            } else if (sourceType === "self") {
+              const lastEntra = h.recorded.filter((r) => r.url === entraTokenUrl).at(-1);
+              expect(lastEntra?.form["grant_type"]).toBe(JWT_BEARER_GRANT_TYPE);
+              expect(lastEntra?.form["assertion"]).toBe("self_user_assertion_jwt");
+            } else {
               expect(hostSubjectCounter).toBe(2);
+              expect(observedActor).toBe("user_alice");
             }
           }),
         );
@@ -1357,6 +1398,90 @@ tests(declarations, {
             if (renewalUnsupported instanceof OAuthRenewalFailed) {
               expect(renewalUnsupported.reason).toBe("renewal_rejected");
             }
+
+            serverBehavior = "ok";
+            const rootUpstream = yield* h.connectSecretsAccount({
+              slot: "upstream",
+              fields: { access_token: "root_upstream_tok" },
+            });
+            const chainA = yield* h.connectOAuthAccount({
+              slot: "obo-account",
+              method: "obo",
+              clientId: "cid",
+              clientSecret,
+              subjectAccount: rootUpstream.id,
+            });
+            expect(chainA.status).toBe("completed");
+            if (chainA.status !== "completed") return;
+            const chainB = yield* h.connectOAuthAccount({
+              slot: "obo-account",
+              method: "obo",
+              clientId: "cid",
+              clientSecret,
+              subjectAccount: chainA.account.id,
+            });
+            expect(chainB.status).toBe("completed");
+            if (chainB.status !== "completed") return;
+
+            const cachedCycle = yield* Effect.flip(
+              h.connectOAuthAccount({
+                slot: "obo-account",
+                method: "obo",
+                clientId: "cid",
+                clientSecret,
+                reconnectAccount: chainA.account.id,
+                subjectAccount: chainB.account.id,
+              }),
+            );
+            expect(cachedCycle).toBeInstanceOf(OAuthSetupFailed);
+            if (cachedCycle instanceof OAuthSetupFailed) {
+              expect(cachedCycle.reason).toBe("subject_token_unavailable");
+            }
+
+            yield* h.advanceMs(61 * MINUTE_MS);
+            const expiredCycle = yield* Effect.flip(
+              h.connectOAuthAccount({
+                slot: "obo-account",
+                method: "obo",
+                clientId: "cid",
+                clientSecret,
+                reconnectAccount: chainA.account.id,
+                subjectAccount: chainB.account.id,
+              }),
+            );
+            expect(expiredCycle).toBeInstanceOf(OAuthSetupFailed);
+            if (expiredCycle instanceof OAuthSetupFailed) {
+              expect(expiredCycle.reason).toBe("subject_token_unavailable");
+            }
+
+            const chainBStillHealthy = yield* h.oauth.brokeredAccounts.resolve({
+              app: BROKER_APP_A,
+              account: chainB.account.id,
+            });
+            expect(Redacted.value(chainBStillHealthy.fields)).toEqual({
+              access_token: exchangedAccessToken,
+            });
+
+            expect(() =>
+              oauth2({
+                grant: "jwt_bearer",
+                tokenUrl,
+                tokenEndpointAuthMethod: "client_secret_basic",
+                scopes: ["api:read"],
+                subjectTokenSource: { type: "host" },
+                audience: "https://api.downstream.example",
+              } as never),
+            ).toThrow(DeclarationInvalid);
+            expect(() =>
+              oauth2({
+                grant: "token_exchange",
+                tokenUrl,
+                tokenEndpointAuthMethod: "client_secret_basic",
+                scopes: ["api:read"],
+                subjectTokenSource: { type: "host" },
+                requestedTokenUse: "on_behalf_of",
+              } as never),
+            ).toThrow(DeclarationInvalid);
           }),
         );
       }),

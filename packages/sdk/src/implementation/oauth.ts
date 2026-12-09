@@ -754,6 +754,7 @@ export const makeOAuth = (
       readonly source: OboGrant["subjectTokenSource"];
       readonly subjectAccount?: AccountId | undefined;
       readonly subjectToken?: string | undefined;
+      readonly subjectActor?: string | undefined;
       readonly audience?: string | undefined;
       readonly resource?: string | undefined;
       readonly scopes: readonly string[];
@@ -777,7 +778,7 @@ export const makeOAuth = (
         case "host": {
           if (options?.resolveSubjectToken === undefined)
             return yield* new SubjectTokenUnavailable({ permanent: false });
-          const actor = yield* CurrentActor;
+          const actor = input.subjectActor ?? (yield* CurrentActor);
           const token = yield* options.resolveSubjectToken({
             owner: input.owner,
             provider: input.provider,
@@ -838,6 +839,29 @@ export const makeOAuth = (
           };
         }
       }
+    });
+
+  const hasSubjectAccountCycle = (target: AccountId, proposed: AccountId) =>
+    Effect.gen(function* () {
+      const seen = new Set<AccountId>();
+      let cursor: AccountId | undefined = proposed;
+      while (cursor !== undefined) {
+        if (cursor === target) return true;
+        if (seen.has(cursor)) return false;
+        seen.add(cursor);
+        const currentId: AccountId = cursor;
+        const row = yield* query(() =>
+          db.findFirst("oauthGrants", { where: (b) => b("id", "=", currentId) }),
+        );
+        if (row === null) return false;
+        const grant: OAuthGrant | undefined = yield* decrypt(
+          currentId,
+          row.encrypted,
+          OAuthGrant,
+        ).pipe(Effect.orElseSucceed(() => undefined));
+        cursor = grant !== undefined && isOboGrantRecord(grant) ? grant.subjectAccount : undefined;
+      }
+      return false;
     });
 
   const executeOboExchange = (
@@ -931,6 +955,7 @@ export const makeOAuth = (
                 source: operating.subjectTokenSource,
                 subjectAccount: operating.subjectAccount,
                 subjectToken: operating.subjectToken,
+                subjectActor: operating.subjectActor,
                 audience: operating.grant === "token_exchange" ? operating.audience : undefined,
                 resource: operating.resource,
                 scopes: operating.scopes,
@@ -955,19 +980,16 @@ export const makeOAuth = (
           return {
             attributes,
             refreshTokenInvalidated: () => refreshTokenInvalidated,
-            request:
-              operating.subjectTokenSource.type === "self"
-                ? refreshRequest
-                : refreshRequest.pipe(
-                    Effect.catchIf(
-                      (error) => error.reason === "invalid_grant",
-                      () =>
-                        Effect.suspend(() => {
-                          refreshTokenInvalidated = true;
-                          return exchangeFromSubject();
-                        }),
-                    ),
-                  ),
+            request: refreshRequest.pipe(
+              Effect.catchIf(
+                (error) => error.reason === "invalid_grant",
+                () =>
+                  Effect.suspend(() => {
+                    refreshTokenInvalidated = true;
+                    return exchangeFromSubject();
+                  }),
+              ),
+            ),
           };
         }
         if (!isGrantRenewable(operating)) return undefined;
@@ -2080,6 +2102,7 @@ export const makeOAuth = (
         let tokens;
         let subjectAccount: AccountId | undefined;
         let selfSubjectToken: string | undefined;
+        let subjectActor: string | undefined;
         if (discovered.grant === "client_credentials") {
           tokens = yield* protocol
             .clientCredentials({
@@ -2119,6 +2142,17 @@ export const makeOAuth = (
                 ? previousObo?.subjectToken
                 : Redacted.value(input.subjectToken)
               : undefined;
+          const currentActor = yield* CurrentActor;
+          subjectActor =
+            discovered.subjectTokenSource.type === "host"
+              ? (currentActor ?? previousObo?.subjectActor)
+              : undefined;
+          if (
+            existing !== undefined &&
+            subjectAccount !== undefined &&
+            (yield* hasSubjectAccountCycle(existing.id, subjectAccount))
+          )
+            return yield* new OAuthSetupFailed({ reason: "subject_token_unavailable" });
           const visited = existing === undefined ? new Set<AccountId>() : new Set([existing.id]);
           const resolvedSubject = yield* resolveSubjectToken(
             "resolve",
@@ -2130,6 +2164,7 @@ export const makeOAuth = (
               source: discovered.subjectTokenSource,
               subjectAccount,
               subjectToken: selfSubjectToken,
+              subjectActor,
               audience: discovered.grant === "token_exchange" ? discovered.audience : undefined,
               resource: discovered.resource,
               scopes: discovered.scopes,
@@ -2221,6 +2256,7 @@ export const makeOAuth = (
               : {}),
             ...(subjectAccount === undefined ? {} : { subjectAccount }),
             ...(selfSubjectToken === undefined ? {} : { subjectToken: selfSubjectToken }),
+            ...(subjectActor === undefined ? {} : { subjectActor }),
             ...grantExpiry(discovered.grant, completedAt, tokens.expires_in),
             generation,
           }).pipe(Effect.flatMap((grant) => encrypt(account.id, grant)));
@@ -3063,12 +3099,31 @@ export const makeOAuth = (
                   tx.findFirst("oauthGrants", { where: (b) => b("id", "=", account.id) }),
                 );
                 if (current?.status !== claim) return false;
+                const clearedEncrypted =
+                  !markReconnect && renewal.refreshTokenInvalidated()
+                    ? yield* decrypt(account.id, current.encrypted, OAuthGrant).pipe(
+                        Effect.flatMap((stored) =>
+                          stored.grant === "client_credentials" || stored.refreshToken === undefined
+                            ? Effect.succeed(undefined)
+                            : decode(OAuthGrant, Struct.omit(stored, ["refreshToken"])).pipe(
+                                Effect.flatMap((updated) => encrypt(account.id, updated)),
+                              ),
+                        ),
+                        Effect.orElseSucceed(() => undefined),
+                      )
+                    : undefined;
                 yield* query(() =>
                   tx.updateMany("oauthGrants", {
                     where: (b) => b.and(b("id", "=", account.id), b("status", "=", claim)),
                     set: markReconnect
                       ? { status: "reconnect" }
-                      : { status: released, updatedAt: row.updatedAt },
+                      : {
+                          status: released,
+                          updatedAt: row.updatedAt,
+                          ...(clearedEncrypted === undefined
+                            ? {}
+                            : { encrypted: clearedEncrypted }),
+                        },
                   }),
                 );
                 return true;

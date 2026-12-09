@@ -2101,6 +2101,7 @@ apps  OAuth2Config  type{1}|1{1}.authorizationUrl?: undefined
 apps  OAuth2Config  type{1}|1{1}.discover: string
 apps  OAuth2Config  type{1}|1{1}.grant: "token_exchange"
 apps  OAuth2Config  type{1}|1{1}.requestedTokenType?: string | undefined
+apps  OAuth2Config  type{1}|1{1}.requestedTokenUse?: undefined
 apps  OAuth2Config  type{1}|1{1}.resource?: null | string | undefined
 apps  OAuth2Config  type{1}|1{1}.revocationUrl?: undefined
 apps  OAuth2Config  type{1}|1{1}.scopeSeparator?: string | undefined
@@ -2118,6 +2119,7 @@ apps  OAuth2Config  type{1}|2{1}.authorizationUrl?: undefined
 apps  OAuth2Config  type{1}|2{1}.discover?: undefined
 apps  OAuth2Config  type{1}|2{1}.grant: "token_exchange"
 apps  OAuth2Config  type{1}|2{1}.requestedTokenType?: string | undefined
+apps  OAuth2Config  type{1}|2{1}.requestedTokenUse?: undefined
 apps  OAuth2Config  type{1}|2{1}.resource?: null | string | undefined
 apps  OAuth2Config  type{1}|2{1}.revocationUrl?: string | undefined
 apps  OAuth2Config  type{1}|2{1}.scopeSeparator?: string | undefined
@@ -2129,58 +2131,64 @@ apps  OAuth2Config  type{1}|2{1}.tokenRequestFormat?: "form" | "json" | undefine
 apps  OAuth2Config  type{1}|2{1}.tokenResponse?: OAuthTokenResponse | undefined
 apps  OAuth2Config  type{1}|2{1}.tokenUrl: string
 apps  OAuth2Config  type{1}|3: {1}
+apps  OAuth2Config  type{1}|3{1}.audience?: undefined
 apps  OAuth2Config  type{1}|3{1}.authorizationServerMetadataUrl?: string | undefined
 apps  OAuth2Config  type{1}|3{1}.authorizationUrl?: undefined
 apps  OAuth2Config  type{1}|3{1}.discover: string
-apps  OAuth2Config  type{1}|3{1}.grant: "client_credentials"
+apps  OAuth2Config  type{1}|3{1}.grant: "jwt_bearer"
+apps  OAuth2Config  type{1}|3{1}.requestedTokenType?: undefined
+apps  OAuth2Config  type{1}|3{1}.requestedTokenUse?: "on_behalf_of" | undefined
 apps  OAuth2Config  type{1}|3{1}.resource?: null | string | undefined
 apps  OAuth2Config  type{1}|3{1}.revocationUrl?: undefined
 apps  OAuth2Config  type{1}|3{1}.scopeSeparator?: string | undefined
 apps  OAuth2Config  type{1}|3{1}.scopes?: ReadonlyArray<string> | undefined
+apps  OAuth2Config  type{1}|3{1}.subjectTokenSource: OAuthSubjectTokenSource
+apps  OAuth2Config  type{1}|3{1}.subjectTokenType?: undefined
 apps  OAuth2Config  type{1}|3{1}.tokenEndpointAuthMethod: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post"
 apps  OAuth2Config  type{1}|3{1}.tokenRequestFormat?: "form" | "json" | undefined
+apps  OAuth2Config  type{1}|3{1}.tokenResponse?: OAuthTokenResponse | undefined
 apps  OAuth2Config  type{1}|3{1}.tokenUrl?: undefined
 apps  OAuth2Config  type{1}|4: {1}
-apps  OAuth2Config  type{1}|4{1}.authorizationServerMetadataUrl?: string | undefined
+apps  OAuth2Config  type{1}|4{1}.audience?: undefined
+apps  OAuth2Config  type{1}|4{1}.authorizationServerMetadataUrl?: undefined
 apps  OAuth2Config  type{1}|4{1}.authorizationUrl?: undefined
-apps  OAuth2Config  type{1}|4{1}.discover: string
+apps  OAuth2Config  type{1}|4{1}.discover?: undefined
 apps  OAuth2Config  type{1}|4{1}.grant: "jwt_bearer"
+apps  OAuth2Config  type{1}|4{1}.requestedTokenType?: undefined
 apps  OAuth2Config  type{1}|4{1}.requestedTokenUse?: "on_behalf_of" | undefined
 apps  OAuth2Config  type{1}|4{1}.resource?: null | string | undefined
-apps  OAuth2Config  type{1}|4{1}.revocationUrl?: undefined
+apps  OAuth2Config  type{1}|4{1}.revocationUrl?: string | undefined
 apps  OAuth2Config  type{1}|4{1}.scopeSeparator?: string | undefined
-apps  OAuth2Config  type{1}|4{1}.scopes?: ReadonlyArray<string> | undefined
+apps  OAuth2Config  type{1}|4{1}.scopes: ReadonlyArray<string>
 apps  OAuth2Config  type{1}|4{1}.subjectTokenSource: OAuthSubjectTokenSource
+apps  OAuth2Config  type{1}|4{1}.subjectTokenType?: undefined
 apps  OAuth2Config  type{1}|4{1}.tokenEndpointAuthMethod: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post"
 apps  OAuth2Config  type{1}|4{1}.tokenRequestFormat?: "form" | "json" | undefined
 apps  OAuth2Config  type{1}|4{1}.tokenResponse?: OAuthTokenResponse | undefined
-apps  OAuth2Config  type{1}|4{1}.tokenUrl?: undefined
+apps  OAuth2Config  type{1}|4{1}.tokenUrl: string
 apps  OAuth2Config  type{1}|5: {1}
-apps  OAuth2Config  type{1}|5{1}.authorizationServerMetadataUrl?: undefined
+apps  OAuth2Config  type{1}|5{1}.authorizationServerMetadataUrl?: string | undefined
 apps  OAuth2Config  type{1}|5{1}.authorizationUrl?: undefined
-apps  OAuth2Config  type{1}|5{1}.discover?: undefined
+apps  OAuth2Config  type{1}|5{1}.discover: string
 apps  OAuth2Config  type{1}|5{1}.grant: "client_credentials"
 apps  OAuth2Config  type{1}|5{1}.resource?: null | string | undefined
-apps  OAuth2Config  type{1}|5{1}.revocationUrl?: string | undefined
+apps  OAuth2Config  type{1}|5{1}.revocationUrl?: undefined
 apps  OAuth2Config  type{1}|5{1}.scopeSeparator?: string | undefined
-apps  OAuth2Config  type{1}|5{1}.scopes: ReadonlyArray<string>
+apps  OAuth2Config  type{1}|5{1}.scopes?: ReadonlyArray<string> | undefined
 apps  OAuth2Config  type{1}|5{1}.tokenEndpointAuthMethod: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post"
 apps  OAuth2Config  type{1}|5{1}.tokenRequestFormat?: "form" | "json" | undefined
-apps  OAuth2Config  type{1}|5{1}.tokenUrl: string
+apps  OAuth2Config  type{1}|5{1}.tokenUrl?: undefined
 apps  OAuth2Config  type{1}|6: {1}
 apps  OAuth2Config  type{1}|6{1}.authorizationServerMetadataUrl?: undefined
 apps  OAuth2Config  type{1}|6{1}.authorizationUrl?: undefined
 apps  OAuth2Config  type{1}|6{1}.discover?: undefined
-apps  OAuth2Config  type{1}|6{1}.grant: "jwt_bearer"
-apps  OAuth2Config  type{1}|6{1}.requestedTokenUse?: "on_behalf_of" | undefined
+apps  OAuth2Config  type{1}|6{1}.grant: "client_credentials"
 apps  OAuth2Config  type{1}|6{1}.resource?: null | string | undefined
 apps  OAuth2Config  type{1}|6{1}.revocationUrl?: string | undefined
 apps  OAuth2Config  type{1}|6{1}.scopeSeparator?: string | undefined
 apps  OAuth2Config  type{1}|6{1}.scopes: ReadonlyArray<string>
-apps  OAuth2Config  type{1}|6{1}.subjectTokenSource: OAuthSubjectTokenSource
 apps  OAuth2Config  type{1}|6{1}.tokenEndpointAuthMethod: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post"
 apps  OAuth2Config  type{1}|6{1}.tokenRequestFormat?: "form" | "json" | undefined
-apps  OAuth2Config  type{1}|6{1}.tokenResponse?: OAuthTokenResponse | undefined
 apps  OAuth2Config  type{1}|6{1}.tokenUrl: string
 apps  OAuth2Config  type{1}|7: {1} & {2}
 apps  OAuth2Config  type{1}|7{1}.authorizationParams?: undefined | {1}
@@ -2239,13 +2247,13 @@ apps  OAuth2Method@packages/apps/src/contracts/provider.ts  extends{1}.config{1}
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts  extends{1}.config{1}|2: {1}
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts  extends{1}.config{1}|2{1}: same shape as OAuth2Config  type{1}|2{1}
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts  extends{1}.config{1}|3: {1}
-apps  OAuth2Method@packages/apps/src/contracts/provider.ts  extends{1}.config{1}|3{1}: same shape as OAuth2Config  type{1}|7{1}
+apps  OAuth2Method@packages/apps/src/contracts/provider.ts  extends{1}.config{1}|3{1}: same shape as OAuth2Config  type{1}|3{1}
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts  extends{1}.config{1}|4: {1}
-apps  OAuth2Method@packages/apps/src/contracts/provider.ts  extends{1}.config{1}|4{1}: same shape as OAuth2Config  type{1}|8{1}
+apps  OAuth2Method@packages/apps/src/contracts/provider.ts  extends{1}.config{1}|4{1}: same shape as OAuth2Config  type{1}|4{1}
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts  extends{1}.config{1}|5: {1}
-apps  OAuth2Method@packages/apps/src/contracts/provider.ts  extends{1}.config{1}|5{1}: same shape as OAuth2Config  type{1}|3{1}
+apps  OAuth2Method@packages/apps/src/contracts/provider.ts  extends{1}.config{1}|5{1}: same shape as OAuth2Config  type{1}|7{1}
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts  extends{1}.config{1}|6: {1}
-apps  OAuth2Method@packages/apps/src/contracts/provider.ts  extends{1}.config{1}|6{1}: same shape as OAuth2Config  type{1}|4{1}
+apps  OAuth2Method@packages/apps/src/contracts/provider.ts  extends{1}.config{1}|6{1}: same shape as OAuth2Config  type{1}|8{1}
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts  extends{1}.config{1}|7: {1}
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts  extends{1}.config{1}|7{1}: same shape as OAuth2Config  type{1}|5{1}
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts  extends{1}.config{1}|8: {1}
@@ -2264,13 +2272,13 @@ apps  OAuth2Method@packages/apps/src/contracts/provider.ts.config{1}|1{1}: same 
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts.config{1}|2: {1}
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts.config{1}|2{1}: same shape as OAuth2Config  type{1}|2{1}
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts.config{1}|3: {1}
-apps  OAuth2Method@packages/apps/src/contracts/provider.ts.config{1}|3{1}: same shape as OAuth2Config  type{1}|7{1}
+apps  OAuth2Method@packages/apps/src/contracts/provider.ts.config{1}|3{1}: same shape as OAuth2Config  type{1}|3{1}
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts.config{1}|4: {1}
-apps  OAuth2Method@packages/apps/src/contracts/provider.ts.config{1}|4{1}: same shape as OAuth2Config  type{1}|8{1}
+apps  OAuth2Method@packages/apps/src/contracts/provider.ts.config{1}|4{1}: same shape as OAuth2Config  type{1}|4{1}
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts.config{1}|5: {1}
-apps  OAuth2Method@packages/apps/src/contracts/provider.ts.config{1}|5{1}: same shape as OAuth2Config  type{1}|3{1}
+apps  OAuth2Method@packages/apps/src/contracts/provider.ts.config{1}|5{1}: same shape as OAuth2Config  type{1}|7{1}
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts.config{1}|6: {1}
-apps  OAuth2Method@packages/apps/src/contracts/provider.ts.config{1}|6{1}: same shape as OAuth2Config  type{1}|4{1}
+apps  OAuth2Method@packages/apps/src/contracts/provider.ts.config{1}|6{1}: same shape as OAuth2Config  type{1}|8{1}
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts.config{1}|7: {1}
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts.config{1}|7{1}: same shape as OAuth2Config  type{1}|5{1}
 apps  OAuth2Method@packages/apps/src/contracts/provider.ts.config{1}|8: {1}
@@ -3833,6 +3841,7 @@ apps/contracts  DeclaredAuthMethod  value{6}.plain: optionalKey<$Array<NonEmptyS
 apps/contracts  DeclaredAuthMethod  value{6}.raw: optionalKey<$Array<NonEmptyString>>
 apps/contracts  DeclaredAuthMethod  value{6}.request: typeof exposure.request
 apps/contracts  DeclaredAuthMethod  value{6}.requestedTokenType: optionalKey<String>
+apps/contracts  DeclaredAuthMethod  value{6}.requestedTokenUse: optionalKey<Never>
 apps/contracts  DeclaredAuthMethod  value{6}.resource: optionalKey<NullOr<String>>
 apps/contracts  DeclaredAuthMethod  value{6}.response: $Record<String, Codec<Json, Json, never, never>>
 apps/contracts  DeclaredAuthMethod  value{6}.revocationUrl: optionalKey<Never>
@@ -3855,6 +3864,7 @@ apps/contracts  DeclaredAuthMethod  value{7}.plain: optionalKey<$Array<NonEmptyS
 apps/contracts  DeclaredAuthMethod  value{7}.raw: optionalKey<$Array<NonEmptyString>>
 apps/contracts  DeclaredAuthMethod  value{7}.request: typeof exposure.request
 apps/contracts  DeclaredAuthMethod  value{7}.requestedTokenType: optionalKey<String>
+apps/contracts  DeclaredAuthMethod  value{7}.requestedTokenUse: optionalKey<Never>
 apps/contracts  DeclaredAuthMethod  value{7}.resource: optionalKey<NullOr<String>>
 apps/contracts  DeclaredAuthMethod  value{7}.response: $Record<String, Codec<Json, Json, never, never>>
 apps/contracts  DeclaredAuthMethod  value{7}.revocationUrl: optionalKey<String>
@@ -3867,6 +3877,7 @@ apps/contracts  DeclaredAuthMethod  value{7}.tokenRequestFormat: optionalKey<Lit
 apps/contracts  DeclaredAuthMethod  value{7}.tokenResponse: typeof oauthOptions.tokenResponse
 apps/contracts  DeclaredAuthMethod  value{7}.tokenUrl: String
 apps/contracts  DeclaredAuthMethod  value{7}.type: Literal<"oauth2">
+apps/contracts  DeclaredAuthMethod  value{8}.audience: optionalKey<Never>
 apps/contracts  DeclaredAuthMethod  value{8}.authorizationServerMetadataUrl: optionalKey<String>
 apps/contracts  DeclaredAuthMethod  value{8}.authorizationUrl: optionalKey<Never>
 apps/contracts  DeclaredAuthMethod  value{8}.clientGuide: optionalKey<String>
@@ -3875,6 +3886,7 @@ apps/contracts  DeclaredAuthMethod  value{8}.grant: Literal<"jwt_bearer">
 apps/contracts  DeclaredAuthMethod  value{8}.plain: optionalKey<$Array<NonEmptyString>>
 apps/contracts  DeclaredAuthMethod  value{8}.raw: optionalKey<$Array<NonEmptyString>>
 apps/contracts  DeclaredAuthMethod  value{8}.request: typeof exposure.request
+apps/contracts  DeclaredAuthMethod  value{8}.requestedTokenType: optionalKey<Never>
 apps/contracts  DeclaredAuthMethod  value{8}.requestedTokenUse: optionalKey<Literal<"on_behalf_of">>
 apps/contracts  DeclaredAuthMethod  value{8}.resource: optionalKey<NullOr<String>>
 apps/contracts  DeclaredAuthMethod  value{8}.response: $Record<String, Codec<Json, Json, never, never>>
@@ -3882,11 +3894,13 @@ apps/contracts  DeclaredAuthMethod  value{8}.revocationUrl: optionalKey<Never>
 apps/contracts  DeclaredAuthMethod  value{8}.scopeSeparator: optionalKey<String>
 apps/contracts  DeclaredAuthMethod  value{8}.scopes: optionalKey<$Array<String>>
 apps/contracts  DeclaredAuthMethod  value{8}.subjectTokenSource: typeof OAuthSubjectTokenSource
+apps/contracts  DeclaredAuthMethod  value{8}.subjectTokenType: optionalKey<Never>
 apps/contracts  DeclaredAuthMethod  value{8}.tokenEndpointAuthMethod: Literals<readonly ["client_secret_post", "client_secret_basic", "client_secret_basic_raw"]>
 apps/contracts  DeclaredAuthMethod  value{8}.tokenRequestFormat: optionalKey<Literals<readonly ["form", "json"]>>
 apps/contracts  DeclaredAuthMethod  value{8}.tokenResponse: typeof oauthOptions.tokenResponse
 apps/contracts  DeclaredAuthMethod  value{8}.tokenUrl: optionalKey<Never>
 apps/contracts  DeclaredAuthMethod  value{8}.type: Literal<"oauth2">
+apps/contracts  DeclaredAuthMethod  value{9}.audience: optionalKey<Never>
 apps/contracts  DeclaredAuthMethod  value{9}.authorizationServerMetadataUrl: optionalKey<Never>
 apps/contracts  DeclaredAuthMethod  value{9}.authorizationUrl: optionalKey<Never>
 apps/contracts  DeclaredAuthMethod  value{9}.clientGuide: optionalKey<String>
@@ -3895,6 +3909,7 @@ apps/contracts  DeclaredAuthMethod  value{9}.grant: Literal<"jwt_bearer">
 apps/contracts  DeclaredAuthMethod  value{9}.plain: optionalKey<$Array<NonEmptyString>>
 apps/contracts  DeclaredAuthMethod  value{9}.raw: optionalKey<$Array<NonEmptyString>>
 apps/contracts  DeclaredAuthMethod  value{9}.request: typeof exposure.request
+apps/contracts  DeclaredAuthMethod  value{9}.requestedTokenType: optionalKey<Never>
 apps/contracts  DeclaredAuthMethod  value{9}.requestedTokenUse: optionalKey<Literal<"on_behalf_of">>
 apps/contracts  DeclaredAuthMethod  value{9}.resource: optionalKey<NullOr<String>>
 apps/contracts  DeclaredAuthMethod  value{9}.response: $Record<String, Codec<Json, Json, never, never>>
@@ -3902,6 +3917,7 @@ apps/contracts  DeclaredAuthMethod  value{9}.revocationUrl: optionalKey<String>
 apps/contracts  DeclaredAuthMethod  value{9}.scopeSeparator: optionalKey<String>
 apps/contracts  DeclaredAuthMethod  value{9}.scopes: $Array<String>
 apps/contracts  DeclaredAuthMethod  value{9}.subjectTokenSource: typeof OAuthSubjectTokenSource
+apps/contracts  DeclaredAuthMethod  value{9}.subjectTokenType: optionalKey<Never>
 apps/contracts  DeclaredAuthMethod  value{9}.tokenEndpointAuthMethod: Literals<readonly ["client_secret_post", "client_secret_basic", "client_secret_basic_raw"]>
 apps/contracts  DeclaredAuthMethod  value{9}.tokenRequestFormat: optionalKey<Literals<readonly ["form", "json"]>>
 apps/contracts  DeclaredAuthMethod  value{9}.tokenResponse: typeof oauthOptions.tokenResponse
@@ -4456,6 +4472,7 @@ apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|1{1}.raw?: ReadonlyArray<string> | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|1{1}.request?: ReadonlyArray<(recursive) | (recursive)> | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|1{1}.requestedTokenType?: string | undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|1{1}.requestedTokenUse?: undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|1{1}.resource?: null | string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|1{1}.response: object
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|1{1}.response[string]: Json
@@ -4480,6 +4497,7 @@ apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|2{1}.raw?: ReadonlyArray<string> | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|2{1}.request?: ReadonlyArray<(recursive) | (recursive)> | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|2{1}.requestedTokenType?: string | undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|2{1}.requestedTokenUse?: undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|2{1}.resource?: null | string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|2{1}.response: object
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|2{1}.response[string]: Json
@@ -4494,57 +4512,63 @@ apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|2{1}.tokenUrl: string
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|2{1}.type: "oauth2"
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3: {1}
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.authorizationParams?: undefined | {1}
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.authorizationParams?{1}[string]: string
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.audience?: undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.authorizationServerMetadataUrl?: string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.authorizationUrl?: undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.clientGuide?: string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.discover: string
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.grant?: "authorization_code" | undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.grant: "jwt_bearer"
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.plain?: ReadonlyArray<string> | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.raw?: ReadonlyArray<string> | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.request?: ReadonlyArray<(recursive) | (recursive)> | undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.requestedTokenType?: undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.requestedTokenUse?: "on_behalf_of" | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.resource?: null | string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.response: object
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.response[string]: Json
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.revocationUrl?: undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.scopeSeparator?: string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.scopes?: ReadonlyArray<string> | undefined
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.tokenEndpointAuthMethod?: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post" | "none" | undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.subjectTokenSource: (recursive) | (recursive) | (recursive)
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.subjectTokenType?: undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.tokenEndpointAuthMethod: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post"
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.tokenRequestFormat?: "form" | "json" | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.tokenResponse?: (recursive) | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.tokenUrl?: undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.type: "oauth2"
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4: {1}
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.authorizationParams?: undefined | {1}
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.authorizationParams?{1}[string]: string
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.audience?: undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.authorizationServerMetadataUrl?: undefined
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.authorizationUrl: string
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.authorizationUrl?: undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.clientGuide?: string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.discover?: undefined
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.grant?: "authorization_code" | undefined
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.issuer?: string | undefined
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.pkce?: false | undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.grant: "jwt_bearer"
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.plain?: ReadonlyArray<string> | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.raw?: ReadonlyArray<string> | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.request?: ReadonlyArray<(recursive) | (recursive)> | undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.requestedTokenType?: undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.requestedTokenUse?: "on_behalf_of" | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.resource?: null | string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.response: object
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.response[string]: Json
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.revocationUrl?: string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.scopeSeparator?: string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.scopes: ReadonlyArray<string>
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.tokenEndpointAuthMethod?: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post" | "none" | undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.subjectTokenSource: (recursive) | (recursive) | (recursive)
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.subjectTokenType?: undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.tokenEndpointAuthMethod: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post"
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.tokenRequestFormat?: "form" | "json" | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.tokenResponse?: (recursive) | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.tokenUrl: string
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.type: "oauth2"
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5: {1}
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.authorizationParams?: undefined | {1}
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.authorizationParams?{1}[string]: string
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.authorizationServerMetadataUrl?: string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.authorizationUrl?: undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.clientGuide?: string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.discover: string
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.grant: "client_credentials"
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.grant?: "authorization_code" | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.plain?: ReadonlyArray<string> | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.raw?: ReadonlyArray<string> | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.request?: ReadonlyArray<(recursive) | (recursive)> | undefined
@@ -4554,37 +4578,40 @@ apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.revocationUrl?: undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.scopeSeparator?: string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.scopes?: ReadonlyArray<string> | undefined
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.tokenEndpointAuthMethod: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post"
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.tokenEndpointAuthMethod?: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post" | "none" | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.tokenRequestFormat?: "form" | "json" | undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.tokenResponse?: (recursive) | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.tokenUrl?: undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.type: "oauth2"
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6: {1}
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.authorizationServerMetadataUrl?: string | undefined
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.authorizationUrl?: undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.authorizationParams?: undefined | {1}
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.authorizationParams?{1}[string]: string
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.authorizationServerMetadataUrl?: undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.authorizationUrl: string
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.clientGuide?: string | undefined
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.discover: string
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.grant: "jwt_bearer"
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.discover?: undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.grant?: "authorization_code" | undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.issuer?: string | undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.pkce?: false | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.plain?: ReadonlyArray<string> | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.raw?: ReadonlyArray<string> | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.request?: ReadonlyArray<(recursive) | (recursive)> | undefined
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.requestedTokenUse?: "on_behalf_of" | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.resource?: null | string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.response: object
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.response[string]: Json
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.revocationUrl?: undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.revocationUrl?: string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.scopeSeparator?: string | undefined
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.scopes?: ReadonlyArray<string> | undefined
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.subjectTokenSource: (recursive) | (recursive) | (recursive)
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.tokenEndpointAuthMethod: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post"
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.scopes: ReadonlyArray<string>
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.tokenEndpointAuthMethod?: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post" | "none" | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.tokenRequestFormat?: "form" | "json" | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.tokenResponse?: (recursive) | undefined
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.tokenUrl?: undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.tokenUrl: string
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.type: "oauth2"
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7: {1}
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.authorizationServerMetadataUrl?: undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.authorizationServerMetadataUrl?: string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.authorizationUrl?: undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.clientGuide?: string | undefined
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.discover?: undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.discover: string
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.grant: "client_credentials"
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.plain?: ReadonlyArray<string> | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.raw?: ReadonlyArray<string> | undefined
@@ -4592,33 +4619,30 @@ apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.resource?: null | string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.response: object
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.response[string]: Json
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.revocationUrl?: string | undefined
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.revocationUrl?: undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.scopeSeparator?: string | undefined
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.scopes: ReadonlyArray<string>
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.scopes?: ReadonlyArray<string> | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.tokenEndpointAuthMethod: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post"
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.tokenRequestFormat?: "form" | "json" | undefined
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.tokenUrl: string
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.tokenUrl?: undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.type: "oauth2"
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8: {1}
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.authorizationServerMetadataUrl?: undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.authorizationUrl?: undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.clientGuide?: string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.discover?: undefined
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.grant: "jwt_bearer"
+apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.grant: "client_credentials"
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.plain?: ReadonlyArray<string> | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.raw?: ReadonlyArray<string> | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.request?: ReadonlyArray<(recursive) | (recursive)> | undefined
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.requestedTokenUse?: "on_behalf_of" | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.resource?: null | string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.response: object
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.response[string]: Json
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.revocationUrl?: string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.scopeSeparator?: string | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.scopes: ReadonlyArray<string>
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.subjectTokenSource: (recursive) | (recursive) | (recursive)
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.tokenEndpointAuthMethod: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post"
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.tokenRequestFormat?: "form" | "json" | undefined
-apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.tokenResponse?: (recursive) | undefined
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.tokenUrl: string
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.type: "oauth2"
 apps/contracts  ResolvedAccountsInput.app[string]{1}|1{1}.provider.auth[string]{1}|9: {1}

@@ -225,7 +225,8 @@ export const StartConnectionOAuth = Schema.Struct({
   subjectAccount: Schema.optional(AccountId),
   /**
    * For On-Behalf-Of (`token_exchange` / `jwt_bearer`) methods whose `subjectTokenSource` is
-   * `{ type: "self" }`: the user's subject token to exchange. Write-only and encrypted at rest.
+   * `{ type: "self" }`: the user's subject token to exchange. Write-only and encrypted at rest;
+   * omitting it on reconnect preserves the previously stored subject token.
    */
   subjectToken: Schema.optional(Schema.RedactedFromValue(Schema.NonEmptyString)),
 });

@@ -269,6 +269,7 @@ GET /api/organizations/:organization/tool-calls  200 application/json.apps[].req
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.request?[]|2.value[]|3: closed object
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.request?[]|2: closed object
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.requestedTokenType?: string
+GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.requestedTokenUse?: schema
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.resource?: string | null
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.response: object
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|6.revocationUrl?: schema
@@ -325,6 +326,7 @@ GET /api/organizations/:organization/tool-calls  200 application/json.apps[].req
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.request?[]|2.value[]|3: closed object
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.request?[]|2: closed object
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.requestedTokenType?: string
+GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.requestedTokenUse?: schema
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.resource?: string | null
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.response: object
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.revocationUrl?: string
@@ -346,6 +348,7 @@ GET /api/organizations/:organization/tool-calls  200 application/json.apps[].req
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.tokenUrl: string
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7.type: "oauth2"
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|7: closed object
+GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.audience?: schema
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.authorizationServerMetadataUrl?: string
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.authorizationUrl?: schema
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.clientGuide?: string
@@ -379,6 +382,7 @@ GET /api/organizations/:organization/tool-calls  200 application/json.apps[].req
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.request?[]|2.value[]|3.base64[]|2: closed object
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.request?[]|2.value[]|3: closed object
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.request?[]|2: closed object
+GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.requestedTokenType?: schema
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.requestedTokenUse?: "on_behalf_of"
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.resource?: string | null
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.response: object
@@ -393,6 +397,7 @@ GET /api/organizations/:organization/tool-calls  200 application/json.apps[].req
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|2: closed object
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|3.type: "host"
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|3: closed object
+GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.subjectTokenType?: schema
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.tokenRequestFormat?: "form" | "json"
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.tokenResponse?.path: string
@@ -400,6 +405,7 @@ GET /api/organizations/:organization/tool-calls  200 application/json.apps[].req
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.tokenUrl?: schema
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8.type: "oauth2"
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|8: closed object
+GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.audience?: schema
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.authorizationServerMetadataUrl?: schema
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.authorizationUrl?: schema
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.clientGuide?: string
@@ -433,6 +439,7 @@ GET /api/organizations/:organization/tool-calls  200 application/json.apps[].req
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.request?[]|2.value[]|3.base64[]|2: closed object
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.request?[]|2.value[]|3: closed object
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.request?[]|2: closed object
+GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.requestedTokenType?: schema
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.requestedTokenUse?: "on_behalf_of"
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.resource?: string | null
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.response: object
@@ -447,6 +454,7 @@ GET /api/organizations/:organization/tool-calls  200 application/json.apps[].req
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|2: closed object
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|3.type: "host"
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|3: closed object
+GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.subjectTokenType?: schema
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.tokenRequestFormat?: "form" | "json"
 GET /api/organizations/:organization/tool-calls  200 application/json.apps[].requirements.accounts.*.definition.auth.*|9.tokenResponse?.path: string
@@ -850,6 +858,7 @@ GET /api/organizations/:organization/tool-calls/filters  200 application/json.ap
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|6.request?[]|2.value[]|3: closed object
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|6.request?[]|2: closed object
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|6.requestedTokenType?: string
+GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|6.requestedTokenUse?: schema
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|6.resource?: string | null
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|6.response: object
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|6.revocationUrl?: schema
@@ -906,6 +915,7 @@ GET /api/organizations/:organization/tool-calls/filters  200 application/json.ap
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|7.request?[]|2.value[]|3: closed object
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|7.request?[]|2: closed object
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|7.requestedTokenType?: string
+GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|7.requestedTokenUse?: schema
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|7.resource?: string | null
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|7.response: object
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|7.revocationUrl?: string
@@ -927,6 +937,7 @@ GET /api/organizations/:organization/tool-calls/filters  200 application/json.ap
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|7.tokenUrl: string
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|7.type: "oauth2"
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|7: closed object
+GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.audience?: schema
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.authorizationServerMetadataUrl?: string
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.authorizationUrl?: schema
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.clientGuide?: string
@@ -960,6 +971,7 @@ GET /api/organizations/:organization/tool-calls/filters  200 application/json.ap
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.request?[]|2.value[]|3.base64[]|2: closed object
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.request?[]|2.value[]|3: closed object
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.request?[]|2: closed object
+GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.requestedTokenType?: schema
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.requestedTokenUse?: "on_behalf_of"
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.resource?: string | null
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.response: object
@@ -974,6 +986,7 @@ GET /api/organizations/:organization/tool-calls/filters  200 application/json.ap
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|2: closed object
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|3.type: "host"
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|3: closed object
+GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.subjectTokenType?: schema
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.tokenRequestFormat?: "form" | "json"
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.tokenResponse?.path: string
@@ -981,6 +994,7 @@ GET /api/organizations/:organization/tool-calls/filters  200 application/json.ap
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.tokenUrl?: schema
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8.type: "oauth2"
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|8: closed object
+GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|9.audience?: schema
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|9.authorizationServerMetadataUrl?: schema
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|9.authorizationUrl?: schema
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|9.clientGuide?: string
@@ -1014,6 +1028,7 @@ GET /api/organizations/:organization/tool-calls/filters  200 application/json.ap
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|9.request?[]|2.value[]|3.base64[]|2: closed object
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|9.request?[]|2.value[]|3: closed object
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|9.request?[]|2: closed object
+GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|9.requestedTokenType?: schema
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|9.requestedTokenUse?: "on_behalf_of"
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|9.resource?: string | null
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|9.response: object
@@ -1028,6 +1043,7 @@ GET /api/organizations/:organization/tool-calls/filters  200 application/json.ap
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|2: closed object
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|3.type: "host"
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|3: closed object
+GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|9.subjectTokenType?: schema
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|9.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|9.tokenRequestFormat?: "form" | "json"
 GET /api/organizations/:organization/tool-calls/filters  200 application/json.appRecords[].requirements.accounts.*.definition.auth.*|9.tokenResponse?.path: string

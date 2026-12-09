@@ -325,6 +325,7 @@ record  DeclaredAuthMethod  value{6}.plain: optionalKey<$Array<NonEmptyString>>
 record  DeclaredAuthMethod  value{6}.raw: optionalKey<$Array<NonEmptyString>>
 record  DeclaredAuthMethod  value{6}.request: typeof exposure.request
 record  DeclaredAuthMethod  value{6}.requestedTokenType: optionalKey<String>
+record  DeclaredAuthMethod  value{6}.requestedTokenUse: optionalKey<Never>
 record  DeclaredAuthMethod  value{6}.resource: optionalKey<NullOr<String>>
 record  DeclaredAuthMethod  value{6}.response: $Record<String, Codec<Json, Json, never, never>>
 record  DeclaredAuthMethod  value{6}.revocationUrl: optionalKey<Never>
@@ -347,6 +348,7 @@ record  DeclaredAuthMethod  value{7}.plain: optionalKey<$Array<NonEmptyString>>
 record  DeclaredAuthMethod  value{7}.raw: optionalKey<$Array<NonEmptyString>>
 record  DeclaredAuthMethod  value{7}.request: typeof exposure.request
 record  DeclaredAuthMethod  value{7}.requestedTokenType: optionalKey<String>
+record  DeclaredAuthMethod  value{7}.requestedTokenUse: optionalKey<Never>
 record  DeclaredAuthMethod  value{7}.resource: optionalKey<NullOr<String>>
 record  DeclaredAuthMethod  value{7}.response: $Record<String, Codec<Json, Json, never, never>>
 record  DeclaredAuthMethod  value{7}.revocationUrl: optionalKey<String>
@@ -359,6 +361,7 @@ record  DeclaredAuthMethod  value{7}.tokenRequestFormat: optionalKey<Literals<re
 record  DeclaredAuthMethod  value{7}.tokenResponse: typeof oauthOptions.tokenResponse
 record  DeclaredAuthMethod  value{7}.tokenUrl: String
 record  DeclaredAuthMethod  value{7}.type: Literal<"oauth2">
+record  DeclaredAuthMethod  value{8}.audience: optionalKey<Never>
 record  DeclaredAuthMethod  value{8}.authorizationServerMetadataUrl: optionalKey<String>
 record  DeclaredAuthMethod  value{8}.authorizationUrl: optionalKey<Never>
 record  DeclaredAuthMethod  value{8}.clientGuide: optionalKey<String>
@@ -367,6 +370,7 @@ record  DeclaredAuthMethod  value{8}.grant: Literal<"jwt_bearer">
 record  DeclaredAuthMethod  value{8}.plain: optionalKey<$Array<NonEmptyString>>
 record  DeclaredAuthMethod  value{8}.raw: optionalKey<$Array<NonEmptyString>>
 record  DeclaredAuthMethod  value{8}.request: typeof exposure.request
+record  DeclaredAuthMethod  value{8}.requestedTokenType: optionalKey<Never>
 record  DeclaredAuthMethod  value{8}.requestedTokenUse: optionalKey<Literal<"on_behalf_of">>
 record  DeclaredAuthMethod  value{8}.resource: optionalKey<NullOr<String>>
 record  DeclaredAuthMethod  value{8}.response: $Record<String, Codec<Json, Json, never, never>>
@@ -374,11 +378,13 @@ record  DeclaredAuthMethod  value{8}.revocationUrl: optionalKey<Never>
 record  DeclaredAuthMethod  value{8}.scopeSeparator: optionalKey<String>
 record  DeclaredAuthMethod  value{8}.scopes: optionalKey<$Array<String>>
 record  DeclaredAuthMethod  value{8}.subjectTokenSource: typeof OAuthSubjectTokenSource
+record  DeclaredAuthMethod  value{8}.subjectTokenType: optionalKey<Never>
 record  DeclaredAuthMethod  value{8}.tokenEndpointAuthMethod: Literals<readonly ["client_secret_post", "client_secret_basic", "client_secret_basic_raw"]>
 record  DeclaredAuthMethod  value{8}.tokenRequestFormat: optionalKey<Literals<readonly ["form", "json"]>>
 record  DeclaredAuthMethod  value{8}.tokenResponse: typeof oauthOptions.tokenResponse
 record  DeclaredAuthMethod  value{8}.tokenUrl: optionalKey<Never>
 record  DeclaredAuthMethod  value{8}.type: Literal<"oauth2">
+record  DeclaredAuthMethod  value{9}.audience: optionalKey<Never>
 record  DeclaredAuthMethod  value{9}.authorizationServerMetadataUrl: optionalKey<Never>
 record  DeclaredAuthMethod  value{9}.authorizationUrl: optionalKey<Never>
 record  DeclaredAuthMethod  value{9}.clientGuide: optionalKey<String>
@@ -387,6 +393,7 @@ record  DeclaredAuthMethod  value{9}.grant: Literal<"jwt_bearer">
 record  DeclaredAuthMethod  value{9}.plain: optionalKey<$Array<NonEmptyString>>
 record  DeclaredAuthMethod  value{9}.raw: optionalKey<$Array<NonEmptyString>>
 record  DeclaredAuthMethod  value{9}.request: typeof exposure.request
+record  DeclaredAuthMethod  value{9}.requestedTokenType: optionalKey<Never>
 record  DeclaredAuthMethod  value{9}.requestedTokenUse: optionalKey<Literal<"on_behalf_of">>
 record  DeclaredAuthMethod  value{9}.resource: optionalKey<NullOr<String>>
 record  DeclaredAuthMethod  value{9}.response: $Record<String, Codec<Json, Json, never, never>>
@@ -394,6 +401,7 @@ record  DeclaredAuthMethod  value{9}.revocationUrl: optionalKey<String>
 record  DeclaredAuthMethod  value{9}.scopeSeparator: optionalKey<String>
 record  DeclaredAuthMethod  value{9}.scopes: $Array<String>
 record  DeclaredAuthMethod  value{9}.subjectTokenSource: typeof OAuthSubjectTokenSource
+record  DeclaredAuthMethod  value{9}.subjectTokenType: optionalKey<Never>
 record  DeclaredAuthMethod  value{9}.tokenEndpointAuthMethod: Literals<readonly ["client_secret_post", "client_secret_basic", "client_secret_basic_raw"]>
 record  DeclaredAuthMethod  value{9}.tokenRequestFormat: optionalKey<Literals<readonly ["form", "json"]>>
 record  DeclaredAuthMethod  value{9}.tokenResponse: typeof oauthOptions.tokenResponse
@@ -606,6 +614,7 @@ record  OAuthGrant  value{3}.scopeSeparator: optional<NonEmptyString>
 record  OAuthGrant  value{3}.scopes: $Array<String>
 record  OAuthGrant  value{3}.server: typeof OAuthTokenServer
 record  OAuthGrant  value{3}.subjectAccount: optional<brand<String, "acc">>
+record  OAuthGrant  value{3}.subjectActor: optional<NonEmptyString>
 record  OAuthGrant  value{3}.subjectToken: optional<NonEmptyString>
 record  OAuthGrant  value{3}.subjectTokenSource: typeof OAuthSubjectTokenSource
 record  OAuthGrant  value{3}.subjectTokenType: optional<String>
@@ -625,6 +634,7 @@ record  OAuthGrant  value{4}.scopeSeparator: optional<NonEmptyString>
 record  OAuthGrant  value{4}.scopes: $Array<String>
 record  OAuthGrant  value{4}.server: typeof OAuthTokenServer
 record  OAuthGrant  value{4}.subjectAccount: optional<brand<String, "acc">>
+record  OAuthGrant  value{4}.subjectActor: optional<NonEmptyString>
 record  OAuthGrant  value{4}.subjectToken: optional<NonEmptyString>
 record  OAuthGrant  value{4}.subjectTokenSource: typeof OAuthSubjectTokenSource
 record  OAuthGrant  value{4}.tokenRequestFormat: optional<Literals<readonly ["form", "json"]>>

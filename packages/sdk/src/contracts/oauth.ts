@@ -616,10 +616,11 @@ export interface OAuthOptions {
   /** The operator's own OAuth clients, offered after supplied and saved clients. */
   readonly firstPartyClients?: readonly FirstPartyOAuthClient[];
   /**
-   * Optional host-owned seam supplying the caller's subject token for On-Behalf-Of
+   * Optional host-owned seam supplying the account subject's token for On-Behalf-Of
    * (`token_exchange` / `jwt_bearer`) grants whose `subjectTokenSource` is `{ type: "host" }`.
-   * Return `undefined` when no subject token is available for the caller. Never exposed to app
-   * code or logs.
+   * `actor` is the subject recorded when the account was connected or reconnected (for per-caller
+   * OBO identities, bind the requirement under `ctx.user.accounts`). Return `undefined` when no
+   * subject token is available. Never exposed to app code or logs.
    */
   readonly resolveSubjectToken?: (input: {
     readonly owner: OwnerId;
@@ -1776,6 +1777,8 @@ export const OAuthGrant = Schema.Union([
     subjectAccount: Schema.optional(AccountId),
     /** Encrypted user token when `subjectTokenSource.type === "self"`. Never projected to `fields`. */
     subjectToken: Schema.optional(Schema.NonEmptyString),
+    /** Connecting subject bound to the account when `subjectTokenSource.type === "host"`. */
+    subjectActor: Schema.optional(Schema.NonEmptyString),
     subjectTokenType: Schema.optional(OAuthTokenTypeUri),
     requestedTokenType: Schema.optional(OAuthTokenTypeUri),
     audience: Schema.optional(Schema.NonEmptyString),
@@ -1796,6 +1799,8 @@ export const OAuthGrant = Schema.Union([
     subjectAccount: Schema.optional(AccountId),
     /** Encrypted user token when `subjectTokenSource.type === "self"`. Never projected to `fields`. */
     subjectToken: Schema.optional(Schema.NonEmptyString),
+    /** Connecting subject bound to the account when `subjectTokenSource.type === "host"`. */
+    subjectActor: Schema.optional(Schema.NonEmptyString),
     requestedTokenUse: Schema.optional(Schema.Literal("on_behalf_of")),
     /** Stored encrypted when the authorization server returns a refresh token on exchange. */
     refreshToken: Schema.optional(Schema.NonEmptyString),

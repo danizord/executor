@@ -255,6 +255,7 @@ GET /v1/account-connections/:connection  200 application/json.provider.definitio
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|6.request?[]|2.value[]|3: closed object
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|6.request?[]|2: closed object
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|6.requestedTokenType?: string
+GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|6.requestedTokenUse?: schema
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|6.resource?: string | null
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|6.response: object
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|6.revocationUrl?: schema
@@ -311,6 +312,7 @@ GET /v1/account-connections/:connection  200 application/json.provider.definitio
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|7.request?[]|2.value[]|3: closed object
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|7.request?[]|2: closed object
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|7.requestedTokenType?: string
+GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|7.requestedTokenUse?: schema
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|7.resource?: string | null
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|7.response: object
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|7.revocationUrl?: string
@@ -332,6 +334,7 @@ GET /v1/account-connections/:connection  200 application/json.provider.definitio
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|7.tokenUrl: string
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|7.type: "oauth2"
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|7: closed object
+GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.audience?: schema
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.authorizationServerMetadataUrl?: string
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.authorizationUrl?: schema
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.clientGuide?: string
@@ -365,6 +368,7 @@ GET /v1/account-connections/:connection  200 application/json.provider.definitio
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.request?[]|2.value[]|3.base64[]|2: closed object
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.request?[]|2.value[]|3: closed object
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.request?[]|2: closed object
+GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.requestedTokenType?: schema
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.requestedTokenUse?: "on_behalf_of"
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.resource?: string | null
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.response: object
@@ -379,6 +383,7 @@ GET /v1/account-connections/:connection  200 application/json.provider.definitio
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.subjectTokenSource|2: closed object
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.subjectTokenSource|3.type: "host"
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.subjectTokenSource|3: closed object
+GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.subjectTokenType?: schema
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.tokenRequestFormat?: "form" | "json"
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.tokenResponse?.path: string
@@ -386,6 +391,7 @@ GET /v1/account-connections/:connection  200 application/json.provider.definitio
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.tokenUrl?: schema
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8.type: "oauth2"
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|8: closed object
+GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.audience?: schema
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.authorizationServerMetadataUrl?: schema
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.authorizationUrl?: schema
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.clientGuide?: string
@@ -419,6 +425,7 @@ GET /v1/account-connections/:connection  200 application/json.provider.definitio
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.request?[]|2.value[]|3.base64[]|2: closed object
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.request?[]|2.value[]|3: closed object
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.request?[]|2: closed object
+GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.requestedTokenType?: schema
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.requestedTokenUse?: "on_behalf_of"
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.resource?: string | null
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.response: object
@@ -433,6 +440,7 @@ GET /v1/account-connections/:connection  200 application/json.provider.definitio
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.subjectTokenSource|2: closed object
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.subjectTokenSource|3.type: "host"
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.subjectTokenSource|3: closed object
+GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.subjectTokenType?: schema
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.tokenRequestFormat?: "form" | "json"
 GET /v1/account-connections/:connection  200 application/json.provider.definition.auth.*|9.tokenResponse?.path: string
@@ -747,6 +755,7 @@ POST /v1/account-connections  200 application/json.provider.definition.auth.*|6.
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|6.request?[]|2.value[]|3: closed object
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|6.request?[]|2: closed object
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|6.requestedTokenType?: string
+POST /v1/account-connections  200 application/json.provider.definition.auth.*|6.requestedTokenUse?: schema
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|6.resource?: string | null
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|6.response: object
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|6.revocationUrl?: schema
@@ -803,6 +812,7 @@ POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.request?[]|2.value[]|3: closed object
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.request?[]|2: closed object
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.requestedTokenType?: string
+POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.requestedTokenUse?: schema
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.resource?: string | null
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.response: object
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.revocationUrl?: string
@@ -824,6 +834,7 @@ POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.tokenUrl: string
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|7.type: "oauth2"
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|7: closed object
+POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.audience?: schema
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.authorizationServerMetadataUrl?: string
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.authorizationUrl?: schema
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.clientGuide?: string
@@ -857,6 +868,7 @@ POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.request?[]|2.value[]|3.base64[]|2: closed object
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.request?[]|2.value[]|3: closed object
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.request?[]|2: closed object
+POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.requestedTokenType?: schema
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.requestedTokenUse?: "on_behalf_of"
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.resource?: string | null
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.response: object
@@ -871,6 +883,7 @@ POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.subjectTokenSource|2: closed object
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.subjectTokenSource|3.type: "host"
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.subjectTokenSource|3: closed object
+POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.subjectTokenType?: schema
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.tokenRequestFormat?: "form" | "json"
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.tokenResponse?.path: string
@@ -878,6 +891,7 @@ POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.tokenUrl?: schema
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8.type: "oauth2"
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|8: closed object
+POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.audience?: schema
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.authorizationServerMetadataUrl?: schema
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.authorizationUrl?: schema
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.clientGuide?: string
@@ -911,6 +925,7 @@ POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.request?[]|2.value[]|3.base64[]|2: closed object
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.request?[]|2.value[]|3: closed object
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.request?[]|2: closed object
+POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.requestedTokenType?: schema
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.requestedTokenUse?: "on_behalf_of"
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.resource?: string | null
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.response: object
@@ -925,6 +940,7 @@ POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.subjectTokenSource|2: closed object
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.subjectTokenSource|3.type: "host"
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.subjectTokenSource|3: closed object
+POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.subjectTokenType?: schema
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.tokenRequestFormat?: "form" | "json"
 POST /v1/account-connections  200 application/json.provider.definition.auth.*|9.tokenResponse?.path: string
@@ -1245,6 +1261,7 @@ POST /v1/account-connections/:connection/cancel  200 application/json.provider.d
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|6.request?[]|2.value[]|3: closed object
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|6.request?[]|2: closed object
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|6.requestedTokenType?: string
+POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|6.requestedTokenUse?: schema
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|6.resource?: string | null
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|6.response: object
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|6.revocationUrl?: schema
@@ -1301,6 +1318,7 @@ POST /v1/account-connections/:connection/cancel  200 application/json.provider.d
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|7.request?[]|2.value[]|3: closed object
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|7.request?[]|2: closed object
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|7.requestedTokenType?: string
+POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|7.requestedTokenUse?: schema
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|7.resource?: string | null
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|7.response: object
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|7.revocationUrl?: string
@@ -1322,6 +1340,7 @@ POST /v1/account-connections/:connection/cancel  200 application/json.provider.d
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|7.tokenUrl: string
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|7.type: "oauth2"
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|7: closed object
+POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.audience?: schema
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.authorizationServerMetadataUrl?: string
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.authorizationUrl?: schema
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.clientGuide?: string
@@ -1355,6 +1374,7 @@ POST /v1/account-connections/:connection/cancel  200 application/json.provider.d
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.request?[]|2.value[]|3.base64[]|2: closed object
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.request?[]|2.value[]|3: closed object
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.request?[]|2: closed object
+POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.requestedTokenType?: schema
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.requestedTokenUse?: "on_behalf_of"
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.resource?: string | null
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.response: object
@@ -1369,6 +1389,7 @@ POST /v1/account-connections/:connection/cancel  200 application/json.provider.d
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.subjectTokenSource|2: closed object
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.subjectTokenSource|3.type: "host"
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.subjectTokenSource|3: closed object
+POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.subjectTokenType?: schema
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.tokenRequestFormat?: "form" | "json"
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.tokenResponse?.path: string
@@ -1376,6 +1397,7 @@ POST /v1/account-connections/:connection/cancel  200 application/json.provider.d
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.tokenUrl?: schema
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8.type: "oauth2"
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|8: closed object
+POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.audience?: schema
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.authorizationServerMetadataUrl?: schema
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.authorizationUrl?: schema
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.clientGuide?: string
@@ -1409,6 +1431,7 @@ POST /v1/account-connections/:connection/cancel  200 application/json.provider.d
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.request?[]|2.value[]|3.base64[]|2: closed object
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.request?[]|2.value[]|3: closed object
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.request?[]|2: closed object
+POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.requestedTokenType?: schema
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.requestedTokenUse?: "on_behalf_of"
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.resource?: string | null
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.response: object
@@ -1423,6 +1446,7 @@ POST /v1/account-connections/:connection/cancel  200 application/json.provider.d
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.subjectTokenSource|2: closed object
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.subjectTokenSource|3.type: "host"
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.subjectTokenSource|3: closed object
+POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.subjectTokenType?: schema
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.tokenRequestFormat?: "form" | "json"
 POST /v1/account-connections/:connection/cancel  200 application/json.provider.definition.auth.*|9.tokenResponse?.path: string
@@ -1757,6 +1781,7 @@ POST /v1/account-connections/oauth/find  200 application/json.provider.definitio
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|6.request?[]|2.value[]|3: closed object
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|6.request?[]|2: closed object
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|6.requestedTokenType?: string
+POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|6.requestedTokenUse?: schema
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|6.resource?: string | null
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|6.response: object
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|6.revocationUrl?: schema
@@ -1813,6 +1838,7 @@ POST /v1/account-connections/oauth/find  200 application/json.provider.definitio
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|7.request?[]|2.value[]|3: closed object
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|7.request?[]|2: closed object
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|7.requestedTokenType?: string
+POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|7.requestedTokenUse?: schema
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|7.resource?: string | null
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|7.response: object
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|7.revocationUrl?: string
@@ -1834,6 +1860,7 @@ POST /v1/account-connections/oauth/find  200 application/json.provider.definitio
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|7.tokenUrl: string
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|7.type: "oauth2"
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|7: closed object
+POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.audience?: schema
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.authorizationServerMetadataUrl?: string
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.authorizationUrl?: schema
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.clientGuide?: string
@@ -1867,6 +1894,7 @@ POST /v1/account-connections/oauth/find  200 application/json.provider.definitio
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.request?[]|2.value[]|3.base64[]|2: closed object
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.request?[]|2.value[]|3: closed object
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.request?[]|2: closed object
+POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.requestedTokenType?: schema
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.requestedTokenUse?: "on_behalf_of"
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.resource?: string | null
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.response: object
@@ -1881,6 +1909,7 @@ POST /v1/account-connections/oauth/find  200 application/json.provider.definitio
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.subjectTokenSource|2: closed object
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.subjectTokenSource|3.type: "host"
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.subjectTokenSource|3: closed object
+POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.subjectTokenType?: schema
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.tokenRequestFormat?: "form" | "json"
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.tokenResponse?.path: string
@@ -1888,6 +1917,7 @@ POST /v1/account-connections/oauth/find  200 application/json.provider.definitio
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.tokenUrl?: schema
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8.type: "oauth2"
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|8: closed object
+POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.audience?: schema
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.authorizationServerMetadataUrl?: schema
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.authorizationUrl?: schema
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.clientGuide?: string
@@ -1921,6 +1951,7 @@ POST /v1/account-connections/oauth/find  200 application/json.provider.definitio
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.request?[]|2.value[]|3.base64[]|2: closed object
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.request?[]|2.value[]|3: closed object
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.request?[]|2: closed object
+POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.requestedTokenType?: schema
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.requestedTokenUse?: "on_behalf_of"
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.resource?: string | null
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.response: object
@@ -1935,6 +1966,7 @@ POST /v1/account-connections/oauth/find  200 application/json.provider.definitio
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.subjectTokenSource|2: closed object
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.subjectTokenSource|3.type: "host"
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.subjectTokenSource|3: closed object
+POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.subjectTokenType?: schema
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.tokenRequestFormat?: "form" | "json"
 POST /v1/account-connections/oauth/find  200 application/json.provider.definition.auth.*|9.tokenResponse?.path: string

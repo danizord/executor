@@ -5244,6 +5244,7 @@
 @executor-js/sdk  OAuthGrant  value{3}.scopes: $Array<String>
 @executor-js/sdk  OAuthGrant  value{3}.server: typeof OAuthTokenServer
 @executor-js/sdk  OAuthGrant  value{3}.subjectAccount: optional<brand<String, "acc">>
+@executor-js/sdk  OAuthGrant  value{3}.subjectActor: optional<NonEmptyString>
 @executor-js/sdk  OAuthGrant  value{3}.subjectToken: optional<NonEmptyString>
 @executor-js/sdk  OAuthGrant  value{3}.subjectTokenSource: typeof OAuthSubjectTokenSource
 @executor-js/sdk  OAuthGrant  value{3}.subjectTokenType: optional<String>
@@ -5263,6 +5264,7 @@
 @executor-js/sdk  OAuthGrant  value{4}.scopes: $Array<String>
 @executor-js/sdk  OAuthGrant  value{4}.server: typeof OAuthTokenServer
 @executor-js/sdk  OAuthGrant  value{4}.subjectAccount: optional<brand<String, "acc">>
+@executor-js/sdk  OAuthGrant  value{4}.subjectActor: optional<NonEmptyString>
 @executor-js/sdk  OAuthGrant  value{4}.subjectToken: optional<NonEmptyString>
 @executor-js/sdk  OAuthGrant  value{4}.subjectTokenSource: typeof OAuthSubjectTokenSource
 @executor-js/sdk  OAuthGrant  value{4}.tokenRequestFormat: optional<Literals<readonly ["form", "json"]>>
@@ -5745,6 +5747,7 @@
 @executor-js/sdk  ProviderAuthMethod  value{6}.raw: optionalKey<$Array<NonEmptyString>>
 @executor-js/sdk  ProviderAuthMethod  value{6}.request: typeof exposure.request
 @executor-js/sdk  ProviderAuthMethod  value{6}.requestedTokenType: optionalKey<String>
+@executor-js/sdk  ProviderAuthMethod  value{6}.requestedTokenUse: optionalKey<Never>
 @executor-js/sdk  ProviderAuthMethod  value{6}.resource: optionalKey<NullOr<String>>
 @executor-js/sdk  ProviderAuthMethod  value{6}.response: $Record<String, Codec<Json, Json, never, never>>
 @executor-js/sdk  ProviderAuthMethod  value{6}.revocationUrl: optionalKey<Never>
@@ -5767,6 +5770,7 @@
 @executor-js/sdk  ProviderAuthMethod  value{7}.raw: optionalKey<$Array<NonEmptyString>>
 @executor-js/sdk  ProviderAuthMethod  value{7}.request: typeof exposure.request
 @executor-js/sdk  ProviderAuthMethod  value{7}.requestedTokenType: optionalKey<String>
+@executor-js/sdk  ProviderAuthMethod  value{7}.requestedTokenUse: optionalKey<Never>
 @executor-js/sdk  ProviderAuthMethod  value{7}.resource: optionalKey<NullOr<String>>
 @executor-js/sdk  ProviderAuthMethod  value{7}.response: $Record<String, Codec<Json, Json, never, never>>
 @executor-js/sdk  ProviderAuthMethod  value{7}.revocationUrl: optionalKey<String>
@@ -5779,6 +5783,7 @@
 @executor-js/sdk  ProviderAuthMethod  value{7}.tokenResponse: typeof oauthOptions.tokenResponse
 @executor-js/sdk  ProviderAuthMethod  value{7}.tokenUrl: String
 @executor-js/sdk  ProviderAuthMethod  value{7}.type: Literal<"oauth2">
+@executor-js/sdk  ProviderAuthMethod  value{8}.audience: optionalKey<Never>
 @executor-js/sdk  ProviderAuthMethod  value{8}.authorizationServerMetadataUrl: optionalKey<String>
 @executor-js/sdk  ProviderAuthMethod  value{8}.authorizationUrl: optionalKey<Never>
 @executor-js/sdk  ProviderAuthMethod  value{8}.clientGuide: optionalKey<String>
@@ -5787,6 +5792,7 @@
 @executor-js/sdk  ProviderAuthMethod  value{8}.plain: optionalKey<$Array<NonEmptyString>>
 @executor-js/sdk  ProviderAuthMethod  value{8}.raw: optionalKey<$Array<NonEmptyString>>
 @executor-js/sdk  ProviderAuthMethod  value{8}.request: typeof exposure.request
+@executor-js/sdk  ProviderAuthMethod  value{8}.requestedTokenType: optionalKey<Never>
 @executor-js/sdk  ProviderAuthMethod  value{8}.requestedTokenUse: optionalKey<Literal<"on_behalf_of">>
 @executor-js/sdk  ProviderAuthMethod  value{8}.resource: optionalKey<NullOr<String>>
 @executor-js/sdk  ProviderAuthMethod  value{8}.response: $Record<String, Codec<Json, Json, never, never>>
@@ -5794,11 +5800,13 @@
 @executor-js/sdk  ProviderAuthMethod  value{8}.scopeSeparator: optionalKey<String>
 @executor-js/sdk  ProviderAuthMethod  value{8}.scopes: optionalKey<$Array<String>>
 @executor-js/sdk  ProviderAuthMethod  value{8}.subjectTokenSource: typeof OAuthSubjectTokenSource
+@executor-js/sdk  ProviderAuthMethod  value{8}.subjectTokenType: optionalKey<Never>
 @executor-js/sdk  ProviderAuthMethod  value{8}.tokenEndpointAuthMethod: Literals<readonly ["client_secret_post", "client_secret_basic", "client_secret_basic_raw"]>
 @executor-js/sdk  ProviderAuthMethod  value{8}.tokenRequestFormat: optionalKey<Literals<readonly ["form", "json"]>>
 @executor-js/sdk  ProviderAuthMethod  value{8}.tokenResponse: typeof oauthOptions.tokenResponse
 @executor-js/sdk  ProviderAuthMethod  value{8}.tokenUrl: optionalKey<Never>
 @executor-js/sdk  ProviderAuthMethod  value{8}.type: Literal<"oauth2">
+@executor-js/sdk  ProviderAuthMethod  value{9}.audience: optionalKey<Never>
 @executor-js/sdk  ProviderAuthMethod  value{9}.authorizationServerMetadataUrl: optionalKey<Never>
 @executor-js/sdk  ProviderAuthMethod  value{9}.authorizationUrl: optionalKey<Never>
 @executor-js/sdk  ProviderAuthMethod  value{9}.clientGuide: optionalKey<String>
@@ -5807,6 +5815,7 @@
 @executor-js/sdk  ProviderAuthMethod  value{9}.plain: optionalKey<$Array<NonEmptyString>>
 @executor-js/sdk  ProviderAuthMethod  value{9}.raw: optionalKey<$Array<NonEmptyString>>
 @executor-js/sdk  ProviderAuthMethod  value{9}.request: typeof exposure.request
+@executor-js/sdk  ProviderAuthMethod  value{9}.requestedTokenType: optionalKey<Never>
 @executor-js/sdk  ProviderAuthMethod  value{9}.requestedTokenUse: optionalKey<Literal<"on_behalf_of">>
 @executor-js/sdk  ProviderAuthMethod  value{9}.resource: optionalKey<NullOr<String>>
 @executor-js/sdk  ProviderAuthMethod  value{9}.response: $Record<String, Codec<Json, Json, never, never>>
@@ -5814,6 +5823,7 @@
 @executor-js/sdk  ProviderAuthMethod  value{9}.scopeSeparator: optionalKey<String>
 @executor-js/sdk  ProviderAuthMethod  value{9}.scopes: $Array<String>
 @executor-js/sdk  ProviderAuthMethod  value{9}.subjectTokenSource: typeof OAuthSubjectTokenSource
+@executor-js/sdk  ProviderAuthMethod  value{9}.subjectTokenType: optionalKey<Never>
 @executor-js/sdk  ProviderAuthMethod  value{9}.tokenEndpointAuthMethod: Literals<readonly ["client_secret_post", "client_secret_basic", "client_secret_basic_raw"]>
 @executor-js/sdk  ProviderAuthMethod  value{9}.tokenRequestFormat: optionalKey<Literals<readonly ["form", "json"]>>
 @executor-js/sdk  ProviderAuthMethod  value{9}.tokenResponse: typeof oauthOptions.tokenResponse
@@ -6210,6 +6220,7 @@
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|1{1}.raw?: ReadonlyArray<string> | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|1{1}.request?: ReadonlyArray<(recursive) | (recursive)> | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|1{1}.requestedTokenType?: string | undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|1{1}.requestedTokenUse?: undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|1{1}.resource?: null | string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|1{1}.response: object
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|1{1}.response[string]: Json
@@ -6234,6 +6245,7 @@
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|2{1}.raw?: ReadonlyArray<string> | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|2{1}.request?: ReadonlyArray<(recursive) | (recursive)> | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|2{1}.requestedTokenType?: string | undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|2{1}.requestedTokenUse?: undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|2{1}.resource?: null | string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|2{1}.response: object
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|2{1}.response[string]: Json
@@ -6248,57 +6260,63 @@
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|2{1}.tokenUrl: string
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|2{1}.type: "oauth2"
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3: {1}
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.authorizationParams?: undefined | {1}
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.authorizationParams?{1}[string]: string
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.audience?: undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.authorizationServerMetadataUrl?: string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.authorizationUrl?: undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.clientGuide?: string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.discover: string
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.grant?: "authorization_code" | undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.grant: "jwt_bearer"
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.plain?: ReadonlyArray<string> | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.raw?: ReadonlyArray<string> | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.request?: ReadonlyArray<(recursive) | (recursive)> | undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.requestedTokenType?: undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.requestedTokenUse?: "on_behalf_of" | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.resource?: null | string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.response: object
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.response[string]: Json
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.revocationUrl?: undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.scopeSeparator?: string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.scopes?: ReadonlyArray<string> | undefined
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.tokenEndpointAuthMethod?: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post" | "none" | undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.subjectTokenSource: (recursive) | (recursive) | (recursive)
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.subjectTokenType?: undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.tokenEndpointAuthMethod: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post"
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.tokenRequestFormat?: "form" | "json" | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.tokenResponse?: (recursive) | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.tokenUrl?: undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|3{1}.type: "oauth2"
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4: {1}
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.authorizationParams?: undefined | {1}
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.authorizationParams?{1}[string]: string
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.audience?: undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.authorizationServerMetadataUrl?: undefined
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.authorizationUrl: string
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.authorizationUrl?: undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.clientGuide?: string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.discover?: undefined
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.grant?: "authorization_code" | undefined
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.issuer?: string | undefined
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.pkce?: false | undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.grant: "jwt_bearer"
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.plain?: ReadonlyArray<string> | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.raw?: ReadonlyArray<string> | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.request?: ReadonlyArray<(recursive) | (recursive)> | undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.requestedTokenType?: undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.requestedTokenUse?: "on_behalf_of" | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.resource?: null | string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.response: object
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.response[string]: Json
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.revocationUrl?: string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.scopeSeparator?: string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.scopes: ReadonlyArray<string>
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.tokenEndpointAuthMethod?: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post" | "none" | undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.subjectTokenSource: (recursive) | (recursive) | (recursive)
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.subjectTokenType?: undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.tokenEndpointAuthMethod: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post"
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.tokenRequestFormat?: "form" | "json" | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.tokenResponse?: (recursive) | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.tokenUrl: string
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|4{1}.type: "oauth2"
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5: {1}
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.authorizationParams?: undefined | {1}
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.authorizationParams?{1}[string]: string
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.authorizationServerMetadataUrl?: string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.authorizationUrl?: undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.clientGuide?: string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.discover: string
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.grant: "client_credentials"
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.grant?: "authorization_code" | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.plain?: ReadonlyArray<string> | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.raw?: ReadonlyArray<string> | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.request?: ReadonlyArray<(recursive) | (recursive)> | undefined
@@ -6308,37 +6326,40 @@
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.revocationUrl?: undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.scopeSeparator?: string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.scopes?: ReadonlyArray<string> | undefined
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.tokenEndpointAuthMethod: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post"
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.tokenEndpointAuthMethod?: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post" | "none" | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.tokenRequestFormat?: "form" | "json" | undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.tokenResponse?: (recursive) | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.tokenUrl?: undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|5{1}.type: "oauth2"
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6: {1}
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.authorizationServerMetadataUrl?: string | undefined
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.authorizationUrl?: undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.authorizationParams?: undefined | {1}
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.authorizationParams?{1}[string]: string
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.authorizationServerMetadataUrl?: undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.authorizationUrl: string
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.clientGuide?: string | undefined
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.discover: string
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.grant: "jwt_bearer"
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.discover?: undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.grant?: "authorization_code" | undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.issuer?: string | undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.pkce?: false | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.plain?: ReadonlyArray<string> | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.raw?: ReadonlyArray<string> | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.request?: ReadonlyArray<(recursive) | (recursive)> | undefined
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.requestedTokenUse?: "on_behalf_of" | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.resource?: null | string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.response: object
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.response[string]: Json
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.revocationUrl?: undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.revocationUrl?: string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.scopeSeparator?: string | undefined
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.scopes?: ReadonlyArray<string> | undefined
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.subjectTokenSource: (recursive) | (recursive) | (recursive)
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.tokenEndpointAuthMethod: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post"
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.scopes: ReadonlyArray<string>
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.tokenEndpointAuthMethod?: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post" | "none" | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.tokenRequestFormat?: "form" | "json" | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.tokenResponse?: (recursive) | undefined
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.tokenUrl?: undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.tokenUrl: string
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|6{1}.type: "oauth2"
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7: {1}
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.authorizationServerMetadataUrl?: undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.authorizationServerMetadataUrl?: string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.authorizationUrl?: undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.clientGuide?: string | undefined
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.discover?: undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.discover: string
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.grant: "client_credentials"
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.plain?: ReadonlyArray<string> | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.raw?: ReadonlyArray<string> | undefined
@@ -6346,33 +6367,30 @@
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.resource?: null | string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.response: object
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.response[string]: Json
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.revocationUrl?: string | undefined
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.revocationUrl?: undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.scopeSeparator?: string | undefined
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.scopes: ReadonlyArray<string>
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.scopes?: ReadonlyArray<string> | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.tokenEndpointAuthMethod: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post"
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.tokenRequestFormat?: "form" | "json" | undefined
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.tokenUrl: string
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.tokenUrl?: undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|7{1}.type: "oauth2"
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8: {1}
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.authorizationServerMetadataUrl?: undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.authorizationUrl?: undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.clientGuide?: string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.discover?: undefined
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.grant: "jwt_bearer"
+@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.grant: "client_credentials"
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.plain?: ReadonlyArray<string> | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.raw?: ReadonlyArray<string> | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.request?: ReadonlyArray<(recursive) | (recursive)> | undefined
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.requestedTokenUse?: "on_behalf_of" | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.resource?: null | string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.response: object
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.response[string]: Json
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.revocationUrl?: string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.scopeSeparator?: string | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.scopes: ReadonlyArray<string>
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.subjectTokenSource: (recursive) | (recursive) | (recursive)
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.tokenEndpointAuthMethod: "client_secret_basic" | "client_secret_basic_raw" | "client_secret_post"
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.tokenRequestFormat?: "form" | "json" | undefined
-@executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.tokenResponse?: (recursive) | undefined
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.tokenUrl: string
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|8{1}.type: "oauth2"
 @executor-js/sdk  ResolvedAppRuntime.call{1}.accounts.app[string]{1}|1{1}.provider.auth[string]{1}|9: {1}

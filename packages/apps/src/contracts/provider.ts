@@ -199,6 +199,7 @@ const tokenExchangeOptions = {
   requestedTokenType: Schema.optionalKey(OAuthTokenTypeUri),
   /** RFC 8693 §2.1 logical target service audience (optional). */
   audience: Schema.optionalKey(Schema.NonEmptyString),
+  requestedTokenUse: Schema.optionalKey(Schema.Never),
 };
 
 const jwtBearerOptions = {
@@ -206,6 +207,9 @@ const jwtBearerOptions = {
   grant: Schema.Literal("jwt_bearer"),
   /** Microsoft Entra ID On-Behalf-Of requires `requested_token_use=on_behalf_of`. */
   requestedTokenUse: Schema.optionalKey(Schema.Literal("on_behalf_of")),
+  subjectTokenType: Schema.optionalKey(Schema.Never),
+  requestedTokenType: Schema.optionalKey(Schema.Never),
+  audience: Schema.optionalKey(Schema.Never),
 };
 
 /**

@@ -314,6 +314,7 @@ GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|6.request?[]|2.value[]|3: closed object
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|6.request?[]|2: closed object
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|6.requestedTokenType?: string
+GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|6.requestedTokenUse?: schema
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|6.resource?: string | null
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|6.response: object
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|6.revocationUrl?: schema
@@ -370,6 +371,7 @@ GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|7.request?[]|2.value[]|3: closed object
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|7.request?[]|2: closed object
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|7.requestedTokenType?: string
+GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|7.requestedTokenUse?: schema
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|7.resource?: string | null
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|7.response: object
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|7.revocationUrl?: string
@@ -391,6 +393,7 @@ GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|7.tokenUrl: string
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|7.type: "oauth2"
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|7: closed object
+GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.audience?: schema
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.authorizationServerMetadataUrl?: string
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.authorizationUrl?: schema
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.clientGuide?: string
@@ -424,6 +427,7 @@ GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.request?[]|2.value[]|3.base64[]|2: closed object
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.request?[]|2.value[]|3: closed object
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.request?[]|2: closed object
+GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.requestedTokenType?: schema
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.requestedTokenUse?: "on_behalf_of"
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.resource?: string | null
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.response: object
@@ -438,6 +442,7 @@ GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|2: closed object
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|3.type: "host"
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.subjectTokenSource|3: closed object
+GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.subjectTokenType?: schema
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.tokenRequestFormat?: "form" | "json"
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.tokenResponse?.path: string
@@ -445,6 +450,7 @@ GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.tokenUrl?: schema
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8.type: "oauth2"
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|8: closed object
+GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|9.audience?: schema
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|9.authorizationServerMetadataUrl?: schema
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|9.authorizationUrl?: schema
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|9.clientGuide?: string
@@ -478,6 +484,7 @@ GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|9.request?[]|2.value[]|3.base64[]|2: closed object
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|9.request?[]|2.value[]|3: closed object
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|9.request?[]|2: closed object
+GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|9.requestedTokenType?: schema
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|9.requestedTokenUse?: "on_behalf_of"
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|9.resource?: string | null
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|9.response: object
@@ -492,6 +499,7 @@ GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|2: closed object
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|3.type: "host"
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|9.subjectTokenSource|3: closed object
+GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|9.subjectTokenType?: schema
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|9.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|9.tokenRequestFormat?: "form" | "json"
 GET /api/apps  200 application/json[].requirements.accounts.*.definition.auth.*|9.tokenResponse?.path: string
@@ -1042,6 +1050,7 @@ POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|6
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|6.request?[]|2.value[]|3: closed object
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|6.request?[]|2: closed object
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|6.requestedTokenType?: string
+POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|6.requestedTokenUse?: schema
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|6.resource?: string | null
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|6.response: object
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|6.revocationUrl?: schema
@@ -1098,6 +1107,7 @@ POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|7
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|7.request?[]|2.value[]|3: closed object
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|7.request?[]|2: closed object
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|7.requestedTokenType?: string
+POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|7.requestedTokenUse?: schema
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|7.resource?: string | null
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|7.response: object
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|7.revocationUrl?: string
@@ -1119,6 +1129,7 @@ POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|7
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|7.tokenUrl: string
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|7.type: "oauth2"
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|7: closed object
+POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.audience?: schema
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.authorizationServerMetadataUrl?: string
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.authorizationUrl?: schema
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.clientGuide?: string
@@ -1152,6 +1163,7 @@ POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.request?[]|2.value[]|3.base64[]|2: closed object
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.request?[]|2.value[]|3: closed object
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.request?[]|2: closed object
+POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.requestedTokenType?: schema
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.requestedTokenUse?: "on_behalf_of"
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.resource?: string | null
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.response: object
@@ -1166,6 +1178,7 @@ POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|2: closed object
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|3.type: "host"
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|3: closed object
+POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenType?: schema
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.tokenRequestFormat?: "form" | "json"
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.tokenResponse?.path: string
@@ -1173,6 +1186,7 @@ POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.tokenUrl?: schema
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8.type: "oauth2"
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|8: closed object
+POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9.audience?: schema
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9.authorizationServerMetadataUrl?: schema
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9.authorizationUrl?: schema
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9.clientGuide?: string
@@ -1206,6 +1220,7 @@ POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9.request?[]|2.value[]|3.base64[]|2: closed object
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9.request?[]|2.value[]|3: closed object
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9.request?[]|2: closed object
+POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9.requestedTokenType?: schema
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9.requestedTokenUse?: "on_behalf_of"
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9.resource?: string | null
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9.response: object
@@ -1220,6 +1235,7 @@ POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|2: closed object
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|3.type: "host"
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|3: closed object
+POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenType?: schema
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9.tokenRequestFormat?: "form" | "json"
 POST /api/apps  200 application/json.requirements.accounts.*.definition.auth.*|9.tokenResponse?.path: string
@@ -1657,6 +1673,7 @@ POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.def
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|6.request?[]|2.value[]|3: closed object
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|6.request?[]|2: closed object
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|6.requestedTokenType?: string
+POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|6.requestedTokenUse?: schema
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|6.resource?: string | null
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|6.response: object
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|6.revocationUrl?: schema
@@ -1713,6 +1730,7 @@ POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.def
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|7.request?[]|2.value[]|3: closed object
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|7.request?[]|2: closed object
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|7.requestedTokenType?: string
+POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|7.requestedTokenUse?: schema
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|7.resource?: string | null
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|7.response: object
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|7.revocationUrl?: string
@@ -1734,6 +1752,7 @@ POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.def
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|7.tokenUrl: string
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|7.type: "oauth2"
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|7: closed object
+POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.audience?: schema
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.authorizationServerMetadataUrl?: string
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.authorizationUrl?: schema
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.clientGuide?: string
@@ -1767,6 +1786,7 @@ POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.def
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.request?[]|2.value[]|3.base64[]|2: closed object
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.request?[]|2.value[]|3: closed object
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.request?[]|2: closed object
+POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.requestedTokenType?: schema
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.requestedTokenUse?: "on_behalf_of"
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.resource?: string | null
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.response: object
@@ -1781,6 +1801,7 @@ POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.def
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|2: closed object
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|3.type: "host"
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|3: closed object
+POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.subjectTokenType?: schema
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.tokenRequestFormat?: "form" | "json"
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.tokenResponse?.path: string
@@ -1788,6 +1809,7 @@ POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.def
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.tokenUrl?: schema
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8.type: "oauth2"
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|8: closed object
+POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|9.audience?: schema
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|9.authorizationServerMetadataUrl?: schema
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|9.authorizationUrl?: schema
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|9.clientGuide?: string
@@ -1821,6 +1843,7 @@ POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.def
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|9.request?[]|2.value[]|3.base64[]|2: closed object
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|9.request?[]|2.value[]|3: closed object
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|9.request?[]|2: closed object
+POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|9.requestedTokenType?: schema
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|9.requestedTokenUse?: "on_behalf_of"
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|9.resource?: string | null
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|9.response: object
@@ -1835,6 +1858,7 @@ POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.def
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|2: closed object
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|3.type: "host"
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|3: closed object
+POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|9.subjectTokenType?: schema
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|9.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|9.tokenRequestFormat?: "form" | "json"
 POST /api/apps/:app/deploy  200 application/json.app.requirements.accounts.*.definition.auth.*|9.tokenResponse?.path: string
@@ -2256,6 +2280,7 @@ POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.a
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|6.request?[]|2.value[]|3: closed object
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|6.request?[]|2: closed object
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|6.requestedTokenType?: string
+POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|6.requestedTokenUse?: schema
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|6.resource?: string | null
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|6.response: object
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|6.revocationUrl?: schema
@@ -2312,6 +2337,7 @@ POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.a
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|7.request?[]|2.value[]|3: closed object
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|7.request?[]|2: closed object
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|7.requestedTokenType?: string
+POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|7.requestedTokenUse?: schema
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|7.resource?: string | null
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|7.response: object
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|7.revocationUrl?: string
@@ -2333,6 +2359,7 @@ POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.a
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|7.tokenUrl: string
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|7.type: "oauth2"
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|7: closed object
+POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.audience?: schema
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.authorizationServerMetadataUrl?: string
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.authorizationUrl?: schema
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.clientGuide?: string
@@ -2366,6 +2393,7 @@ POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.a
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.request?[]|2.value[]|3.base64[]|2: closed object
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.request?[]|2.value[]|3: closed object
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.request?[]|2: closed object
+POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.requestedTokenType?: schema
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.requestedTokenUse?: "on_behalf_of"
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.resource?: string | null
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.response: object
@@ -2380,6 +2408,7 @@ POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.a
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|2: closed object
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|3.type: "host"
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenSource|3: closed object
+POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.subjectTokenType?: schema
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.tokenRequestFormat?: "form" | "json"
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.tokenResponse?.path: string
@@ -2387,6 +2416,7 @@ POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.a
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.tokenUrl?: schema
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8.type: "oauth2"
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|8: closed object
+POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|9.audience?: schema
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|9.authorizationServerMetadataUrl?: schema
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|9.authorizationUrl?: schema
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|9.clientGuide?: string
@@ -2420,6 +2450,7 @@ POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.a
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|9.request?[]|2.value[]|3.base64[]|2: closed object
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|9.request?[]|2.value[]|3: closed object
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|9.request?[]|2: closed object
+POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|9.requestedTokenType?: schema
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|9.requestedTokenUse?: "on_behalf_of"
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|9.resource?: string | null
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|9.response: object
@@ -2434,6 +2465,7 @@ POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.a
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|2: closed object
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|3.type: "host"
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenSource|3: closed object
+POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|9.subjectTokenType?: schema
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|9.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|9.tokenRequestFormat?: "form" | "json"
 POST /api/apps/copies  200 application/json.requirements.accounts.*.definition.auth.*|9.tokenResponse?.path: string

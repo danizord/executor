@@ -741,6 +741,7 @@ DeclaredAccounts.declared[].definition.auth.*|6.request?[]|2.value[]|3.base64[]|
 DeclaredAccounts.declared[].definition.auth.*|6.request?[]|2.value[]|3: closed object
 DeclaredAccounts.declared[].definition.auth.*|6.request?[]|2: closed object
 DeclaredAccounts.declared[].definition.auth.*|6.requestedTokenType?: string
+DeclaredAccounts.declared[].definition.auth.*|6.requestedTokenUse?: schema
 DeclaredAccounts.declared[].definition.auth.*|6.resource?: string | null
 DeclaredAccounts.declared[].definition.auth.*|6.response: object
 DeclaredAccounts.declared[].definition.auth.*|6.revocationUrl?: schema
@@ -797,6 +798,7 @@ DeclaredAccounts.declared[].definition.auth.*|7.request?[]|2.value[]|3.base64[]|
 DeclaredAccounts.declared[].definition.auth.*|7.request?[]|2.value[]|3: closed object
 DeclaredAccounts.declared[].definition.auth.*|7.request?[]|2: closed object
 DeclaredAccounts.declared[].definition.auth.*|7.requestedTokenType?: string
+DeclaredAccounts.declared[].definition.auth.*|7.requestedTokenUse?: schema
 DeclaredAccounts.declared[].definition.auth.*|7.resource?: string | null
 DeclaredAccounts.declared[].definition.auth.*|7.response: object
 DeclaredAccounts.declared[].definition.auth.*|7.revocationUrl?: string
@@ -818,6 +820,7 @@ DeclaredAccounts.declared[].definition.auth.*|7.tokenResponse?: closed object
 DeclaredAccounts.declared[].definition.auth.*|7.tokenUrl: string
 DeclaredAccounts.declared[].definition.auth.*|7.type: "oauth2"
 DeclaredAccounts.declared[].definition.auth.*|7: closed object
+DeclaredAccounts.declared[].definition.auth.*|8.audience?: schema
 DeclaredAccounts.declared[].definition.auth.*|8.authorizationServerMetadataUrl?: string
 DeclaredAccounts.declared[].definition.auth.*|8.authorizationUrl?: schema
 DeclaredAccounts.declared[].definition.auth.*|8.clientGuide?: string
@@ -851,6 +854,7 @@ DeclaredAccounts.declared[].definition.auth.*|8.request?[]|2.value[]|3.base64[]|
 DeclaredAccounts.declared[].definition.auth.*|8.request?[]|2.value[]|3.base64[]|2: closed object
 DeclaredAccounts.declared[].definition.auth.*|8.request?[]|2.value[]|3: closed object
 DeclaredAccounts.declared[].definition.auth.*|8.request?[]|2: closed object
+DeclaredAccounts.declared[].definition.auth.*|8.requestedTokenType?: schema
 DeclaredAccounts.declared[].definition.auth.*|8.requestedTokenUse?: "on_behalf_of"
 DeclaredAccounts.declared[].definition.auth.*|8.resource?: string | null
 DeclaredAccounts.declared[].definition.auth.*|8.response: object
@@ -865,6 +869,7 @@ DeclaredAccounts.declared[].definition.auth.*|8.subjectTokenSource|2.type: "self
 DeclaredAccounts.declared[].definition.auth.*|8.subjectTokenSource|2: closed object
 DeclaredAccounts.declared[].definition.auth.*|8.subjectTokenSource|3.type: "host"
 DeclaredAccounts.declared[].definition.auth.*|8.subjectTokenSource|3: closed object
+DeclaredAccounts.declared[].definition.auth.*|8.subjectTokenType?: schema
 DeclaredAccounts.declared[].definition.auth.*|8.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 DeclaredAccounts.declared[].definition.auth.*|8.tokenRequestFormat?: "form" | "json"
 DeclaredAccounts.declared[].definition.auth.*|8.tokenResponse?.path: string
@@ -872,6 +877,7 @@ DeclaredAccounts.declared[].definition.auth.*|8.tokenResponse?: closed object
 DeclaredAccounts.declared[].definition.auth.*|8.tokenUrl?: schema
 DeclaredAccounts.declared[].definition.auth.*|8.type: "oauth2"
 DeclaredAccounts.declared[].definition.auth.*|8: closed object
+DeclaredAccounts.declared[].definition.auth.*|9.audience?: schema
 DeclaredAccounts.declared[].definition.auth.*|9.authorizationServerMetadataUrl?: schema
 DeclaredAccounts.declared[].definition.auth.*|9.authorizationUrl?: schema
 DeclaredAccounts.declared[].definition.auth.*|9.clientGuide?: string
@@ -905,6 +911,7 @@ DeclaredAccounts.declared[].definition.auth.*|9.request?[]|2.value[]|3.base64[]|
 DeclaredAccounts.declared[].definition.auth.*|9.request?[]|2.value[]|3.base64[]|2: closed object
 DeclaredAccounts.declared[].definition.auth.*|9.request?[]|2.value[]|3: closed object
 DeclaredAccounts.declared[].definition.auth.*|9.request?[]|2: closed object
+DeclaredAccounts.declared[].definition.auth.*|9.requestedTokenType?: schema
 DeclaredAccounts.declared[].definition.auth.*|9.requestedTokenUse?: "on_behalf_of"
 DeclaredAccounts.declared[].definition.auth.*|9.resource?: string | null
 DeclaredAccounts.declared[].definition.auth.*|9.response: object
@@ -919,6 +926,7 @@ DeclaredAccounts.declared[].definition.auth.*|9.subjectTokenSource|2.type: "self
 DeclaredAccounts.declared[].definition.auth.*|9.subjectTokenSource|2: closed object
 DeclaredAccounts.declared[].definition.auth.*|9.subjectTokenSource|3.type: "host"
 DeclaredAccounts.declared[].definition.auth.*|9.subjectTokenSource|3: closed object
+DeclaredAccounts.declared[].definition.auth.*|9.subjectTokenType?: schema
 DeclaredAccounts.declared[].definition.auth.*|9.tokenEndpointAuthMethod: "client_secret_post" | "client_secret_basic" | "client_secret_basic_raw"
 DeclaredAccounts.declared[].definition.auth.*|9.tokenRequestFormat?: "form" | "json"
 DeclaredAccounts.declared[].definition.auth.*|9.tokenResponse?.path: string
