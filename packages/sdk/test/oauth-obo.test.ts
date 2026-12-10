@@ -317,6 +317,14 @@ const withHarness = <A, E, R>(
       Effect.Success<ReturnType<ReturnType<typeof makeOAuth>["connections"]["startOAuth"]>>,
       unknown
     >;
+    readonly connectAuthorizationCodeAccount: (input: {
+      readonly owner?: OwnerId;
+      readonly app?: AppId;
+      readonly slot: string;
+      readonly method: string;
+      readonly clientId: string;
+      readonly clientSecret: string;
+    }) => Effect.Effect<{ readonly id: AccountId }, unknown>;
     readonly readRawCredentials: (
       accountId: AccountId,
     ) => Effect.Effect<Readonly<Record<string, unknown>> | undefined, unknown>;
@@ -501,6 +509,49 @@ const withHarness = <A, E, R>(
           .pipe(Effect.provideService(SubjectAccountConsent, input.browserConsent ?? true));
       });
 
+    const connectAuthorizationCodeAccount = (input: {
+      readonly owner?: OwnerId;
+      readonly app?: AppId;
+      readonly slot: string;
+      readonly method: string;
+      readonly clientId: string;
+      readonly clientSecret: string;
+    }) =>
+      Effect.gen(function* () {
+        const owner = input.owner ?? OWNER_A;
+        const app = input.app ?? APP_A;
+        const redirectUri = HttpUrl.make("https://executor.example/oauth/callback");
+        const conn = yield* connections.create({
+          owner,
+          target: { app, requirement: input.slot },
+        });
+        const started = yield* oauth.connections.startOAuth({
+          connection: conn.id,
+          owner,
+          method: input.method,
+          redirectUri,
+          client: {
+            clientId: input.clientId,
+            clientSecret: Redacted.make(input.clientSecret),
+          },
+        });
+        if (started.status !== "redirect") {
+          return yield* Effect.die(new Error(`expected redirect, got ${started.status}`));
+        }
+        const state = new URL(started.authorizationUrl).searchParams.get("state");
+        if (state === null) {
+          return yield* Effect.die(new Error("missing state parameter in authorizationUrl"));
+        }
+        const callbackUrl = HttpUrl.make(
+          `${redirectUri}?code=auth_code_1&state=${encodeURIComponent(state)}`,
+        );
+        return yield* oauth.connections.completeOAuth({
+          connection: conn.id,
+          owner,
+          callbackUrl: Redacted.make(callbackUrl),
+        });
+      });
+
     const readRawCredentials = (accountId: AccountId) =>
       Effect.gen(function* () {
         const row = yield* db.findFirst("accounts", {
@@ -523,6 +574,7 @@ const withHarness = <A, E, R>(
       registerRequirement,
       connectSecretsAccount,
       connectOAuthAccount,
+      connectAuthorizationCodeAccount,
       readRawCredentials,
     });
   }).pipe(Effect.provideService(Clock.Clock, stepping.clock));
@@ -780,17 +832,24 @@ tests(declarations, {
 
   "jwt-bearer-and-subject-sources": property(
     {
-      sourceType: Schema.Literals(["account", "self", "host"]),
+      sourceType: Schema.Literals(["account_access_token", "account_id_token", "self", "host"]),
       includeRequestedTokenUse: Schema.Boolean,
     },
     ({ sourceType, includeRequestedTokenUse }, { setup }) =>
       Effect.gen(function* () {
+        const upstreamAuthorizeUrl = "https://idp.example/oauth/authorize";
         const upstreamTokenUrl = "https://idp.example/oauth/token";
         const entraTokenUrl = "https://login.entra.example/oauth2/v2.0/token";
+        const isAccountSource =
+          sourceType === "account_access_token" || sourceType === "account_id_token";
+        const isIdTokenSource = sourceType === "account_id_token";
+        const expectedSubjectToken = (n: number) =>
+          isIdTokenSource ? `upstream_oidc_id_token_${n}` : `upstream_jwt_${n}`;
         let upstreamCounter = 0;
         let downstreamCounter = 0;
-        let rejectFirstAssertionOnRenewal = sourceType === "account";
+        let rejectFirstAssertionOnRenewal = isAccountSource;
         let rejectSecondAssertionWithinWindow = false;
+        let omitIdTokenOnNextUpstreamRefresh = false;
         let hostSubjectCounter = 0;
         let observedActor: string | undefined;
         let observedTokenEndpoint: string | undefined;
@@ -798,10 +857,15 @@ tests(declarations, {
         const responder: MockResponder = (req) => {
           if (req.url === upstreamTokenUrl) {
             upstreamCounter += 1;
+            const includeIdToken = isIdTokenSource && !omitIdTokenOnNextUpstreamRefresh;
             return {
               status: 200,
               body: {
                 access_token: `upstream_jwt_${upstreamCounter}`,
+                ...(includeIdToken
+                  ? { id_token: `upstream_oidc_id_token_${upstreamCounter}` }
+                  : {}),
+                ...(isIdTokenSource ? { refresh_token: `upstream_rt_${upstreamCounter}` } : {}),
                 token_type: "Bearer",
                 expires_in: 3600,
               },
@@ -817,7 +881,7 @@ tests(declarations, {
             if (
               rejectFirstAssertionOnRenewal &&
               downstreamCounter >= 1 &&
-              req.form["assertion"] === "upstream_jwt_1"
+              req.form["assertion"] === expectedSubjectToken(1)
             ) {
               rejectFirstAssertionOnRenewal = false;
               return {
@@ -825,7 +889,10 @@ tests(declarations, {
                 body: { error: "invalid_grant", error_description: "assertion expired" },
               };
             }
-            if (rejectSecondAssertionWithinWindow && req.form["assertion"] === "upstream_jwt_2") {
+            if (
+              rejectSecondAssertionWithinWindow &&
+              req.form["assertion"] === expectedSubjectToken(2)
+            ) {
               return {
                 status: 400,
                 body: { error: "invalid_grant", error_description: "assertion still rejected" },
@@ -857,20 +924,32 @@ tests(declarations, {
 
         yield* withHarness(setup, { responder, resolveSubjectToken }, (h) =>
           Effect.gen(function* () {
-            const upstreamDef = toProviderDefinition("upstream-idp", {
-              machine: {
-                grant: "client_credentials",
-                tokenUrl: upstreamTokenUrl,
-                tokenEndpointAuthMethod: "client_secret_basic",
-                scopes: ["openid"],
-              },
-            });
+            const upstreamDef = isIdTokenSource
+              ? toProviderDefinition("upstream-idp-oidc", {
+                  browser: {
+                    grant: "authorization_code",
+                    authorizationUrl: upstreamAuthorizeUrl,
+                    tokenUrl: upstreamTokenUrl,
+                    tokenEndpointAuthMethod: "client_secret_basic",
+                    scopes: ["openid", "offline_access"],
+                  },
+                })
+              : toProviderDefinition("upstream-idp", {
+                  machine: {
+                    grant: "client_credentials",
+                    tokenUrl: upstreamTokenUrl,
+                    tokenEndpointAuthMethod: "client_secret_basic",
+                    scopes: ["openid"],
+                  },
+                });
             const subjectTokenSource: OAuthSubjectTokenSource =
-              sourceType === "account"
+              sourceType === "account_access_token"
                 ? { type: "account", field: "access_token" }
-                : sourceType === "self"
-                  ? { type: "self" }
-                  : { type: "host" };
+                : sourceType === "account_id_token"
+                  ? { type: "account", field: "id_token" }
+                  : sourceType === "self"
+                    ? { type: "self" }
+                    : { type: "host" };
 
             const entraDef = toProviderDefinition("downstream-entra", {
               obo: {
@@ -885,7 +964,7 @@ tests(declarations, {
 
             yield* h.registerRequirement({
               slot: "upstream",
-              providerId: "upstream-idp",
+              providerId: isIdTokenSource ? "upstream-idp-oidc" : "upstream-idp",
               definition: upstreamDef,
             });
             yield* h.registerRequirement({
@@ -895,7 +974,26 @@ tests(declarations, {
             });
 
             let subjectAccount: AccountId | undefined;
-            if (sourceType === "account") {
+            if (sourceType === "account_id_token") {
+              const up = yield* h.connectAuthorizationCodeAccount({
+                slot: "upstream",
+                method: "browser",
+                clientId: "up-id",
+                clientSecret: "up-sec",
+              });
+              subjectAccount = up.id;
+              const rawUpstream = yield* h.readRawCredentials(up.id);
+              expect(rawUpstream).toEqual({ access_token: "upstream_jwt_1" });
+              expect(rawUpstream?.["id_token"]).toBeUndefined();
+              const resolvedUpstream = yield* h.oauth.brokeredAccounts.resolve({
+                app: BROKER_APP_A,
+                account: up.id,
+              });
+              expect(Redacted.value(resolvedUpstream.fields)).toEqual({
+                access_token: "upstream_jwt_1",
+              });
+              expect(Redacted.value(resolvedUpstream.fields)["id_token"]).toBeUndefined();
+            } else if (sourceType === "account_access_token") {
               const up = yield* h.connectOAuthAccount({
                 slot: "upstream",
                 method: "machine",
@@ -932,8 +1030,8 @@ tests(declarations, {
               expect(exchangeReq?.form["requested_token_use"]).toBeUndefined();
             }
 
-            if (sourceType === "account") {
-              expect(exchangeReq?.form["assertion"]).toBe("upstream_jwt_1");
+            if (isAccountSource) {
+              expect(exchangeReq?.form["assertion"]).toBe(expectedSubjectToken(1));
             } else if (sourceType === "self") {
               expect(exchangeReq?.form["assertion"]).toBe("self_user_assertion_jwt");
               const rawFields = yield* h.readRawCredentials(oboId);
@@ -952,10 +1050,15 @@ tests(declarations, {
               .pipe(Effect.provideService(CurrentActor, "user_bob"));
             expect(Redacted.value(renewed.fields)).toEqual({ access_token: "entra_obo_2" });
 
-            if (sourceType === "account") {
+            if (isAccountSource) {
               expect(upstreamCounter).toBe(2);
               const lastEntra = h.recorded.filter((r) => r.url === entraTokenUrl).at(-1);
-              expect(lastEntra?.form["assertion"]).toBe("upstream_jwt_2");
+              expect(lastEntra?.form["assertion"]).toBe(expectedSubjectToken(2));
+              if (isIdTokenSource && subjectAccount !== undefined) {
+                const rawUpstreamAfterRefresh = yield* h.readRawCredentials(subjectAccount);
+                expect(rawUpstreamAfterRefresh).toEqual({ access_token: "upstream_jwt_2" });
+                expect(rawUpstreamAfterRefresh?.["id_token"]).toBeUndefined();
+              }
               yield* h.advanceMs(10 * SECOND_MS);
               rejectSecondAssertionWithinWindow = true;
               const windowedFailure = yield* Effect.flip(
@@ -967,6 +1070,38 @@ tests(declarations, {
               );
               expect(windowedFailure).toBeInstanceOf(OAuthReconnectRequired);
               expect(upstreamCounter).toBe(2);
+
+              if (isIdTokenSource && subjectAccount !== undefined) {
+                omitIdTokenOnNextUpstreamRefresh = true;
+                yield* h.advanceMs(61 * MINUTE_MS);
+                const refreshedWithoutIdToken = yield* h.oauth.brokeredAccounts.resolve({
+                  app: BROKER_APP_A,
+                  account: subjectAccount,
+                });
+                expect(Redacted.value(refreshedWithoutIdToken.fields)).toEqual({
+                  access_token: "upstream_jwt_3",
+                });
+                expect(upstreamCounter).toBe(3);
+
+                const missingIdTokenExchange = yield* Effect.flip(
+                  h.oauth.brokeredAccounts.resolve({ app: BROKER_APP_A, account: oboId }),
+                );
+                expect(missingIdTokenExchange).toBeInstanceOf(OAuthReconnectRequired);
+
+                const missingIdTokenConnect = yield* Effect.flip(
+                  h.connectOAuthAccount({
+                    slot: "entra",
+                    method: "obo",
+                    clientId: "entra-client",
+                    clientSecret: "entra-secret",
+                    subjectAccount,
+                  }),
+                );
+                expect(missingIdTokenConnect).toBeInstanceOf(OAuthSetupFailed);
+                if (missingIdTokenConnect instanceof OAuthSetupFailed) {
+                  expect(missingIdTokenConnect.reason).toBe("subject_token_unavailable");
+                }
+              }
             } else if (sourceType === "self") {
               const lastEntra = h.recorded.filter((r) => r.url === entraTokenUrl).at(-1);
               expect(lastEntra?.form["grant_type"]).toBe(JWT_BEARER_GRANT_TYPE);
@@ -979,7 +1114,7 @@ tests(declarations, {
           }),
         );
       }),
-    { setup: setupDb, runs: 8 },
+    { setup: setupDb, runs: 12 },
   ),
 
   "renew-rejected-window-and-taxonomy": property(

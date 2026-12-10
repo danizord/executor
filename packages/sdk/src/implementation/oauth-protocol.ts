@@ -705,10 +705,12 @@ const optionalTokenMembers = new Set(["token_type", "expires_in", "refresh_token
  * space-delimited string. A missing `token_type` is Bearer: Shopify, ClickUp and Mailchimp omit
  * it, and Executor sends every access token as a Bearer token.
  *
- * Any OpenID Connect ID token is dropped. Executor uses only the access token, and services
+ * Any OpenID Connect ID token is dropped before `oauth4webapi` validates the response. Services
  * return ID tokens after `openid` with claims a public client cannot check: Miro omits the
  * nonce, and Readwise names an issuer its metadata does not and signs with HS256 using a secret
- * public clients lack. Dropping it here means one can never fail a sign-in or a renewal.
+ * public clients lack. Dropping it here means one can never fail a sign-in or a renewal;
+ * `tokenResponse` retains the raw string separately for encrypted grant storage and OBO subject
+ * token resolution without exposing it to projected account fields.
  */
 const normalizedTokens = (body: object) => {
   const tokens: Record<string, unknown> = {};
@@ -725,7 +727,7 @@ const normalizedTokens = (body: object) => {
   return tokens;
 };
 
-const grantMembers = ["access_token", ...optionalTokenMembers];
+const grantMembers = ["access_token", "id_token", ...optionalTokenMembers];
 
 const isObject = (value: unknown): value is object =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -763,9 +765,12 @@ const nestedGrant = (body: object, nested: OAuthTokenResponse | undefined) => {
  * before reading the body. Other HTTP 200 JSON objects are normalized for validation, reading a
  * declared nested grant first.
  */
-const tokenResponse = async (response: Response, nested?: OAuthTokenResponse) => {
+const tokenResponse = async (
+  response: Response,
+  nested?: OAuthTokenResponse,
+): Promise<{ readonly response: Response; readonly idToken?: string | undefined }> => {
   const body = await jsonObject(response);
-  if (body === undefined) return response;
+  if (body === undefined) return { response };
   const refused = oauthErrorBody(body);
   if (refused !== undefined)
     throw withEvidence(errorResponse(response.status, refused.error), {
@@ -777,12 +782,24 @@ const tokenResponse = async (response: Response, nested?: OAuthTokenResponse) =>
         ...challengeDiagnostics(response.headers.get("www-authenticate")),
       },
     });
-  if (response.status !== 200) return response;
-  return new Response(JSON.stringify(normalizedTokens(nestedGrant(body, nested))), {
-    status: response.status,
-    headers: response.headers,
-  });
+  if (response.status !== 200) return { response };
+  const merged = nestedGrant(body, nested);
+  const rawIdToken = Reflect.get(merged, "id_token");
+  const idToken = typeof rawIdToken === "string" && rawIdToken.length > 0 ? rawIdToken : undefined;
+  return {
+    response: new Response(JSON.stringify(normalizedTokens(merged)), {
+      status: response.status,
+      headers: response.headers,
+    }),
+    idToken,
+  };
 };
+
+const withIdToken = <T extends object>(
+  tokens: T,
+  idToken: string | undefined,
+): T & { readonly id_token?: string | undefined } =>
+  idToken === undefined ? tokens : { ...tokens, id_token: idToken };
 
 const withStatus = (failed: OAuthProtocolFailed, status: number | undefined) =>
   failed.status !== undefined || status === undefined
@@ -1759,7 +1776,7 @@ export const makeOAuthProtocol = (options: OAuthOptions) => {
       request(
         async (settings) => {
           const server = metadata(input.server);
-          const response = await tokenResponse(
+          const { response, idToken } = await tokenResponse(
             await oauth.authorizationCodeGrantRequest(
               server,
               input.client,
@@ -1776,9 +1793,12 @@ export const makeOAuthProtocol = (options: OAuthOptions) => {
             ),
             input.tokenResponse,
           );
-          return oauth.processAuthorizationCodeResponse(server, input.client, response, {
-            recognizedTokenTypes: await tokenTypes(response),
-          });
+          return withIdToken(
+            await oauth.processAuthorizationCodeResponse(server, input.client, response, {
+              recognizedTokenTypes: await tokenTypes(response),
+            }),
+            idToken,
+          );
         },
         {
           format: input.tokenRequestFormat,
@@ -1805,7 +1825,7 @@ export const makeOAuthProtocol = (options: OAuthOptions) => {
           if (input.scopes.length > 0)
             parameters.set("scope", input.scopes.join(input.scopeSeparator ?? " "));
           if (input.resource !== undefined) parameters.set("resource", input.resource);
-          const response = await tokenResponse(
+          const { response, idToken } = await tokenResponse(
             await oauth.clientCredentialsGrantRequest(
               server,
               input.client,
@@ -1814,9 +1834,12 @@ export const makeOAuthProtocol = (options: OAuthOptions) => {
               settings,
             ),
           );
-          return oauth.processClientCredentialsResponse(server, input.client, response, {
-            recognizedTokenTypes: await tokenTypes(response),
-          });
+          return withIdToken(
+            await oauth.processClientCredentialsResponse(server, input.client, response, {
+              recognizedTokenTypes: await tokenTypes(response),
+            }),
+            idToken,
+          );
         },
         {
           format: input.tokenRequestFormat,
@@ -1850,7 +1873,7 @@ export const makeOAuthProtocol = (options: OAuthOptions) => {
           if (input.scopes.length > 0)
             parameters.set("scope", input.scopes.join(input.scopeSeparator ?? " "));
           if (input.resource !== undefined) parameters.set("resource", input.resource);
-          const response = await tokenResponse(
+          const { response, idToken } = await tokenResponse(
             await oauth.genericTokenEndpointRequest(
               server,
               input.client,
@@ -1861,9 +1884,12 @@ export const makeOAuthProtocol = (options: OAuthOptions) => {
             ),
             input.tokenResponse,
           );
-          return oauth.processGenericTokenEndpointResponse(server, input.client, response, {
-            recognizedTokenTypes: await tokenTypes(response),
-          });
+          return withIdToken(
+            await oauth.processGenericTokenEndpointResponse(server, input.client, response, {
+              recognizedTokenTypes: await tokenTypes(response),
+            }),
+            idToken,
+          );
         },
         {
           format: input.tokenRequestFormat,
@@ -1896,7 +1922,7 @@ export const makeOAuthProtocol = (options: OAuthOptions) => {
           if (input.scopes.length > 0)
             parameters.set("scope", input.scopes.join(input.scopeSeparator ?? " "));
           if (input.resource !== undefined) parameters.set("resource", input.resource);
-          const response = await tokenResponse(
+          const { response, idToken } = await tokenResponse(
             await oauth.genericTokenEndpointRequest(
               server,
               input.client,
@@ -1907,9 +1933,12 @@ export const makeOAuthProtocol = (options: OAuthOptions) => {
             ),
             input.tokenResponse,
           );
-          return oauth.processGenericTokenEndpointResponse(server, input.client, response, {
-            recognizedTokenTypes: await tokenTypes(response),
-          });
+          return withIdToken(
+            await oauth.processGenericTokenEndpointResponse(server, input.client, response, {
+              recognizedTokenTypes: await tokenTypes(response),
+            }),
+            idToken,
+          );
         },
         {
           format: input.tokenRequestFormat,
@@ -1940,7 +1969,7 @@ export const makeOAuthProtocol = (options: OAuthOptions) => {
               : { scope: input.scopes.join(" ") }),
             ...(input.resource === undefined ? {} : { resource: input.resource }),
           };
-          const response = await tokenResponse(
+          const { response, idToken } = await tokenResponse(
             await oauth.refreshTokenGrantRequest(
               server,
               input.client,
@@ -1952,9 +1981,12 @@ export const makeOAuthProtocol = (options: OAuthOptions) => {
             ),
             input.tokenResponse,
           );
-          return oauth.processRefreshTokenResponse(server, input.client, response, {
-            recognizedTokenTypes: await tokenTypes(response),
-          });
+          return withIdToken(
+            await oauth.processRefreshTokenResponse(server, input.client, response, {
+              recognizedTokenTypes: await tokenTypes(response),
+            }),
+            idToken,
+          );
         },
         {
           format: input.tokenRequestFormat,

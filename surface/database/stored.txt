@@ -577,6 +577,7 @@ record  OAuthGrant  value{1}.expiresAt: optional<Number>
 record  OAuthGrant  value{1}.fields: $Record<String, Codec<Json, Json, never, never>>
 record  OAuthGrant  value{1}.generation: optional<Int>
 record  OAuthGrant  value{1}.grant: optionalKey<Literal<"authorization_code">>
+record  OAuthGrant  value{1}.idToken: optional<NonEmptyString>
 record  OAuthGrant  value{1}.oauthClient: optionalKey<brand<NonEmptyString, "OAuthClientId">>
 record  OAuthGrant  value{1}.redirectUri: optional<String>
 record  OAuthGrant  value{1}.refreshToken: optional<NonEmptyString>
@@ -592,6 +593,7 @@ record  OAuthGrant  value{2}.expiresAt: optional<Number>
 record  OAuthGrant  value{2}.fields: $Record<String, Codec<Json, Json, never, never>>
 record  OAuthGrant  value{2}.generation: optional<Int>
 record  OAuthGrant  value{2}.grant: Literal<"client_credentials">
+record  OAuthGrant  value{2}.idToken: optional<NonEmptyString>
 record  OAuthGrant  value{2}.rejectionRenewalAt: optional<Number>
 record  OAuthGrant  value{2}.resource: optional<String>
 record  OAuthGrant  value{2}.response: $Record<String, Codec<Json, Json, never, never>>
@@ -605,6 +607,7 @@ record  OAuthGrant  value{3}.expiresAt: optional<Number>
 record  OAuthGrant  value{3}.fields: $Record<String, Codec<Json, Json, never, never>>
 record  OAuthGrant  value{3}.generation: optional<Int>
 record  OAuthGrant  value{3}.grant: Literal<"token_exchange">
+record  OAuthGrant  value{3}.idToken: optional<NonEmptyString>
 record  OAuthGrant  value{3}.refreshToken: optional<NonEmptyString>
 record  OAuthGrant  value{3}.rejectionRenewalAt: optional<Number>
 record  OAuthGrant  value{3}.requestedTokenType: optional<String>
@@ -625,6 +628,7 @@ record  OAuthGrant  value{4}.expiresAt: optional<Number>
 record  OAuthGrant  value{4}.fields: $Record<String, Codec<Json, Json, never, never>>
 record  OAuthGrant  value{4}.generation: optional<Int>
 record  OAuthGrant  value{4}.grant: Literal<"jwt_bearer">
+record  OAuthGrant  value{4}.idToken: optional<NonEmptyString>
 record  OAuthGrant  value{4}.refreshToken: optional<NonEmptyString>
 record  OAuthGrant  value{4}.rejectionRenewalAt: optional<Number>
 record  OAuthGrant  value{4}.requestedTokenUse: optional<Literal<"on_behalf_of">>
@@ -644,6 +648,7 @@ record  OAuthGrant  value{5}.fields: $Record<String, Codec<Json, Json, never, ne
 record  OAuthGrant  value{5}.firstParty: brand<String, "FirstPartyOAuthClientId">
 record  OAuthGrant  value{5}.generation: Int
 record  OAuthGrant  value{5}.grant: Literal<"authorization_code">
+record  OAuthGrant  value{5}.idToken: optional<NonEmptyString>
 record  OAuthGrant  value{5}.redirectUri: optional<String>
 record  OAuthGrant  value{5}.refreshToken: optional<NonEmptyString>
 record  OAuthGrant  value{5}.rejectionRenewalAt: optional<Number>

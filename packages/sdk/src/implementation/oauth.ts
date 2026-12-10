@@ -203,6 +203,11 @@ export const storedRegistration = (secret: StoredClientSecret) =>
     ? Effect.succeed(undefined)
     : decode(OAuthRegistration, secret);
 
+const idTokenField = (tokens: { readonly id_token?: unknown }) =>
+  typeof tokens.id_token === "string" && tokens.id_token.length > 0
+    ? { idToken: tokens.id_token }
+    : {};
+
 const project = (response: JsonObject, fields: unknown) =>
   Effect.gen(function* () {
     const input = yield* decode(JsonObject, fields);
@@ -762,6 +767,18 @@ export const makeOAuth = (
     };
   };
 
+  const upstreamIdToken = (accountId: AccountId) =>
+    Effect.gen(function* () {
+      const row = yield* query(() =>
+        db.findFirst("oauthGrants", { where: (b) => b("id", "=", accountId) }),
+      );
+      if (row === null) return undefined;
+      const grant = yield* decrypt(accountId, row.encrypted, OAuthGrant).pipe(
+        Effect.orElseSucceed(() => undefined),
+      );
+      return grant?.idToken;
+    });
+
   const resolveSubjectToken = (
     purpose: CredentialPurpose,
     input: {
@@ -850,7 +867,8 @@ export const makeOAuth = (
           );
           const fieldName = input.source.field ?? "access_token";
           const rawFields = Redacted.value(credential.fields);
-          const value = rawFields[fieldName];
+          const value =
+            fieldName === "id_token" ? yield* upstreamIdToken(upstream.id) : rawFields[fieldName];
           if (typeof value !== "string" || value.length === 0)
             return yield* new SubjectTokenUnavailable({ permanent: true });
           return {
@@ -935,7 +953,10 @@ export const makeOAuth = (
               { fields: upstream.fields, windowed: true },
               retryVisited,
             );
-            const nextValue = Redacted.value(refreshed.fields)[upstream.fieldName];
+            const nextValue =
+              upstream.fieldName === "id_token"
+                ? yield* upstreamIdToken(upstream.account.id)
+                : Redacted.value(refreshed.fields)[upstream.fieldName];
             if (
               typeof nextValue !== "string" ||
               nextValue.length === 0 ||
@@ -2270,6 +2291,7 @@ export const makeOAuth = (
             ...(discovered.grant !== "client_credentials" && tokens.refresh_token !== undefined
               ? { refreshToken: tokens.refresh_token }
               : {}),
+            ...idTokenField(tokens),
             ...(subjectAccount === undefined ? {} : { subjectAccount }),
             ...(selfSubjectToken === undefined ? {} : { subjectToken: selfSubjectToken }),
             ...(subjectActor === undefined ? {} : { subjectActor }),
@@ -2811,6 +2833,7 @@ export const makeOAuth = (
         fields,
         redirectUri: attempt.redirectUri,
         ...(tokens.refresh_token === undefined ? {} : { refreshToken: tokens.refresh_token }),
+        ...idTokenField(tokens),
         ...expiry(completedAt, tokens.expires_in),
       };
       const savedClient =
@@ -3328,14 +3351,15 @@ export const makeOAuth = (
           const renewedFrom = (base: OAuthGrant) => {
             const stripped =
               clearedRefreshToken && base.grant !== "client_credentials"
-                ? Struct.omit(base, ["expiresAt", "refreshToken"])
-                : Struct.omit(base, ["expiresAt"]);
+                ? Struct.omit(base, ["expiresAt", "refreshToken", "idToken"])
+                : Struct.omit(base, ["expiresAt", "idToken"]);
             return decode(OAuthGrant, {
               ...stripped,
               fields,
               ...(base.grant === "client_credentials" || refreshToken === undefined
                 ? {}
                 : { refreshToken }),
+              ...idTokenField(tokens),
               ...grantExpiry(base.grant, updatedAt.getTime(), tokens.expires_in),
             }).pipe(Effect.flatMap((updated) => encrypt(account.id, updated)));
           };

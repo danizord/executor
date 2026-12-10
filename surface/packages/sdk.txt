@@ -5204,6 +5204,7 @@
 @executor-js/sdk  OAuthFirstPartyGrant.firstParty: string & Brand<"FirstPartyOAuthClientId">
 @executor-js/sdk  OAuthFirstPartyGrant.generation: number
 @executor-js/sdk  OAuthFirstPartyGrant.grant: "authorization_code"
+@executor-js/sdk  OAuthFirstPartyGrant.idToken?: string | undefined
 @executor-js/sdk  OAuthFirstPartyGrant.redirectUri?: string | undefined
 @executor-js/sdk  OAuthFirstPartyGrant.refreshToken?: string | undefined
 @executor-js/sdk  OAuthFirstPartyGrant.rejectionRenewalAt?: number | undefined
@@ -5218,6 +5219,7 @@
 @executor-js/sdk  OAuthGrant  value{1}.fields: $Record<String, Codec<Json, Json, never, never>>
 @executor-js/sdk  OAuthGrant  value{1}.generation: optional<Int>
 @executor-js/sdk  OAuthGrant  value{1}.grant: optionalKey<Literal<"authorization_code">>
+@executor-js/sdk  OAuthGrant  value{1}.idToken: optional<NonEmptyString>
 @executor-js/sdk  OAuthGrant  value{1}.oauthClient: optionalKey<brand<NonEmptyString, "OAuthClientId">>
 @executor-js/sdk  OAuthGrant  value{1}.redirectUri: optional<String>
 @executor-js/sdk  OAuthGrant  value{1}.refreshToken: optional<NonEmptyString>
@@ -5233,6 +5235,7 @@
 @executor-js/sdk  OAuthGrant  value{2}.fields: $Record<String, Codec<Json, Json, never, never>>
 @executor-js/sdk  OAuthGrant  value{2}.generation: optional<Int>
 @executor-js/sdk  OAuthGrant  value{2}.grant: Literal<"client_credentials">
+@executor-js/sdk  OAuthGrant  value{2}.idToken: optional<NonEmptyString>
 @executor-js/sdk  OAuthGrant  value{2}.rejectionRenewalAt: optional<Number>
 @executor-js/sdk  OAuthGrant  value{2}.resource: optional<String>
 @executor-js/sdk  OAuthGrant  value{2}.response: $Record<String, Codec<Json, Json, never, never>>
@@ -5246,6 +5249,7 @@
 @executor-js/sdk  OAuthGrant  value{3}.fields: $Record<String, Codec<Json, Json, never, never>>
 @executor-js/sdk  OAuthGrant  value{3}.generation: optional<Int>
 @executor-js/sdk  OAuthGrant  value{3}.grant: Literal<"token_exchange">
+@executor-js/sdk  OAuthGrant  value{3}.idToken: optional<NonEmptyString>
 @executor-js/sdk  OAuthGrant  value{3}.refreshToken: optional<NonEmptyString>
 @executor-js/sdk  OAuthGrant  value{3}.rejectionRenewalAt: optional<Number>
 @executor-js/sdk  OAuthGrant  value{3}.requestedTokenType: optional<String>
@@ -5266,6 +5270,7 @@
 @executor-js/sdk  OAuthGrant  value{4}.fields: $Record<String, Codec<Json, Json, never, never>>
 @executor-js/sdk  OAuthGrant  value{4}.generation: optional<Int>
 @executor-js/sdk  OAuthGrant  value{4}.grant: Literal<"jwt_bearer">
+@executor-js/sdk  OAuthGrant  value{4}.idToken: optional<NonEmptyString>
 @executor-js/sdk  OAuthGrant  value{4}.refreshToken: optional<NonEmptyString>
 @executor-js/sdk  OAuthGrant  value{4}.rejectionRenewalAt: optional<Number>
 @executor-js/sdk  OAuthGrant  value{4}.requestedTokenUse: optional<Literal<"on_behalf_of">>
@@ -5285,6 +5290,7 @@
 @executor-js/sdk  OAuthGrant  value{5}.firstParty: brand<String, "FirstPartyOAuthClientId">
 @executor-js/sdk  OAuthGrant  value{5}.generation: Int
 @executor-js/sdk  OAuthGrant  value{5}.grant: Literal<"authorization_code">
+@executor-js/sdk  OAuthGrant  value{5}.idToken: optional<NonEmptyString>
 @executor-js/sdk  OAuthGrant  value{5}.redirectUri: optional<String>
 @executor-js/sdk  OAuthGrant  value{5}.refreshToken: optional<NonEmptyString>
 @executor-js/sdk  OAuthGrant  value{5}.rejectionRenewalAt: optional<Number>

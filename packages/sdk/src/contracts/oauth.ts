@@ -1734,6 +1734,8 @@ const grantFields = {
   response: JsonObject,
   expiresAt: Schema.optional(Schema.Number),
   fields: JsonObject,
+  /** Stored encrypted when the authorization server returns an ID token; never projected to `fields`. */
+  idToken: Schema.optional(Schema.NonEmptyString),
   /**
    * When a renewal last started because an app reported the token rejected, whether or not it
    * succeeded. A new-format app's rejection inside the following 30 seconds is deferred rather
@@ -1840,6 +1842,7 @@ export const OAuthGrant = Schema.Union([
     response: JsonObject,
     expiresAt: Schema.optional(Schema.Number),
     fields: JsonObject,
+    idToken: Schema.optional(Schema.NonEmptyString),
     rejectionRenewalAt: Schema.optional(Schema.Number),
     refreshToken: Schema.optional(Schema.NonEmptyString),
     /** The callback the sign-in sent, kept across host callback changes; see the grant above. */
