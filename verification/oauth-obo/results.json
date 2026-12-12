@@ -1,0 +1,85 @@
+{
+  "commit": "586c90b6a367fa9f90ad150060fee831ace529fe",
+  "node": "26.14.0",
+  "bun": "1.4.4",
+  "issuers": "simulated",
+  "oracles": {
+    "version": "0.0.1",
+    "campaignSeed": 2662,
+    "properties": 19,
+    "vitestCasesPassed": 469,
+    "byCategory": {
+      "calibration": 34,
+      "determinism": 166,
+      "fixed": 141,
+      "random": 128
+    },
+    "byProperty": {
+      "hosted-account-form-obo-forwarding-and-admin-client-management": 15,
+      "hosted-app-connection-dialog-app-scope-obo-filter": 15,
+      "hosted-server-obo-subject-account-authz": 31,
+      "local-account-connect-obo-boundaries": 28,
+      "local-server-obo-clients-and-start-schema": 25,
+      "local-server-obo-subject-accounts-and-isolation": 24,
+      "obo-a1-oauth2-only-and-disclosed-token-endpoint": 16,
+      "obo-a4-a5-lifecycle-and-authority": 13,
+      "obo-account-chain-cycle-safety": 25,
+      "obo-declaration-validation": 56,
+      "obo-owner-bound-subject": 18,
+      "obo-redaction-and-error-taxonomy": 22,
+      "obo-refresh-fallback-and-clearing": 25,
+      "obo-subject-account-consent-and-confirmation": 25,
+      "obo-wire-and-cache-cap": 27,
+      "sdk-obo-integration-surfaces": 26,
+      "ui-oauth-fields-obo-grant-invariants": 25,
+      "ui-oauth-fields-obo-subject-inputs": 31,
+      "ui-oauth-setup-warm-mount-refresh": 22
+    }
+  },
+  "tear": {
+    "version": "0.3.0",
+    "runsPerSeed": 25,
+    "models": [
+      {
+        "model": "oauth-subject-consent",
+        "passed": 100,
+        "steps": 1200,
+        "seeds": [2660, 2661, 2662, 2663]
+      },
+      {
+        "model": "oauth-token-renewal",
+        "passed": 100,
+        "steps": 1600,
+        "seeds": [2660, 2661, 2662, 2663]
+      }
+    ],
+    "controlSeed": 2662,
+    "detected": {
+      "subject-account-consent": "only-approved-destination",
+      "renew-rejected-window-and-taxonomy": "renewal-outcome-and-posts"
+    }
+  },
+  "reports": {
+    "accounts": 2,
+    "passed": 1
+  },
+  "postgres": {
+    "version": "17.12",
+    "passed": 28,
+    "labSeed": 1570581270,
+    "exploreSeed": 2662,
+    "exploreScale": 5,
+    "concurrentReconnects": {
+      "guarded": ["completed", "subject_token_unavailable"],
+      "withoutOwnerLock": ["completed", "completed"]
+    }
+  },
+  "lab": {
+    "seed": 1144946679,
+    "network": "isolated",
+    "passed": 39,
+    "failed": 0,
+    "breaches": [],
+    "unhandledErrors": []
+  }
+}
